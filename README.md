@@ -27,6 +27,8 @@ Hall of Fame positions were made by replaying each game's moves from Wikipedia w
 
 ## Scoring
 
+- **Both colours, every board:** whose move it is plays no part, so the game doesn't show it. After Check, each side's name shows how many of that colour's hanging pieces you found (✓ 1/1, or 0/1 in amber).
+- **Trap warnings:** the Why? list warns when taking a hanging piece is still a mistake, because the piece that takes was the only guard of something worth as much or more (e.g. Qxa7+ leaves the rook it guarded to the king).
 - **Clock:** about 20 seconds at level 1, shrinking with the level but never below 12, plus a quarter second for every piece beyond 16 (a full level-10 board gets 14). Campaign levels use the same rule or their own time, whichever is longer.
 - Perfect board: 100 + 10 × level per hanging piece, plus 5 per second left, plus 150 for correctly calling a board with nothing hanging.
 - Perfect boards build a combo: ×1.25 per board in a row, up to ×3.

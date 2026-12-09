@@ -67,6 +67,11 @@ function run(L){
   const demo=hangs('wKg1 wPf2 wPg2 wPh2 wPf3 wBe4 wNe5 bKg8 bPf7 bPg7 bPh7 bPd6 bRc6');
   check('How to play example: exactly the rook c6 and knight e5',demo==='c6:free e5:free',demo);
 
+  // 2b. trap warning: Qxa7+ wins a pawn but the queen was the rook's only guard, so Kxf8
+  {const B=board('wKc6 wPa3 wQf2 wRf8 bPa7 bKe7 bRg7 bPg6'),att=L.analyse(B),x=L.trapInfo(B,att,SQ('a7'));
+   check('Trap warning: taking a7 with the queen leaves the rook f8 hanging',!!x&&NAME(x.a)==='f2'&&NAME(x.q)==='f8',x?NAME(x.a)+' leaves '+NAME(x.q):'no warning');
+   const B2=board('wKa1 wNd4 bKh8 bRd8'),x2=L.trapInfo(B2,L.analyse(B2),SQ('d4'));check('No trap warning on a plain free piece',!x2,x2?'warned':'none')}
+
   // 3. Hall of Fame: the piece actually taken in the game must count
   L.HALL.forEach((h,k)=>{const p=L.hallPos(k);check(`Hall of Fame ${k+1}: taken piece ${NAME(h.take)} counts`,p.H.includes(h.take),'hanging: '+p.H.map(NAME).join(' '))});
 
