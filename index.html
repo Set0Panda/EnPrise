@@ -291,6 +291,8 @@ details.how[open]{padding-bottom:10px}
 .howin p{margin:0}
 .howin .lede{font-size:15px}
 @media(prefers-reduced-motion:reduce){.lgsweep,.lgring{animation:none}}
+button,label,.sq,input{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(hover:none){.tile:hover{background:var(--bg3)}.row:hover{background:rgba(243,236,217,.05)}.rnd:hover{background:rgba(243,236,217,.09)}.playBtn:hover{filter:none}button.mode:hover{background:var(--bg2)}}
 .setin{text-align:left}
 .setin h2{text-align:center}
 .setlist{display:grid;border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -998,7 +1000,9 @@ function hanging(B,att){
 }
 function generate(level){
   const per=Math.min(3+level,12), maxH=Math.min(1+Math.ceil(level/2),4), pool='pppppnnnbbbrrq';
-  let last;
+  // pick the answer first so every count is equally likely, and "nothing hanging" really happens
+  const target=rng()<.12?0:1+rnd(maxH);
+  let last,best;
   for(let tries=0;tries<20000;tries++){
     const B=Array(64).fill(null);
     const wk=rnd(64);let bk;do bk=rnd(64);while(Math.abs((bk>>3)-(wk>>3))<2&&Math.abs((bk&7)-(wk&7))<2);
@@ -1012,10 +1016,10 @@ function generate(level){
     if(att.b[wk].length||att.w[bk].length)continue;
     const{H,info}=hanging(B,att);last={B,att,H,info};
     if(H.length>maxH)continue;
-    if(!H.length&&rng()>.08)continue;
-    return last;
+    if(H.length===target)return last;
+    if(!best||Math.abs(H.length-target)<Math.abs(best.H.length-target))best=last;
   }
-  return last;
+  return best||last;
 }
 
 /* ---------- storage ---------- */
@@ -1042,7 +1046,7 @@ const SFX={
   over:()=>[392,330,262,196].forEach((f,i)=>tone(f,.32,'triangle',.12,i*.18))
 };
 
-const buzz=p=>{if(D.buzz&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}};
+const buzz=p=>{if(D.buzz&&navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))try{navigator.vibrate(p)}catch(e){}};
 {const t0=SFX.tap,b0=SFX.bad;SFX.tap=()=>{t0();buzz(8)};SFX.bad=()=>{b0();buzz([70,50,70])}}
 const applySettings=()=>{document.body.classList.toggle('nocoords',!D.coords);document.body.classList.toggle('calm',!!D.calm)};
 applySettings();
@@ -1110,6 +1114,7 @@ function openCard(k){
   $('#lvCard').hidden=false;$('#lcStart').focus();
 }
 function closeCard(){$('#lvCard').hidden=true}
+function backGuard(){try{if(!(history.state&&history.state.lpr))history.pushState({lpr:1},'')}catch(e){}}
 function showMap(){stopTimers();closeCard();renderMap();show('map');const c=document.querySelector('.node.cur');if(c)c.scrollIntoView({block:'center'})}
 function endCampaign(stats){
   const k=G.lv.k,p=G.results.filter(r=>r==='p').length,stars=p>=5?3:p>=4?2:p>=3?1:0;
@@ -1123,7 +1128,9 @@ function endCampaign(stats){
     stats,map:true,retry2:next,againLabel:next?t('nextLevel'):t('retry'),again:()=>startGame('campaign',next?k+1:k)});
 }
 
-function show(id){for(const s of['home','play','over','map'])$('#'+s).hidden=s!==id;window.scrollTo(0,0)}
+function show(id){for(const s of['home','play','over','map'])$('#'+s).hidden=s!==id;window.scrollTo(0,0);
+  if(id!=='home')backGuard();
+  if(id==='over')setTimeout(()=>{const b=$('#again');if(b&&!$('#over').hidden)b.focus({preventScroll:true})},350)}
 function retrigger(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
 function banner(s){const b=$('#banner');b.textContent=s;retrigger(b,'show')}
 function popup(pts){const p=$('#pop');p.textContent='+'+fmt(pts);p.classList.toggle('zero',!pts);retrigger(p,'show')}
@@ -1332,8 +1339,10 @@ $('#lvCard').onclick=e=>{if(e.target.id==='lvCard')closeCard()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#lvCard').hidden)closeCard()});
 I18N.onChange(()=>{if(!$('#map').hidden)renderMap()});
 $('#mDaily').onclick=()=>D.daily&&D.daily.date===today()?showDaily():startGame('daily');
-const openSheet=id=>{$(id).hidden=false;const box=$(id).querySelector('.lvin');box.scrollTop=0;const f=box.querySelector('.big');if(f)f.focus({preventScroll:true})};
-const closeSheets=()=>{for(const el of document.querySelectorAll('.sheet'))el.hidden=true};
+let sheetFrom=null;
+const openSheet=id=>{sheetFrom=document.activeElement;$(id).hidden=false;backGuard();const box=$(id).querySelector('.lvin');box.scrollTop=0;const f=box.querySelector('.big');if(f)f.focus({preventScroll:true})};
+const closeSheets=()=>{let was=false;for(const el of document.querySelectorAll('.sheet')){if(!el.hidden)was=true;el.hidden=true}
+  if(was&&sheetFrom&&document.contains(sheetFrom)&&!$('#home').hidden)sheetFrom.focus({preventScroll:true});sheetFrom=null};
 $('#mPractice').onclick=()=>openSheet('#pracCard');
 $('#howBtn').onclick=()=>openSheet('#howCard');
 $('#setBtn').onclick=()=>{disarmReset();openSheet('#setCard')};
@@ -1353,6 +1362,16 @@ $('#pStart').onclick=()=>{closeSheets();startGame('practice')};
 $('#mPlay').onclick=()=>startGame('campaign',curLevel());
 for(const el of document.querySelectorAll('.sheet')){el.onclick=e=>{if(e.target===el||e.target.hasAttribute('data-close'))closeSheets()}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheets()});
+window.addEventListener('popstate',()=>{
+  const sheetOpen=[...document.querySelectorAll('.sheet')].some(el=>!el.hidden);
+  if(sheetOpen)closeSheets();
+  else if(!$('#lvCard').hidden)closeCard();
+  else if(!$('#play').hidden)$('#quit').click();
+  else if(!$('#map').hidden||!$('#over').hidden)goHome();
+  else{history.back();return}
+  if(!$('#home').hidden&&![...document.querySelectorAll('.sheet')].some(el=>!el.hidden))return;
+  backGuard();
+});
 $('#lvMinus').onclick=()=>{D.pLevel=Math.max(1,D.pLevel-1);save();renderHome()};
 $('#lvPlus').onclick=()=>{D.pLevel=Math.min(10,D.pLevel+1);save();renderHome()};
 $('#pFlash').onchange=e=>{D.pFlash=e.target.checked;save();renderHome()};
@@ -1381,7 +1400,7 @@ renderDemo();
 document.querySelectorAll('.sideIco').forEach(e=>e.innerHTML=pieceHTML({t:'k',c:e.dataset.side}));
 I18N.apply();
 // test hook for the browser checks: window.__lpr.hangInfo etc.
-window.__lpr={analyse,hanging};
+window.__lpr={analyse,hanging,hangInfo,generate,attacks,startGame,newBoard,reveal,tap,endGame,G,LV,DAILY_LV,DAILY_FLASH,mulberry,hashStr,today,D,setRng:f=>{rng=f}};
 }
 </script>
 </body>
