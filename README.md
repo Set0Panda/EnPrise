@@ -6,6 +6,7 @@ Most club games are lost to a loose piece someone didn't notice. This drills exa
 
 ## Modes
 
+- **Campaign** — a level map of 24 levels in 6 chapters, named after the ranks (Patzer → Radar grandmaster). Each level is 5 boards; 3, 4 or 5 perfect boards earn 1, 2 or 3 stars and unlock the next level. Every level adds pieces and takes time off the clock, and memory boards appear from chapter 3 (two per level from chapter 5).
 - **Arcade** — 3 lives, endless. Three perfect boards in a row moves you up a level (more pieces, less time). Every 5th board is a **memory round**: the pieces vanish after a few seconds and you tap the squares from memory. Any miss or wrong tap costs a life. Ends with a rank, from *Patzer* to *Radar grandmaster*.
 - **Daily 10** — ten boards, the same for everyone on a given day (seeded from the date), ramping from level 1 to 7 with two memory rounds. Finish to get a shareable emoji grid to paste into your club chat.
 - **Practice** — no clock, no lives. Pick level 1–10 and optionally turn on memory boards.
