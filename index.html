@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="2026-12-09.4">
+<meta name="build" content="2026-12-09.5">
 <meta name="theme-color" content="#14301f">
 <meta name="description" content="Chess board-vision trainer: tap every hanging piece before the clock runs out. Campaign, daily set, arcade and famous games. Works offline.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -535,7 +535,7 @@ body.classic{--ok:#7cf0b0}
 #why .wt::before{font-weight:800}
 #why .wt{display:block}#why button.wt{all:unset;display:block;width:100%;cursor:pointer}
 #why button.wt:focus-visible{outline:2px solid var(--ink);outline-offset:6px;border-radius:4px}
-#why li.tip{background:none;border:0;padding:0 2px;font-size:13px;color:var(--mut)}
+#why li.tip{background:none;border:0;padding:0 2px;font-size:13px;color:var(--mut)}#why li.src a{color:var(--mut);text-decoration:underline;text-underline-offset:3px}
 #why li.sel{background:var(--bg3);box-shadow:inset 0 0 0 2px var(--ink)}
 #lines line.dim{opacity:.1}
 #revCard.dock{background:transparent;place-items:end center;padding:0 8px 8px}
@@ -790,7 +790,7 @@ whyOk:"**{p}**: hanging. Hit by {a}, no defenders.",whyMiss:"**Missed {p}**: hit
 whyOkK:"**{p}**: hanging. Only the {k} defends it, and it can't take back: {c} covers {sq}.",
 whyMissK:"**Missed {p}**: only the {k} defends it, and it can't take back: {c} covers {sq}.",whyOkC:"**{p}**: hanging. A cheaper piece attacks it ({a}), so taking it wins material despite the defence ({d}).",whyMissC:"**Missed {p}**: a cheaper piece attacks it ({a}), so taking it wins material despite the defence ({d}).",whyOkX:"**{p}**: hanging. Attackers: {a}. Defenders: {d}. The trades on {sq} win material.",whyMissX:"**Missed {p}**: attackers: {a}. Defenders: {d}. The trades on {sq} win material.",
 whyEmpty:"**{sq}** was empty.",whyKing:"**{p}**: kings don't count.",whyNotAtt:"**{p}**: not attacked.",
-whyDef:"**{p}**: attacked, but defended by {d}. Taking it wins nothing.",whyTrap:"Careful: taking it with {a} leaves **{q}** hanging.",whyOkP:"**{p}**: hanging. Hit by {a}. Its defender ({d}) can't take back without exposing its own king.",whyMissP:"**Missed {p}**: hit by {a}. Its defender ({d}) can't take back without exposing its own king.",whyPinA:"**{p}**: attacked by {a}, but that piece is pinned to its king and can't take.",behindP:"{p} (from behind)",whyTip:"Tap an explanation to see only its lines.",allDefended:"Every attacked piece on this board was safely defended.",
+whyDef:"**{p}**: attacked, but defended by {d}. Taking it wins nothing.",whyTrap:"Careful: taking it with {a} leaves **{q}** hanging.",whyOkP:"**{p}**: hanging. Hit by {a}. Its defender ({d}) can't take back without exposing its own king.",whyMissP:"**Missed {p}**: hit by {a}. Its defender ({d}) can't take back without exposing its own king.",whyPinA:"**{p}**: attacked by {a}, but that piece is pinned to its king and can't take.",behindP:"{p} (from behind)",whyTip:"Tap an explanation to see only its lines.",fromGame:"From a real game on Lichess",allDefended:"Every attacked piece on this board was safely defended.",
 gameOver:"Game over",runEnded:"Run ended",dailyTitle:"Daily {d}",practiceDone:"Practice done",
 ranks:["Patzer","Coffeehouse hustler","Club player","Expert","Master","Grandmaster"],
 newBest:"New personal best!",bestN:"Best {n}",reachedLv:"reached level {n}",memoryLbl:"memory boards",
@@ -824,7 +824,7 @@ whyOk:"**{p}**: pieza colgada. Atacantes: {a}. Sin defensores.",whyMiss:"**Se te
 whyOkK:"**{p}**: pieza colgada. Solo la defiende el {k}, que no puede recapturar: {c} controla {sq}.",
 whyMissK:"**Se te pasó: {p}**. Solo la defiende el {k}, que no puede recapturar: {c} controla {sq}.",whyOkC:"**{p}**: pieza colgada. La ataca una pieza de menos valor ({a}): capturarla gana material pese a la defensa ({d}).",whyMissC:"**Se te pasó: {p}**. La ataca una pieza de menos valor ({a}): capturarla gana material pese a la defensa ({d}).",whyOkX:"**{p}**: pieza colgada. Atacantes: {a}. Defensores: {d}. Los cambios en {sq} ganan material.",whyMissX:"**Se te pasó: {p}**. Atacantes: {a}. Defensores: {d}. Los cambios en {sq} ganan material.",
 whyEmpty:"**{sq}** estaba vacía.",whyKing:"**{p}**: los reyes no cuentan.",whyNotAtt:"**{p}**: sin atacantes.",
-whyDef:"**{p}**: bajo ataque, pero con defensores: {d}. Capturarla no gana nada.",whyTrap:"Cuidado: capturarla con {a} deja colgada **{q}**.",whyOkP:"**{p}**: pieza colgada. Atacantes: {a}. Su defensor ({d}) no puede recapturar sin dejar expuesto a su rey.",whyMissP:"**Se te pasó: {p}**. Atacantes: {a}. Su defensor ({d}) no puede recapturar sin dejar expuesto a su rey.",whyPinA:"**{p}**: la ataca {a}, pero esa pieza está clavada a su rey y no puede capturar.",behindP:"{p} (desde atrás)",whyTip:"Toca una explicación para ver solo sus líneas.",allDefended:"Todas las piezas atacadas de este tablero estaban bien defendidas.",
+whyDef:"**{p}**: bajo ataque, pero con defensores: {d}. Capturarla no gana nada.",whyTrap:"Cuidado: capturarla con {a} deja colgada **{q}**.",whyOkP:"**{p}**: pieza colgada. Atacantes: {a}. Su defensor ({d}) no puede recapturar sin dejar expuesto a su rey.",whyMissP:"**Se te pasó: {p}**. Atacantes: {a}. Su defensor ({d}) no puede recapturar sin dejar expuesto a su rey.",whyPinA:"**{p}**: la ataca {a}, pero esa pieza está clavada a su rey y no puede capturar.",behindP:"{p} (desde atrás)",whyTip:"Toca una explicación para ver solo sus líneas.",fromGame:"De una partida real en Lichess",allDefended:"Todas las piezas atacadas de este tablero estaban bien defendidas.",
 gameOver:"Fin de la partida",runEnded:"Partida terminada",dailyTitle:"Diario · {d}",practiceDone:"Práctica terminada",
 ranks:["Paquete","Jugador de café","Jugador de club","Experto","Maestro","Gran maestro"],
 newBest:"¡Nuevo récord personal!",bestN:"Récord {n}",reachedLv:"llegaste al nivel {n}",memoryLbl:"tableros de memoria",
@@ -857,7 +857,7 @@ whyOk:"**{p}** : en prise. Attaquants : {a}. Aucun défenseur.",whyMiss:"**Oubli
 whyOkK:"**{p}** : en prise. Seul le {k} défend, mais il ne peut pas reprendre : {c} contrôle {sq}.",
 whyMissK:"**Oubli : {p}**. Seul le {k} défend, mais il ne peut pas reprendre : {c} contrôle {sq}.",whyOkC:"**{p}** : en prise. Une pièce de moindre valeur l'attaque ({a}) : la prendre gagne du matériel malgré la défense ({d}).",whyMissC:"**Oubli : {p}**. Une pièce de moindre valeur l'attaque ({a}) : la prendre gagne du matériel malgré la défense ({d}).",whyOkX:"**{p}** : en prise. Attaquants : {a}. Défenseurs : {d}. Les échanges sur {sq} gagnent du matériel.",whyMissX:"**Oubli : {p}**. Attaquants : {a}. Défenseurs : {d}. Les échanges sur {sq} gagnent du matériel.",
 whyEmpty:"**{sq}** était vide.",whyKing:"**{p}** : les rois ne comptent pas.",whyNotAtt:"**{p}** : aucun attaquant.",
-whyDef:"**{p}** : sous attaque, mais avec défenseurs : {d}. La prendre ne gagne rien.",whyTrap:"Attention : la prendre avec {a} laisse **{q}** en prise.",whyOkP:"**{p}** : en prise. Attaquants : {a}. Son défenseur ({d}) ne peut pas reprendre sans exposer son roi.",whyMissP:"**Oubli : {p}**. Attaquants : {a}. Son défenseur ({d}) ne peut pas reprendre sans exposer son roi.",whyPinA:"**{p}** : attaquée par {a}, mais cette pièce est clouée sur son roi et ne peut pas prendre.",behindP:"{p} (par derrière)",whyTip:"Touchez une explication pour ne voir que ses lignes.",allDefended:"Toutes les pièces attaquées de cette position étaient bien défendues.",
+whyDef:"**{p}** : sous attaque, mais avec défenseurs : {d}. La prendre ne gagne rien.",whyTrap:"Attention : la prendre avec {a} laisse **{q}** en prise.",whyOkP:"**{p}** : en prise. Attaquants : {a}. Son défenseur ({d}) ne peut pas reprendre sans exposer son roi.",whyMissP:"**Oubli : {p}**. Attaquants : {a}. Son défenseur ({d}) ne peut pas reprendre sans exposer son roi.",whyPinA:"**{p}** : attaquée par {a}, mais cette pièce est clouée sur son roi et ne peut pas prendre.",behindP:"{p} (par derrière)",whyTip:"Touchez une explication pour ne voir que ses lignes.",fromGame:"Tirée d’une vraie partie sur Lichess",allDefended:"Toutes les pièces attaquées de cette position étaient bien défendues.",
 gameOver:"Partie terminée",runEnded:"Partie arrêtée",dailyTitle:"Défi · {d}",practiceDone:"Entraînement terminé",
 ranks:["Pousse-bois","Joueur de café","Joueur de club","Expert","Maître","Grand maître"],
 newBest:"Nouveau record personnel !",bestN:"Record {n}",reachedLv:"niveau {n} atteint",memoryLbl:"positions de mémoire",
@@ -890,7 +890,7 @@ whyOk:"**{p}**: hängt. Angreifer: {a}. Keine Deckung.",whyMiss:"**Übersehen: {
 whyOkK:"**{p}**: hängt. Einzige Deckung: {k}, aber Zurückschlagen geht nicht: {c} kontrolliert {sq}.",
 whyMissK:"**Übersehen: {p}**. Einzige Deckung: {k}, aber Zurückschlagen geht nicht: {c} kontrolliert {sq}.",whyOkC:"**{p}**: hängt. Eine billigere Figur greift an ({a}): Schlagen gewinnt Material, trotz Deckung ({d}).",whyMissC:"**Übersehen: {p}**. Eine billigere Figur greift an ({a}): Schlagen gewinnt Material, trotz Deckung ({d}).",whyOkX:"**{p}**: hängt. Angreifer: {a}. Deckung: {d}. Der Abtausch auf {sq} gewinnt Material.",whyMissX:"**Übersehen: {p}**. Angreifer: {a}. Deckung: {d}. Der Abtausch auf {sq} gewinnt Material.",
 whyEmpty:"**{sq}** war leer.",whyKing:"**{p}**: Könige zählen nicht.",whyNotAtt:"**{p}**: nicht angegriffen.",
-whyDef:"**{p}**: angegriffen, aber gedeckt. Deckung: {d}. Schlagen gewinnt nichts.",whyTrap:"Vorsicht: Wer mit {a} schlägt, lässt **{q}** hängen.",whyOkP:"**{p}**: hängt. Angreifer: {a}. Die Deckung ({d}) kann nicht zurückschlagen, ohne den eigenen König preiszugeben.",whyMissP:"**Übersehen: {p}**. Angreifer: {a}. Die Deckung ({d}) kann nicht zurückschlagen, ohne den eigenen König preiszugeben.",whyPinA:"**{p}**: angegriffen von {a}, aber diese Figur ist an ihren König gefesselt und kann nicht schlagen.",behindP:"{p} (von hinten)",whyTip:"Tippe auf eine Erklärung, um nur ihre Linien zu sehen.",allDefended:"Jede angegriffene Figur auf diesem Brett war sicher gedeckt.",
+whyDef:"**{p}**: angegriffen, aber gedeckt. Deckung: {d}. Schlagen gewinnt nichts.",whyTrap:"Vorsicht: Wer mit {a} schlägt, lässt **{q}** hängen.",whyOkP:"**{p}**: hängt. Angreifer: {a}. Die Deckung ({d}) kann nicht zurückschlagen, ohne den eigenen König preiszugeben.",whyMissP:"**Übersehen: {p}**. Angreifer: {a}. Die Deckung ({d}) kann nicht zurückschlagen, ohne den eigenen König preiszugeben.",whyPinA:"**{p}**: angegriffen von {a}, aber diese Figur ist an ihren König gefesselt und kann nicht schlagen.",behindP:"{p} (von hinten)",whyTip:"Tippe auf eine Erklärung, um nur ihre Linien zu sehen.",fromGame:"Aus einer echten Partie auf Lichess",allDefended:"Jede angegriffene Figur auf diesem Brett war sicher gedeckt.",
 gameOver:"Spiel vorbei",runEnded:"Runde beendet",dailyTitle:"Tages-Challenge · {d}",practiceDone:"Training beendet",
 ranks:["Patzer","Kaffeehausspieler","Vereinsspieler","Experte","Meister","Großmeister"],
 newBest:"Neuer persönlicher Rekord!",bestN:"Rekord {n}",reachedLv:"Level {n} erreicht",memoryLbl:"Gedächtnisbretter",
@@ -923,7 +923,7 @@ whyOk:"**{p}**: peça pendurada. Atacantes: {a}. Sem defensores.",whyMiss:"**Esq
 whyOkK:"**{p}**: peça pendurada. Só o {k} defende, e ele não pode recapturar: {c} controla {sq}.",
 whyMissK:"**Esqueceu: {p}**. Só o {k} defende, e ele não pode recapturar: {c} controla {sq}.",whyOkC:"**{p}**: peça pendurada. Uma peça de menor valor a ataca ({a}): capturá-la ganha material apesar da defesa ({d}).",whyMissC:"**Esqueceu: {p}**. Uma peça de menor valor a ataca ({a}): capturá-la ganha material apesar da defesa ({d}).",whyOkX:"**{p}**: peça pendurada. Atacantes: {a}. Defensores: {d}. As trocas em {sq} ganham material.",whyMissX:"**Esqueceu: {p}**. Atacantes: {a}. Defensores: {d}. As trocas em {sq} ganham material.",
 whyEmpty:"**{sq}** estava vazia.",whyKing:"**{p}**: reis não contam.",whyNotAtt:"**{p}**: sem atacantes.",
-whyDef:"**{p}**: sob ataque, mas com defensores: {d}. Capturá-la não ganha nada.",whyTrap:"Cuidado: capturar com {a} deixa **{q}** pendurada.",whyOkP:"**{p}**: peça pendurada. Atacantes: {a}. O defensor ({d}) não pode recapturar sem expor o próprio rei.",whyMissP:"**Esqueceu: {p}**. Atacantes: {a}. O defensor ({d}) não pode recapturar sem expor o próprio rei.",whyPinA:"**{p}**: atacada por {a}, mas essa peça está cravada no rei e não pode capturar.",behindP:"{p} (por trás)",whyTip:"Toque em uma explicação para ver só as linhas dela.",allDefended:"Todas as peças atacadas neste tabuleiro estavam bem defendidas.",
+whyDef:"**{p}**: sob ataque, mas com defensores: {d}. Capturá-la não ganha nada.",whyTrap:"Cuidado: capturar com {a} deixa **{q}** pendurada.",whyOkP:"**{p}**: peça pendurada. Atacantes: {a}. O defensor ({d}) não pode recapturar sem expor o próprio rei.",whyMissP:"**Esqueceu: {p}**. Atacantes: {a}. O defensor ({d}) não pode recapturar sem expor o próprio rei.",whyPinA:"**{p}**: atacada por {a}, mas essa peça está cravada no rei e não pode capturar.",behindP:"{p} (por trás)",whyTip:"Toque em uma explicação para ver só as linhas dela.",fromGame:"De uma partida real no Lichess",allDefended:"Todas as peças atacadas neste tabuleiro estavam bem defendidas.",
 gameOver:"Fim de jogo",runEnded:"Partida encerrada",dailyTitle:"Diário · {d}",practiceDone:"Treino concluído",
 ranks:["Patzer","Jogador de café","Jogador de clube","Especialista","Mestre","Grande mestre"],
 newBest:"Novo recorde pessoal!",bestN:"Recorde {n}",reachedLv:"chegou ao nível {n}",memoryLbl:"tabuleiros de memória",
@@ -956,7 +956,7 @@ whyOk:"**{p}**: in presa. Attaccanti: {a}. Nessun difensore.",whyMiss:"**Da segn
 whyOkK:"**{p}**: in presa. Unico difensore: il {k}, che non può riprendere: {c} controlla {sq}.",
 whyMissK:"**Da segnare: {p}**. Unico difensore: il {k}, che non può riprendere: {c} controlla {sq}.",whyOkC:"**{p}**: in presa. Attaccante di minor valore ({a}): la cattura vince materiale nonostante la difesa ({d}).",whyMissC:"**Da segnare: {p}**. Attaccante di minor valore ({a}): la cattura vince materiale nonostante la difesa ({d}).",whyOkX:"**{p}**: in presa. Attaccanti: {a}. Difensori: {d}. Gli scambi in {sq} vincono materiale.",whyMissX:"**Da segnare: {p}**. Attaccanti: {a}. Difensori: {d}. Gli scambi in {sq} vincono materiale.",
 whyEmpty:"**{sq}** era vuota.",whyKing:"**{p}**: i re non contano.",whyNotAtt:"**{p}**: nessun attaccante.",
-whyDef:"**{p}**: sotto attacco ma con difensori: {d}. La cattura non vince nulla.",whyTrap:"Attenzione: catturare con {a} lascia **{q}** in presa.",whyOkP:"**{p}**: in presa. Attaccanti: {a}. Il difensore ({d}) non può riprendere senza esporre il proprio re.",whyMissP:"**Da segnare: {p}**. Attaccanti: {a}. Il difensore ({d}) non può riprendere senza esporre il proprio re.",whyPinA:"**{p}**: attaccato da {a}, ma quel pezzo è inchiodato al re e non può catturare.",behindP:"{p} (da dietro)",whyTip:"Tocca una spiegazione per vedere solo le sue linee.",allDefended:"Ogni pezzo attaccato in questa posizione era ben difeso.",
+whyDef:"**{p}**: sotto attacco ma con difensori: {d}. La cattura non vince nulla.",whyTrap:"Attenzione: catturare con {a} lascia **{q}** in presa.",whyOkP:"**{p}**: in presa. Attaccanti: {a}. Il difensore ({d}) non può riprendere senza esporre il proprio re.",whyMissP:"**Da segnare: {p}**. Attaccanti: {a}. Il difensore ({d}) non può riprendere senza esporre il proprio re.",whyPinA:"**{p}**: attaccato da {a}, ma quel pezzo è inchiodato al re e non può catturare.",behindP:"{p} (da dietro)",whyTip:"Tocca una spiegazione per vedere solo le sue linee.",fromGame:"Da una vera partita su Lichess",allDefended:"Ogni pezzo attaccato in questa posizione era ben difeso.",
 gameOver:"Partita finita",runEnded:"Partita interrotta",dailyTitle:"Sfida · {d}",practiceDone:"Allenamento finito",
 ranks:["Schiappa","Giocatore da bar","Giocatore di circolo","Esperto","Maestro","Gran maestro"],
 newBest:"Nuovo record personale!",bestN:"Record {n}",reachedLv:"livello {n} raggiunto",memoryLbl:"posizioni a memoria",
@@ -989,7 +989,7 @@ whyOk:"**{p}**：ハンギングピース。攻撃：{a}。守りなし。",whyM
 whyOkK:"**{p}**：ハンギングピース。守りは{k}だけだが取り返せない：{sq}には{c}が利いている。",
 whyMissK:"**見逃し：{p}**。守りは{k}だけだが取り返せない：{sq}には{c}が利いている。",whyOkC:"**{p}**：ハンギングピース。価値の低い駒（{a}）に攻撃されていて、守り（{d}）があっても取れば駒得。",whyMissC:"**見逃し：{p}**。価値の低い駒（{a}）に攻撃されていて、守り（{d}）があっても取れば駒得。",whyOkX:"**{p}**：ハンギングピース。攻撃：{a}。守り：{d}。{sq}での交換で駒得になる。",whyMissX:"**見逃し：{p}**。攻撃：{a}。守り：{d}。{sq}での交換で駒得になる。",
 whyEmpty:"**{sq}**は空きマスでした。",whyKing:"**{p}**：キングは数えません。",whyNotAtt:"**{p}**：攻撃されていません。",
-whyDef:"**{p}**：攻撃されているが守りあり。守り：{d}。取っても得にならない。",whyTrap:"注意：{a}で取ると、**{q}**がハンギングピースになる。",whyOkP:"**{p}**：ハンギングピース。攻撃：{a}。守りの{d}は、取り返すと自分のキングがさらされるため取り返せない。",whyMissP:"**見逃し：{p}**。攻撃：{a}。守りの{d}は、取り返すと自分のキングがさらされるため取り返せない。",whyPinA:"**{p}**：{a}に攻撃されているが、その駒はキングにピンされていて取れない。",behindP:"{p}（後ろから）",whyTip:"説明をタップすると、その駒の線だけが表示されます。",allDefended:"この盤面で攻撃されている駒はすべて十分に守られていました。",
+whyDef:"**{p}**：攻撃されているが守りあり。守り：{d}。取っても得にならない。",whyTrap:"注意：{a}で取ると、**{q}**がハンギングピースになる。",whyOkP:"**{p}**：ハンギングピース。攻撃：{a}。守りの{d}は、取り返すと自分のキングがさらされるため取り返せない。",whyMissP:"**見逃し：{p}**。攻撃：{a}。守りの{d}は、取り返すと自分のキングがさらされるため取り返せない。",whyPinA:"**{p}**：{a}に攻撃されているが、その駒はキングにピンされていて取れない。",behindP:"{p}（後ろから）",whyTip:"説明をタップすると、その駒の線だけが表示されます。",fromGame:"Lichessの実戦から",allDefended:"この盤面で攻撃されている駒はすべて十分に守られていました。",
 gameOver:"ゲームオーバー",runEnded:"終了",dailyTitle:"デイリー · {d}",practiceDone:"練習終了",
 ranks:["ヘボ","カフェ指し","クラブ選手","エキスパート","マスター","グランドマスター"],
 newBest:"自己ベスト更新！",bestN:"ベスト {n}",reachedLv:"到達レベル {n}",memoryLbl:"記憶モード",
@@ -1022,7 +1022,7 @@ whyOk:"**{p}**：悬子。攻击者：{a}。无保护。",whyMiss:"**漏选 {p}*
 whyOkK:"**{p}**：悬子。只有{k}保护，但它不能吃回：{c}控制着{sq}。",
 whyMissK:"**漏选 {p}**。只有{k}保护，但它不能吃回：{c}控制着{sq}。",whyOkC:"**{p}**：悬子。被价值更低的棋子攻击（{a}），虽有保护（{d}），吃掉它仍能赚子力。",whyMissC:"**漏选 {p}**。被价值更低的棋子攻击（{a}），虽有保护（{d}），吃掉它仍能赚子力。",whyOkX:"**{p}**：悬子。攻击者：{a}。保护者：{d}。在{sq}的兑换能赚子力。",whyMissX:"**漏选 {p}**。攻击者：{a}。保护者：{d}。在{sq}的兑换能赚子力。",
 whyEmpty:"**{sq}**是空格。",whyKing:"**{p}**：王不算。",whyNotAtt:"**{p}**：没有被攻击。",
-whyDef:"**{p}**：被攻击，但有保护：{d}。吃掉它得不到好处。",whyTrap:"小心：用{a}吃掉它，会让**{q}**变成悬子。",whyOkP:"**{p}**：悬子。攻击者：{a}。保护者（{d}）吃回会暴露自己的王，所以不能吃回。",whyMissP:"**漏选 {p}**。攻击者：{a}。保护者（{d}）吃回会暴露自己的王，所以不能吃回。",whyPinA:"**{p}**：受到{a}攻击，但该棋子被牵制在王上，不能吃。",behindP:"{p}（从后方）",whyTip:"点按一条说明，只显示它的连线。",allDefended:"这盘中所有被攻击的棋子都有足够的保护。",
+whyDef:"**{p}**：被攻击，但有保护：{d}。吃掉它得不到好处。",whyTrap:"小心：用{a}吃掉它，会让**{q}**变成悬子。",whyOkP:"**{p}**：悬子。攻击者：{a}。保护者（{d}）吃回会暴露自己的王，所以不能吃回。",whyMissP:"**漏选 {p}**。攻击者：{a}。保护者（{d}）吃回会暴露自己的王，所以不能吃回。",whyPinA:"**{p}**：受到{a}攻击，但该棋子被牵制在王上，不能吃。",behindP:"{p}（从后方）",whyTip:"点按一条说明，只显示它的连线。",fromGame:"来自Lichess的真实对局",allDefended:"这盘中所有被攻击的棋子都有足够的保护。",
 gameOver:"游戏结束",runEnded:"已结束",dailyTitle:"每日 · {d}",practiceDone:"练习结束",
 ranks:["臭棋篓子","茶馆棋手","俱乐部棋手","专家","大师","特级大师"],
 newBest:"刷新个人最佳！",bestN:"最佳 {n}",reachedLv:"达到等级{n}",memoryLbl:"记忆棋盘",
@@ -1055,7 +1055,7 @@ whyOk:"**{p}**: 행잉. 공격: {a}. 수비 없음.",whyMiss:"**놓침: {p}**. �
 whyOkK:"**{p}**: 행잉. 수비는 {k}뿐인데 되잡을 수 없음: {sq}는 {c}의 공격 범위.",
 whyMissK:"**놓침: {p}**. 수비는 {k}뿐인데 되잡을 수 없음: {sq}는 {c}의 공격 범위.",whyOkC:"**{p}**: 행잉. 더 싼 기물({a})이 공격해서, 수비({d})가 있어도 잡으면 이득.",whyMissC:"**놓침: {p}**. 더 싼 기물({a})이 공격해서, 수비({d})가 있어도 잡으면 이득.",whyOkX:"**{p}**: 행잉. 공격: {a}. 수비: {d}. {sq}에서 교환하면 이득.",whyMissX:"**놓침: {p}**. 공격: {a}. 수비: {d}. {sq}에서 교환하면 이득.",
 whyEmpty:"**{sq}**는 빈칸이었습니다.",whyKing:"**{p}**: 킹은 세지 않습니다.",whyNotAtt:"**{p}**: 공격받지 않음.",
-whyDef:"**{p}**: 공격받지만 수비 있음. 수비: {d}. 잡아도 이득 없음.",whyTrap:"주의: {a}(으)로 잡으면 **{q}**이(가) 행잉 기물이 됩니다.",whyOkP:"**{p}**: 행잉. 공격: {a}. 수비({d})는 되잡으면 자기 킹이 노출되어 되잡을 수 없음.",whyMissP:"**놓침: {p}**. 공격: {a}. 수비({d})는 되잡으면 자기 킹이 노출되어 되잡을 수 없음.",whyPinA:"**{p}**: {a}의 공격을 받지만, 그 기물은 킹에 핀되어 잡을 수 없음.",behindP:"{p}(뒤에서)",whyTip:"설명을 탭하면 그 기물의 선만 보입니다.",allDefended:"이 보드에서 공격받는 기물은 모두 충분히 수비되고 있었습니다.",
+whyDef:"**{p}**: 공격받지만 수비 있음. 수비: {d}. 잡아도 이득 없음.",whyTrap:"주의: {a}(으)로 잡으면 **{q}**이(가) 행잉 기물이 됩니다.",whyOkP:"**{p}**: 행잉. 공격: {a}. 수비({d})는 되잡으면 자기 킹이 노출되어 되잡을 수 없음.",whyMissP:"**놓침: {p}**. 공격: {a}. 수비({d})는 되잡으면 자기 킹이 노출되어 되잡을 수 없음.",whyPinA:"**{p}**: {a}의 공격을 받지만, 그 기물은 킹에 핀되어 잡을 수 없음.",behindP:"{p}(뒤에서)",whyTip:"설명을 탭하면 그 기물의 선만 보입니다.",fromGame:"Lichess 실전 대국에서",allDefended:"이 보드에서 공격받는 기물은 모두 충분히 수비되고 있었습니다.",
 gameOver:"게임 오버",runEnded:"종료",dailyTitle:"데일리 · {d}",practiceDone:"연습 끝",
 ranks:["하수","카페 기사","클럽 선수","엑스퍼트","마스터","그랜드마스터"],
 newBest:"개인 최고 기록!",bestN:"최고 {n}",reachedLv:"레벨 {n} 도달",memoryLbl:"기억 보드",
@@ -1088,7 +1088,7 @@ whyOk:"**{p}**: हैंगिंग। हमलावर: {a}। कोई �
 whyOkK:"**{p}**: हैंगिंग। सिर्फ़ {k} बचा रहा है, पर वापस नहीं मार सकता: {sq} पर {c} का नियंत्रण है।",
 whyMissK:"**छूटा: {p}**। सिर्फ़ {k} बचा रहा है, पर वापस नहीं मार सकता: {sq} पर {c} का नियंत्रण है।",whyOkC:"**{p}**: हैंगिंग। कम कीमत वाले मोहरे का हमला ({a}): बचाव ({d}) के बावजूद लेने में फ़ायदा है।",whyMissC:"**छूटा: {p}**। कम कीमत वाले मोहरे का हमला ({a}): बचाव ({d}) के बावजूद लेने में फ़ायदा है।",whyOkX:"**{p}**: हैंगिंग। हमलावर: {a}। रक्षक: {d}। {sq} पर अदला-बदली में फ़ायदा है।",whyMissX:"**छूटा: {p}**। हमलावर: {a}। रक्षक: {d}। {sq} पर अदला-बदली में फ़ायदा है।",
 whyEmpty:"**{sq}** खाली था।",whyKing:"**{p}**: राजा नहीं गिने जाते।",whyNotAtt:"**{p}**: कोई हमला नहीं।",
-whyDef:"**{p}**: हमला है, पर रक्षक भी: {d}। लेने में कोई फ़ायदा नहीं।",whyTrap:"सावधान: {a} से लेने पर **{q}** हैंगिंग रह जाता है।",whyOkP:"**{p}**: हैंगिंग। हमलावर: {a}। रक्षक ({d}) अपने राजा को खोले बिना वापस नहीं मार सकता।",whyMissP:"**छूटा: {p}**। हमलावर: {a}। रक्षक ({d}) अपने राजा को खोले बिना वापस नहीं मार सकता।",whyPinA:"**{p}**: {a} का हमला है, पर वह मोहरा अपने राजा पर पिन है और मार नहीं सकता।",behindP:"{p} (पीछे से)",whyTip:"किसी व्याख्या पर टैप करें, सिर्फ़ उसकी लाइनें दिखेंगी।",allDefended:"इस बोर्ड पर हमला झेल रहा हर मोहरा पूरी तरह सुरक्षित था।",
+whyDef:"**{p}**: हमला है, पर रक्षक भी: {d}। लेने में कोई फ़ायदा नहीं।",whyTrap:"सावधान: {a} से लेने पर **{q}** हैंगिंग रह जाता है।",whyOkP:"**{p}**: हैंगिंग। हमलावर: {a}। रक्षक ({d}) अपने राजा को खोले बिना वापस नहीं मार सकता।",whyMissP:"**छूटा: {p}**। हमलावर: {a}। रक्षक ({d}) अपने राजा को खोले बिना वापस नहीं मार सकता।",whyPinA:"**{p}**: {a} का हमला है, पर वह मोहरा अपने राजा पर पिन है और मार नहीं सकता।",behindP:"{p} (पीछे से)",whyTip:"किसी व्याख्या पर टैप करें, सिर्फ़ उसकी लाइनें दिखेंगी।",fromGame:"Lichess के असली खेल से",allDefended:"इस बोर्ड पर हमला झेल रहा हर मोहरा पूरी तरह सुरक्षित था।",
 gameOver:"गेम ओवर",runEnded:"खेल खत्म",dailyTitle:"डेली · {d}",practiceDone:"अभ्यास पूरा",
 ranks:["नौसिखिया","चायख़ाने का खिलाड़ी","क्लब खिलाड़ी","एक्सपर्ट","मास्टर","ग्रैंडमास्टर"],
 newBest:"नया निजी रिकॉर्ड!",bestN:"सर्वश्रेष्ठ {n}",reachedLv:"लेवल {n} तक पहुँचे",memoryLbl:"याददाश्त बोर्ड",
@@ -1121,7 +1121,7 @@ whyOk:"**{p}**: висить. Атакують: {a}. Захисників нем
 whyOkK:"**{p}**: висить. Захищає лише {k}, але відбити не може: {sq} контролює {c}.",
 whyMissK:"**Пропущено: {p}**. Захищає лише {k}, але відбити не може: {sq} контролює {c}.",whyOkC:"**{p}**: висить. Атакує дешевша фігура ({a}): взяття виграє матеріал попри захист ({d}).",whyMissC:"**Пропущено: {p}**. Атакує дешевша фігура ({a}): взяття виграє матеріал попри захист ({d}).",whyOkX:"**{p}**: висить. Атакують: {a}. Захищають: {d}. Розмін на {sq} виграє матеріал.",whyMissX:"**Пропущено: {p}**. Атакують: {a}. Захищають: {d}. Розмін на {sq} виграє матеріал.",
 whyEmpty:"Поле **{sq}** було порожнє.",whyKing:"**{p}**: королі не рахуються.",whyNotAtt:"**{p}**: атак немає.",
-whyDef:"**{p}**: під атакою, але є захист: {d}. Взяття нічого не виграє.",whyTrap:"Обережно: якщо бере {a}, **{q}** лишається висячою.",whyOkP:"**{p}**: висить. Атакують: {a}. Захисник ({d}) не може відбити, не відкривши свого короля.",whyMissP:"**Пропущено: {p}**. Атакують: {a}. Захисник ({d}) не може відбити, не відкривши свого короля.",whyPinA:"**{p}**: атакує {a}, але ця фігура зв'язана з королем і не може бити.",behindP:"{p} (ззаду)",whyTip:"Торкніться пояснення, щоб побачити лише його лінії.",allDefended:"Усі атаковані фігури на цій дошці були надійно захищені.",
+whyDef:"**{p}**: під атакою, але є захист: {d}. Взяття нічого не виграє.",whyTrap:"Обережно: якщо бере {a}, **{q}** лишається висячою.",whyOkP:"**{p}**: висить. Атакують: {a}. Захисник ({d}) не може відбити, не відкривши свого короля.",whyMissP:"**Пропущено: {p}**. Атакують: {a}. Захисник ({d}) не може відбити, не відкривши свого короля.",whyPinA:"**{p}**: атакує {a}, але ця фігура зв'язана з королем і не може бити.",behindP:"{p} (ззаду)",whyTip:"Торкніться пояснення, щоб побачити лише його лінії.",fromGame:"Зі справжньої партії на Lichess",allDefended:"Усі атаковані фігури на цій дошці були надійно захищені.",
 gameOver:"Гру закінчено",runEnded:"Забіг завершено",dailyTitle:"Щоденні · {d}",practiceDone:"Тренування завершено",
 ranks:["Партач","Кав’ярняний гравець","Клубний гравець","Експерт","Майстер","Гросмейстер"],
 newBest:"Новий особистий рекорд!",bestN:"Рекорд {n}",reachedLv:"досягнуто рівня {n}",memoryLbl:"дошки на пам’ять",
@@ -1154,7 +1154,7 @@ whyOk:"**{p}**: დაუცველია. უტევს: {a}. დამც�
 whyOkK:"**{p}**: დაუცველია. მხოლოდ {k} იცავს, მაგრამ უკან ვერ აიღებს: {sq}-ს {c} აკონტროლებს.",
 whyMissK:"**გამოტოვებული: {p}**. მხოლოდ {k} იცავს, მაგრამ უკან ვერ აიღებს: {sq}-ს {c} აკონტროლებს.",whyOkC:"**{p}**: დაუცველია. უფრო იაფი ფიგურა უტევს ({a}): აღება მასალას იგებს, დაცვის ({d}) მიუხედავად.",whyMissC:"**გამოტოვებული: {p}**. უფრო იაფი ფიგურა უტევს ({a}): აღება მასალას იგებს, დაცვის ({d}) მიუხედავად.",whyOkX:"**{p}**: დაუცველია. უტევს: {a}. იცავს: {d}. გაცვლა {sq}-ზე მასალას იგებს.",whyMissX:"**გამოტოვებული: {p}**. უტევს: {a}. იცავს: {d}. გაცვლა {sq}-ზე მასალას იგებს.",
 whyEmpty:"**{sq}** ცარიელი იყო.",whyKing:"**{p}**: მეფეები არ ითვლება.",whyNotAtt:"**{p}**: არავინ უტევს.",
-whyDef:"**{p}**: შეტევის ქვეშაა, მაგრამ დაცულია: {d}. აღება არაფერს იგებს.",whyTrap:"ფრთხილად: თუ {a} აიღებს, **{q}** დაუცველი დარჩება.",whyOkP:"**{p}**: დაუცველია. უტევს: {a}. დამცველი ({d}) უკან ვერ აიღებს ისე, რომ საკუთარი მეფე არ გახსნას.",whyMissP:"**გამოტოვებული: {p}**. უტევს: {a}. დამცველი ({d}) უკან ვერ აიღებს ისე, რომ საკუთარი მეფე არ გახსნას.",whyPinA:"**{p}**: უტევს {a}, მაგრამ ეს ფიგურა მეფესთან შეკრულია და აღება არ შეუძლია.",behindP:"{p} (უკნიდან)",whyTip:"შეეხეთ ახსნას, რომ მხოლოდ მისი ხაზები დაინახოთ.",allDefended:"ამ დაფაზე ყველა შეტევის ქვეშ მყოფი ფიგურა საიმედოდ იყო დაცული.",
+whyDef:"**{p}**: შეტევის ქვეშაა, მაგრამ დაცულია: {d}. აღება არაფერს იგებს.",whyTrap:"ფრთხილად: თუ {a} აიღებს, **{q}** დაუცველი დარჩება.",whyOkP:"**{p}**: დაუცველია. უტევს: {a}. დამცველი ({d}) უკან ვერ აიღებს ისე, რომ საკუთარი მეფე არ გახსნას.",whyMissP:"**გამოტოვებული: {p}**. უტევს: {a}. დამცველი ({d}) უკან ვერ აიღებს ისე, რომ საკუთარი მეფე არ გახსნას.",whyPinA:"**{p}**: უტევს {a}, მაგრამ ეს ფიგურა მეფესთან შეკრულია და აღება არ შეუძლია.",behindP:"{p} (უკნიდან)",whyTip:"შეეხეთ ახსნას, რომ მხოლოდ მისი ხაზები დაინახოთ.",fromGame:"ნამდვილი პარტიიდან Lichess-ზე",allDefended:"ამ დაფაზე ყველა შეტევის ქვეშ მყოფი ფიგურა საიმედოდ იყო დაცული.",
 gameOver:"თამაში დასრულდა",runEnded:"რაუნდი დასრულდა",dailyTitle:"დღის 10 · {d}",practiceDone:"ვარჯიში დასრულდა",
 ranks:["დამწყები","კაფეს მოთამაშე","კლუბის მოთამაშე","ექსპერტი","ოსტატი","დიდოსტატი"],
 newBest:"ახალი პირადი რეკორდი!",bestN:"რეკორდი {n}",reachedLv:"მიღწეული დონე {n}",memoryLbl:"მეხსიერების დაფები",
@@ -1785,8 +1785,56 @@ function hud(){
 }
 function stopTimers(){cancelAnimationFrame(G.raf);clearTimeout(G.flashT);clearTimeout(G.readyT)}
 
-function startGame(mode,k){
-  Object.assign(G,{mode,score:0,streak:0,bestStreak:0,run:0,boards:0,perfect:0,found:0,total:0,wrong:0,idx:0,grid:[],lives:3,done:false});
+
+/* ---------- real-game positions ---------- */
+// Boards come from real Lichess games: positions/*.json, built by tools/build_positions.py and topped up weekly.
+// A chunk holds up to 250 positions per level; a record is [FEN board, game id, ply, hanging count].
+// The generator stays as the fallback (offline before any chunk was saved, or the file opened from disk)
+// and for the first campaign chapter, whose tiny boards teach the idea.
+const POOL={idx:null,chunks:{},loading:{}};
+const recKey=r=>r[1]+':'+r[2];
+// Most real positions have nothing hanging, so those are picked about 1 time in 5, close to the generator's rate.
+const pickW=(L,rand)=>{const z=L.filter(r=>!r[3]),h=L.filter(r=>r[3]),from=z.length&&(!h.length||rand()<.2)?z:h;return from[Math.floor(rand()*from.length)]};
+async function poolIndex(){
+  if(POOL.idx)return POOL.idx;
+  const r=await fetch('./positions/index.json');if(!r.ok)throw Error('pool '+r.status);
+  return POOL.idx=await r.json();
+}
+function poolChunk(k){
+  return POOL.loading[k]||(POOL.loading[k]=fetch(`./positions/${k}.json`).then(r=>{if(!r.ok)throw Error('chunk '+r.status);return r.json()})
+    .then(d=>POOL.chunks[k]=d).catch(e=>{delete POOL.loading[k];throw e}));
+}
+// loads one more chunk the player hasn't had yet, picked at random
+async function poolMore(){
+  try{const ix=await poolIndex(),free=[];for(let k=1;k<=ix.chunks;k++)if(!POOL.loading[k])free.push(k);
+    if(free.length)await poolChunk(free[Math.floor(Math.random()*free.length)])}catch(e){}
+}
+// a random position of this level the player hasn't seen (remembered across visits), or null if none is loaded yet
+function pickReal(level){
+  const seen=new Set(D.seenPos||[]),all=[],fresh=[];
+  for(const d of Object.values(POOL.chunks))for(const r of d.L[level-1]||[]){all.push(r);if(!seen.has(recKey(r)))fresh.push(r)}
+  if(fresh.length<20)poolMore();
+  const from=fresh.length?fresh:POOL.idx&&Object.keys(POOL.chunks).length>=POOL.idx.chunks?all:[];
+  if(!from.length)return null;
+  const r=pickW(from,Math.random);
+  D.seenPos=[...(D.seenPos||[]).slice(-7999),recKey(r)];save();
+  return r;
+}
+function posFromRec(r){
+  const B=Array(64).fill(null);let i=0;
+  for(const ch of r[0]){if(ch==='/')continue;if(ch>='1'&&ch<='8')i+=+ch;else B[i++]={c:ch<'a'?'w':'b',t:ch.toLowerCase()}}
+  const att=analyse(B);return{B,att,...hanging(B,att),src:{id:r[1],ply:r[2]}};
+}
+// The Daily: the same 10 real positions for everyone, from the chunks that never change (1..dailyBase)
+async function dailySet(day=today()){
+  const ix=await poolIndex(),base=await Promise.all(Array.from({length:ix.dailyBase},(_,k)=>poolChunk(k+1))),r=mulberry(hashStr('lpr-daily-'+day)),used=new Set();
+  return DAILY_LV.map(lv=>{const L=base.flatMap(d=>d.L[lv-1]);let x,n=0;do x=pickW(L,r);while(used.has(x)&&++n<50);used.add(x);return x});
+}
+async function startGame(mode,k){
+  let set=null;
+  if(mode==='daily'){if(POOL.busy)return;POOL.busy=1; // a second tap while the set loads does nothing
+    try{set=await Promise.race([dailySet(),new Promise((_,no)=>setTimeout(no,6000))])}catch(e){}finally{POOL.busy=0}}
+  G.dailySet=set;Object.assign(G,{mode,score:0,streak:0,bestStreak:0,run:0,boards:0,perfect:0,found:0,total:0,wrong:0,idx:0,grid:[],lives:3,done:false});
   G.lv=mode==='campaign'?LV[k-1]:null;G.hi=mode==='hall'||mode==='mine'?k:null;G.results=[];
   G.level=mode==='practice'?D.pLevel:mode==='campaign'?G.lv.gen:mode==='hall'||mode==='mine'?5:1;
   rng=mode==='daily'?mulberry(hashStr('lpr-daily-'+today())):Math.random;
@@ -1800,7 +1848,7 @@ function newBoard(){
   else if(G.mode==='arcade')G.flash=(G.boards+1)%5===0;
   else if(story())G.flash=false;
   else G.flash=D.pFlash;
-  if(story())G.pos=posOf(SET()[G.hi]);else G.pos=generate(G.level);G.sel.clear();$('#hallBox').hidden=true;$('#hallBox').innerHTML='';
+  if(story())G.pos=posOf(SET()[G.hi]);else{const r=G.mode==='daily'?G.dailySet&&G.dailySet[G.idx]:G.mode==='campaign'&&G.lv.ch===0?null:pickReal(G.level);G.pos=r?posFromRec(r):generate(G.level)}G.sel.clear();$('#hallBox').hidden=true;$('#hallBox').innerHTML='';
   for(const q of['#sideW .tmv','#sideB .tmv']){const e=$(q);e.className='tmv';e.textContent=''}G.phase='play';G.lastSec=0;G.end=0;
   lines.innerHTML='';why.innerHTML='';$('#revStory').innerHTML='';$('#whyBtn').hidden=true;$('#whyBtn').classList.remove('hot');board.classList.remove('hid');
   $('#play').classList.toggle('story',story());$('#play').classList.remove('rev');
@@ -1916,8 +1964,9 @@ function reveal(timeout){
   // each colour's own score beside its name, so a missed piece on one side is plain to see
   for(const c of['w','b']){const n=H.filter(i=>B[i].c===c).length,f=ok.filter(i=>B[i].c===c).length,e=$(c==='w'?'#sideW .tmv':'#sideB .tmv');
     if(n){e.textContent=(f===n?'✓ ':'')+fmt(f)+'/'+fmt(n);e.className='tmv on'+(f<n?' part':'')}}
+  const src=G.pos.src?`<li class="tip src"><a href="https://lichess.org/${encodeURIComponent(G.pos.src.id)}#${G.pos.src.ply}" target="_blank" rel="noopener">${esc(t('fromGame'))} ↗</a></li>`:'';
   why.innerHTML=(out.some(o=>o[3]!==undefined)&&lines.querySelector('line')?`<li class="tip">${esc(t('whyTip'))}</li>`:'')+out.map(([k,s,i,f])=>`<li class="${k}">${f===undefined?`<span class="wt">${tag(i)}${rich(s)}</span>`
-    :`<button type="button" class="wt" data-t="${f}" aria-pressed="false">${tag(i)}${rich(s)}</button>`}</li>`).join('');
+    :`<button type="button" class="wt" data-t="${f}" aria-pressed="false">${tag(i)}${rich(s)}</button>`}</li>`).join('')+src;
   $('#play').classList.add('rev');const wb=$('#whyBtn');wb.textContent=t(story()?'storyBtn':'whyBtn');$('#revTitle').textContent=wb.textContent;wb.hidden=!out.length&&!story();
   G.done=story()||(G.mode==='arcade'&&G.lives<=0)||(G.mode==='daily'&&G.idx>=10)||(G.mode==='campaign'&&G.idx>=5);
   go.textContent=G.done?t('seeResults'):t('nextBoard');
@@ -2187,6 +2236,7 @@ const howDone=()=>{if(!D.howSeen){D.howSeen=true;save()}$('#newHere').hidden=tru
 $('#newHere').hidden=!!D.howSeen;
 // New version: an open copy (a tab left open, an installed app) checks now and then whether a newer build is online,
 // and the home screen offers a one-tap reload. It never interrupts a game: the banner only shows on the home screen.
+if(location.protocol!=='file:')poolIndex().then(poolMore).catch(()=>{});
 const BUILD=document.querySelector('meta[name=build]').content;
 async function checkUpdate(){
   if(!navigator.onLine||!$('#upd').hidden||location.protocol==='file:')return;
@@ -2200,7 +2250,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdat
 (()=>{const go=new URLSearchParams(location.search).get('go');if(!go)return;
   history.replaceState(history.state,'',location.pathname);
   const b={daily:'#mDaily',arcade:'#mArcade',hall:'#mHall',mine:'#mMine',campaign:'#mPlay'}[go];if(b)setTimeout(()=>$(b).click(),0)})();
-window.__lpr={HALL,hallPos,showHall,CH,scanGame,liGames,ccGames,mineLoad,showMine,MINE,analyse,hanging,hangInfo,trapInfo,generate,attacks,startGame,newBoard,reveal,tap,endGame,G,LV,DAILY_LV,DAILY_FLASH,mulberry,hashStr,today,D,setRng:f=>{rng=f}};
+window.__lpr={HALL,hallPos,showHall,CH,scanGame,liGames,ccGames,mineLoad,showMine,MINE,analyse,hanging,hangInfo,trapInfo,generate,pickReal,posFromRec,dailySet,poolIndex,poolChunk,POOL,attacks,startGame,newBoard,reveal,tap,endGame,G,LV,DAILY_LV,DAILY_FLASH,mulberry,hashStr,today,D,setRng:f=>{rng=f}};
 }
 </script>
 </body>

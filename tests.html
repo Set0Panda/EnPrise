@@ -106,13 +106,28 @@ function run(L){
   catch(e){check('Ruy Lopez opening replays, castling included',false,e.message)}
 }
 
+// 7. the real-game pool: every stored position is legal-looking, in the right level, and the game's rules
+// find exactly as many hanging pieces as the builder (tools/build_positions.py) did
+async function pool(L){
+  const ix=await L.poolIndex();check('Real-game positions load',ix.chunks>=1&&ix.dailyBase>=1,`${ix.chunks} chunks, Daily uses 1-${ix.dailyBase}`);
+  const tops=[8,11,14,17,20,23,26,28,30,32],bad=[];let n=0;const per=[];
+  for(let k=1;k<=ix.chunks;k++){const d=await L.poolChunk(k);
+    d.L.forEach((lv,li)=>{per[li]=(per[li]||0)+lv.length;for(const r of lv){n++;const p=L.posFromRec(r),pcs=p.B.filter(Boolean);
+      if(pcs.filter(x=>x.t==='k').length!==2||!pcs.some(x=>x.t==='k'&&x.c==='w'))bad.push(r[1]+': kings');
+      if(pcs.length>tops[li]||(li&&pcs.length<=tops[li-1]))bad.push(r[1]+': level');
+      if(p.H.length!==r[3])bad.push(`${r[1]}#${r[2]}: game finds ${p.H.length}, builder ${r[3]}`)}})}
+  check('Every real-game position matches the rules and its level',!bad.length,bad.slice(0,5).join('; ')||`${n} positions, per level ${per.join('/')}`);
+  const a=await L.dailySet('2027-01-01'),b=await L.dailySet('2027-01-01'),c=await L.dailySet('2027-01-02');
+  check('Daily: same 10 boards for a given day, different the next day',a.length===10&&a.every((r,i)=>r===b[i])&&a.some((r,i)=>r!==c[i]),a.map(r=>r[1]).join(' '));
+}
+
 const fr=document.getElementById('game');
 fr.addEventListener('load',()=>{
   const L=fr.contentWindow.__lpr;
   if(!L){check('Game loads and exposes its test hook',false);render();return}
   check('Game loads and exposes its test hook',true);
   try{run(L)}catch(e){check('Tests ran without crashing',false,e.stack||e.message)}
-  render();
+  pool(L).catch(e=>check('Real-game positions load',false,e.message)).finally(render);
 });
 </script>
 </body>

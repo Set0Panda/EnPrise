@@ -2,7 +2,7 @@
 
 **Play it: https://set0panda.github.io/EnPrise/**
 
-*En prise* is the chess term for a piece the opponent can win by taking it. This is a chess blunder-check game. A random position appears; tap every piece that is **hanging**, for both colours, before the clock runs out: attacked with no defender, or attacked by a cheaper piece, or outnumbered so that the trades win material. The reveal sweeps the board, draws the attacking lines, and explains every answer.
+*En prise* is the chess term for a piece the opponent can win by taking it. This is a chess blunder-check game. A position from a real game appears; tap every piece that is **hanging**, for both colours, before the clock runs out: attacked with no defender, or attacked by a cheaper piece, or outnumbered so that the trades win material. The reveal sweeps the board, draws the attacking lines, and explains every answer.
 
 Most club games are lost to a hanging piece someone didn't notice. This drills exactly that scan.
 
@@ -19,7 +19,15 @@ The game used to be called Loose Piece Radar, in a repo named BlunderChecker. Th
 
 ## Boards
 
-Random boards are drawn from a real army (at most 8 pawns, 2 knights, 2 bishops, 2 rooks and a queen per side, every side with at least one piece, a pair of bishops on opposite colours), with neither king in check and a side to move. The number of hanging pieces is picked first, so "nothing hanging" comes up about 12% of the time on the lower levels and other counts are evenly spread. On the most crowded boards (levels 8–10) a position with nothing hanging is rare, as in real games.
+**Real games.** Arcade, Daily 10, Practice and the campaign from chapter 2 on use positions from real games: Lichess arena tournaments of every rating, which Lichess publishes free for any use (CC0). `tools/build_positions.py` replays each game and keeps positions after quiet moves (no capture just made, nobody in check), so a hanging piece is truly loose and not just waiting to be taken back. It keeps at most one position with something hanging and one with nothing hanging per game, and sorts them into the 10 levels by the number of pieces on the board (level 1: up to 8, level 10: 31–32).
+
+- The positions live in `positions/` as chunk files of up to 250 per level, loaded one at a time as needed and saved for offline play. After Check, the Why? list links to the game on Lichess at that move.
+- Most real positions have nothing hanging, so those are picked about 1 time in 5.
+- Boards are picked at random, and the app remembers the last 8,000 it showed you so they don't repeat.
+- Daily 10 picks its boards from the day's date, so everyone gets the same set; it only uses the first chunks (`dailyBase` in `positions/index.json`), which never change.
+- A GitHub Action (`.github/workflows/positions.yml`) adds a fresh chunk of about 2,500 positions every Monday. Published chunks are never edited. To add more by hand: `py -3 tools/build_positions.py --chunks 2`.
+
+**Generated boards** are the fallback when no positions can be loaded (offline before any were saved, or the file opened from disk) and are used for the first campaign chapter, whose very small boards teach the idea. They are drawn from a real army (at most 8 pawns, 2 knights, 2 bishops, 2 rooks and a queen per side, every side with at least one piece, a pair of bishops on opposite colours), with neither king in check and a side to move. The number of hanging pieces is picked first, so "nothing hanging" comes up about 12% of the time on the lower levels and other counts are evenly spread. On the most crowded boards (levels 8–10) a position with nothing hanging is rare, as in real games.
 
 My games uses a built-in move checker (verified against the standard perft counts) to replay each game, and only counts pieces that were truly free (no defender, or a king that couldn't take back), so its cards can say "free to take". Without an engine it uses material a few moves later to skip trades and tricks: a blunder must leave the player at least 2 points down five plies on, a missed piece must not have been won anyway within two moves, pawns are left out, and a piece taken back on the square where it just captured or promoted counts as an exchange.
 
@@ -61,7 +69,7 @@ The reveal names which of these applies to every piece. Red arrows show the atta
 
 ## Tests
 
-Open `tests.html` (served over http, like the game) to run the rule tests in the browser. It loads the real game and checks the rule cases above (pins and x-rays included), the How to play example, that the piece actually taken in each Hall of Fame game counts as hanging, 400 generated boards (valid armies, no king in check, answers matching the rules), and the My games move checker against the standard perft counts.
+Open `tests.html` (served over http, like the game) to run the rule tests in the browser. It loads the real game and checks the rule cases above (pins and x-rays included), the How to play example, every stored real-game position (both kings present, the right level, and the game's rules finding as many hanging pieces as the builder), that the Daily gives the same set for a given day, that the piece actually taken in each Hall of Fame game counts as hanging, 400 generated boards (valid armies, no king in check, answers matching the rules), and the My games move checker against the standard perft counts.
 
 ## Languages
 
