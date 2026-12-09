@@ -50,15 +50,15 @@ A piece hangs if the other side can win material by taking it. Values: pawn 1, k
 - **No defender.** At least one enemy piece attacks it and no friendly piece defends it.
 - **Cheaper attacker.** An enemy piece worth less attacks it, even if it is defended (a rook attacked by a pawn hangs).
 - **Losing trades.** Otherwise the exchange on its square is played out, each side taking back with its cheapest piece first and stopping when carrying on would lose. If the attacker comes out ahead, the piece hangs (a pawn attacked by two rooks and defended by one rook hangs; a pawn attacked by two knights and defended by a pawn doesn't).
-- A king only counts as a defender if it could safely take back. If the square is also covered by another enemy piece, the king can't recapture. A king can only join an exchange as the last piece in.
+- Only legal captures count. A piece pinned to its own king can't take or take back, and a king can't take back on a square another enemy piece covers.
+- X-rays count: pieces lined up behind each other (doubled rooks, a queen behind a bishop) join the exchange as the piece in front is traded off.
 - Kings themselves never count as hanging, and neither king starts in check.
-- Pins and x-rays are ignored: a pinned piece still counts as a defender, and only pieces with a direct line to the square take part.
 
-The reveal names which of these applies to every piece.
+The reveal names which of these applies to every piece. Red arrows show the attackers; blue dashed lines show the defenders that take back, including for any piece you marked that was actually safe.
 
 ## Tests
 
-Open `tests.html` (served over http, like the game) to run the rule tests in the browser. It loads the real game and checks the rule cases above, the How to play example, that the piece actually taken in each Hall of Fame game counts as hanging, 400 generated boards (valid armies, no king in check, answers matching the rules), and the My games move checker against the standard perft counts.
+Open `tests.html` (served over http, like the game) to run the rule tests in the browser. It loads the real game and checks the rule cases above (pins and x-rays included), the How to play example, that the piece actually taken in each Hall of Fame game counts as hanging, 400 generated boards (valid armies, no king in check, answers matching the rules), and the My games move checker against the standard perft counts.
 
 ## Languages
 

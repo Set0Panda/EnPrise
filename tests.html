@@ -42,7 +42,7 @@ function fen(f){const[b,turn,cs,ep]=f.split(' ');const B=[];
   return{B,turn,cs:cs==='-'?'':cs,ep:ep==='-'?-1:SQ(ep)}}
 
 function run(L){
-  const kind=h=>h.cheap!==undefined?'cheap':h.trade?'trade':h.king!==undefined?'king':'free';
+  const kind=h=>h.pin?'pin':h.cheap!==undefined?'cheap':h.trade?'trade':h.king!==undefined?'king':'free';
   const hangs=s=>{const B=board(s);const r=L.hanging(B,L.analyse(B));return r.H.map(i=>NAME(i)+':'+kind(r.info[i])).sort().join(' ')||'none'};
 
   // 1. what counts as hanging
@@ -56,7 +56,10 @@ function run(L){
     ['A lone enemy king cannot take a defended piece','wKa1 wPd4 wPc3 bKe5','none'],
     ['King cannot take back on a covered square','wKa1 wNb2 bKh8 bRb8 bBe5','b2:king'],
     ['Kings never count as hanging','wKe4 bKh8 bRe8','none'],
-    ['Pinned defender still counts (pins ignored)','wKe1 wNe2 wPd4 bKh8 bRe8 bBb6','none'],
+    ['A defender pinned to its king cannot take back','wKe1 wNe2 wPd4 bKh8 bRe8 bBb6','d4:pin'],
+    ['An attacker pinned to its king cannot take','wKa1 wBd5 wRe1 bKe8 bNe7','none'],
+    ['X-ray attacker: doubled rooks win a bishop defended once','wKa1 wBd4 wRh4 bKa8 bRd7 bRd8','d4:trade'],
+    ['X-ray defender: doubled rooks keep a knight safe','wKa1 wNd4 wRd2 wRd1 bKh8 bRd7 bRb4','none'],
   ];
   for(const[n,s,want]of RULES){const got=hangs(s);check(n,got===want,`${s} → ${got}${got===want?'':' (want '+want+')'}`)}
 
