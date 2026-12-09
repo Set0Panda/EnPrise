@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="2026-12-09.6">
+<meta name="build" content="2026-12-09.7">
 <meta name="theme-color" content="#14301f">
 <meta name="description" content="Chess board-vision trainer: tap every hanging piece before the clock runs out. Campaign, daily set, arcade and famous games. Works offline.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1880,7 +1880,8 @@ function readyGo(){
 function boardGo(){
   drawBoard(true);hud();
   if(G.flash){
-    const showT=Math.max(2.5,7-G.level*.5);
+    // time to memorise grows with the board: 4 s for a small endgame, up to 10 s for a full board
+    const showT=Math.round(Math.min(10,Math.max(4,2+.25*G.pos.B.filter(Boolean).length))*2)/2;
     msg.innerHTML=rich(t('flashMsg',{s:showT}),'strong');
     G.flashT=setTimeout(()=>{G.phase='hidden';board.classList.add('hid');SFX.hide();drawBoard();
       msg.textContent=t('flashTap');if(G.limit)startClock()},showT*1000);
@@ -1926,7 +1927,10 @@ function reveal(timeout){
   G.phase='reveal';board.classList.remove('hid');
   const ok=[...G.sel].filter(i=>Hs.has(i)),bad=[...G.sel].filter(i=>!Hs.has(i)),miss=H.filter(i=>!G.sel.has(i));
   const perfect=!bad.length&&!miss.length,m=mult();
-  const pts=perfect?Math.round((ok.length*(100+10*G.level)+Math.round(left*5)+(H.length?0:150))*m):ok.length*50;
+  // A perfect board scores each piece by how hard it was to judge (free < king can't take back < pin or cheaper
+  // attacker < winning trade), plus 5 per piece on the board, so a full real middlegame pays more than an endgame.
+  const kindPts=h=>h.trade?125:h.pin||h.cheap!==undefined?75:h.king!==undefined?50:0;
+  const pts=perfect?Math.round((ok.reduce((a,i)=>a+100+10*G.level+kindPts(info[i]),0)+5*B.filter(Boolean).length+Math.round(left*5)+(H.length?0:150))*m):ok.length*50;
   G.score+=pts;G.boards++;G.found+=ok.length;G.total+=H.length;G.wrong+=bad.length;
   let lvUp=false;
   if(perfect){G.streak++;G.perfect++;G.run++;G.bestStreak=Math.max(G.bestStreak,G.streak);

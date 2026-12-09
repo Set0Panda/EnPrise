@@ -11,7 +11,7 @@ The game used to be called Loose Piece Radar, in a repo named BlunderChecker. Th
 ## Modes
 
 - **Campaign** — a level map of 24 levels in 6 chapters, named after the ranks (Patzer → Grandmaster). Each level is 5 boards; 3, 4 or 5 perfect boards earn 1, 2 or 3 stars and unlock the next level. Every level adds pieces and takes time off the clock, and memory boards appear from chapter 3 (two per level from chapter 5).
-- **Arcade** — 3 lives, endless. Three perfect boards in a row moves you up a level (more pieces, and less time until the clock levels off around 13–14 seconds). Every 5th board is a **memory round**: the pieces vanish after a few seconds and you tap the squares from memory. Any miss or wrong tap costs a life. Ends with a rank, from *Patzer* to *Grandmaster*.
+- **Arcade** — 3 lives, endless. Three perfect boards in a row moves you up a level (more pieces, and less time until the clock levels off around 13–14 seconds). Every 5th board is a **memory round**: the pieces vanish after a few seconds (4 for a small endgame, up to 10 for a full board) and you tap the squares from memory. Any miss or wrong tap costs a life. Ends with a rank, from *Patzer* to *Grandmaster*.
 - **Daily 10** — ten boards, the same for everyone on a given day (seeded from the date), ramping from level 1 to 7 with two memory rounds. Finish to get a shareable emoji grid to paste into your club chat.
 - **Practice** — no clock, no lives. Pick level 1–10 (the picker shows its piece count, from 3–8 pieces at level 1 to 31–32 at level 10) and optionally turn on memory boards.
 - **Hall of Fame** — 12 real positions from famous games, from the Immortal Game (1851) to Kasparov's Immortal (1999). Each is the moment just before a hanging piece was actually taken. Find the hanging pieces, guess which one was taken next, then read a short story of the game with a link to its Wikipedia article.
@@ -38,7 +38,7 @@ Hall of Fame positions were made by replaying each game's moves from Wikipedia w
 - **Both colours, every board:** whose move it is plays no part, so the game doesn't show it. After Check, each side's name shows how many of that colour's hanging pieces you found (✓ 1/1, or 0/1 in amber).
 - **Trap warnings:** the Why? list warns when taking a hanging piece is still a mistake, because the piece that takes was the only guard of something worth as much or more (e.g. Qxa7+ leaves the rook it guarded to the king).
 - **Clock:** about 20 seconds at level 1, shrinking with the level but never below 12, plus a quarter second for every piece beyond 16 (a full level-10 board gets 14). Campaign levels use the same rule or their own time, whichever is longer.
-- Perfect board: 100 + 10 × level per hanging piece, plus 5 per second left, plus 150 for correctly calling a board with nothing hanging.
+- Perfect board: for each hanging piece 100 + 10 × level, plus a bonus for how hard it was to judge (king can't take back +50, pinned defender or cheaper attacker +75, winning trade +125); plus 5 per piece on the board, 5 per second left, and 150 for correctly calling a board with nothing hanging.
 - Perfect boards build a combo: ×1.25 per board in a row, up to ×3.
 - Imperfect board: 50 per piece found, combo resets.
 
