@@ -7,7 +7,8 @@ are on the board. Positions are written as chunk files of up to 250 per level:
 
   positions/index.json   {"v":1,"chunks":N,"dailyBase":K,"tours":[ids already used]}
   positions/N.json       {"v":1,"L":[[level 1 records], ..., [level 10 records]]}
-  record                 [board part of a FEN, Lichess game id, ply, number of hanging pieces]
+  record                 [board part of a FEN, Lichess game id, ply, number of hanging pieces,
+                          last move from-square, to-square (0 = a8 ... 63 = h1)]
 
 Chunks are never changed once published, so the Daily (which only uses chunks 1..dailyBase) is the same
 for everyone. Run with --chunks N to add N new chunks. Standard library only; games are CC0 Lichess data.
@@ -154,7 +155,7 @@ def sq(s):
 
 
 def play(B, san, c, ep):
-    """Plays one SAN move for colour c. Returns (board, captured?, new ep square)."""
+    """Plays one SAN move for colour c. Returns (board, captured?, new ep square, (from, to))."""
     s = san.rstrip('+#!?')
     B = B[:]
     if s in ('O-O', 'O-O-O'):
@@ -162,7 +163,7 @@ def play(B, san, c, ep):
         kf, rf, kt, rt = (4, 7, 6, 5) if s == 'O-O' else (4, 0, 2, 3)
         B[r * 8 + kt], B[r * 8 + rt] = B[r * 8 + kf], B[r * 8 + rf]
         B[r * 8 + kf] = B[r * 8 + rf] = None
-        return B, False, -1
+        return B, False, -1, (r * 8 + kf, r * 8 + kt)
     promo = None
     if '=' in s:
         s, promo = s.split('=')
@@ -200,7 +201,7 @@ def play(B, san, c, ep):
         if promo:
             B2[to] = (c, promo)
         nep = (i + to) // 2 if t == 'p' and abs(to - i) == 16 else -1
-        cands.append((B2, cap, nep))
+        cands.append((B2, cap, nep, (i, to)))
     if len(cands) != 1:
         raise ValueError('bad move ' + san)
     return cands[0]
@@ -228,19 +229,19 @@ def positions_of(game):
     sans = game['moves'].split()
     B, c, ep, out = start(), 'w', -1, []
     for ply, san in enumerate(sans, 1):
-        B, cap, ep = play(B, san, c, ep)
+        B, cap, ep, mv = play(B, san, c, ep)
         c = opp(c)
         if ply < 12 or cap or '+' in san or '#' in san:
             continue
         if hitters(B, king_at(B, c), opp(c)):
             continue
-        out.append((ply, B))
+        out.append((ply, B, mv))
     if not out:
         return []
     random.shuffle(out)
-    hung = [(p, b, h) for p, b in out for h in [hanging_count(b)] if 0 < h <= 4][:1]
-    calm = [(p, b, 0) for p, b in out if hanging_count(b) == 0 and all(abs(p - q) > 8 for q, _, _ in hung)][:1]
-    return [[fen(b), game['id'], p, h] for p, b, h in hung + calm]
+    hung = [(p, b, h, m) for p, b, m in out for h in [hanging_count(b)] if 0 < h <= 4][:1]
+    calm = [(p, b, 0, m) for p, b, m in out if hanging_count(b) == 0 and all(abs(p - q) > 8 for q, _, _, _ in hung)][:1]
+    return [[fen(b), game['id'], p, h, m[0], m[1]] for p, b, h, m in hung + calm]
 
 
 # ---- Lichess ----

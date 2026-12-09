@@ -115,8 +115,9 @@ async function pool(L){
     d.L.forEach((lv,li)=>{per[li]=(per[li]||0)+lv.length;for(const r of lv){n++;const p=L.posFromRec(r),pcs=p.B.filter(Boolean);
       if(pcs.filter(x=>x.t==='k').length!==2||!pcs.some(x=>x.t==='k'&&x.c==='w'))bad.push(r[1]+': kings');
       if(pcs.length>tops[li]||(li&&pcs.length<=tops[li-1]))bad.push(r[1]+': level');
+      if(!p.lm||p.B[p.lm[0]]||!p.B[p.lm[1]])bad.push(r[1]+': last move');
       if(p.H.length!==r[3])bad.push(`${r[1]}#${r[2]}: game finds ${p.H.length}, builder ${r[3]}`)}})}
-  check('Every real-game position matches the rules and its level',!bad.length,bad.slice(0,5).join('; ')||`${n} positions, per level ${per.join('/')}`);
+  check('Every real-game position matches the rules, its level and its last move',!bad.length,bad.slice(0,5).join('; ')||`${n} positions, per level ${per.join('/')}`);
   const a=await L.dailySet('2027-01-01'),b=await L.dailySet('2027-01-01'),c=await L.dailySet('2027-01-02');
   check('Daily: same 10 boards for a given day, different the next day',a.length===10&&a.every((r,i)=>r===b[i])&&a.some((r,i)=>r!==c[i]),a.map(r=>r[1]).join(' '));
 }
