@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="2026-12-09.5">
+<meta name="build" content="2026-12-09.6">
 <meta name="theme-color" content="#14301f">
 <meta name="description" content="Chess board-vision trainer: tap every hanging piece before the clock runs out. Campaign, daily set, arcade and famous games. Works offline.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1789,8 +1789,7 @@ function stopTimers(){cancelAnimationFrame(G.raf);clearTimeout(G.flashT);clearTi
 /* ---------- real-game positions ---------- */
 // Boards come from real Lichess games: positions/*.json, built by tools/build_positions.py and topped up weekly.
 // A chunk holds up to 250 positions per level; a record is [FEN board, game id, ply, hanging count].
-// The generator stays as the fallback (offline before any chunk was saved, or the file opened from disk)
-// and for the first campaign chapter, whose tiny boards teach the idea.
+// The generator is only the fallback: offline before any chunk was saved, or the file opened from disk.
 const POOL={idx:null,chunks:{},loading:{}};
 const recKey=r=>r[1]+':'+r[2];
 // Most real positions have nothing hanging, so those are picked about 1 time in 5, close to the generator's rate.
@@ -1848,7 +1847,7 @@ function newBoard(){
   else if(G.mode==='arcade')G.flash=(G.boards+1)%5===0;
   else if(story())G.flash=false;
   else G.flash=D.pFlash;
-  if(story())G.pos=posOf(SET()[G.hi]);else{const r=G.mode==='daily'?G.dailySet&&G.dailySet[G.idx]:G.mode==='campaign'&&G.lv.ch===0?null:pickReal(G.level);G.pos=r?posFromRec(r):generate(G.level)}G.sel.clear();$('#hallBox').hidden=true;$('#hallBox').innerHTML='';
+  if(story())G.pos=posOf(SET()[G.hi]);else{const r=G.mode==='daily'?G.dailySet&&G.dailySet[G.idx]:pickReal(G.level);G.pos=r?posFromRec(r):generate(G.level)}G.sel.clear();$('#hallBox').hidden=true;$('#hallBox').innerHTML='';
   for(const q of['#sideW .tmv','#sideB .tmv']){const e=$(q);e.className='tmv';e.textContent=''}G.phase='play';G.lastSec=0;G.end=0;
   lines.innerHTML='';why.innerHTML='';$('#revStory').innerHTML='';$('#whyBtn').hidden=true;$('#whyBtn').classList.remove('hot');board.classList.remove('hid');
   $('#play').classList.toggle('story',story());$('#play').classList.remove('rev');
@@ -2036,7 +2035,8 @@ function renderHome(){
   const done=D.daily&&D.daily.date===today();
   $('#dailyStat').textContent=done?t('dailyDone',{grid:cbg(D.daily.grid),n:D.daily.score}):t('dailyReady');
   $('#dailyStat').classList.toggle('done',!!done);
-  const lv=D.pLevel,hint=t('pHint2',{p:2*Math.min(3+lv,12),h:Math.min(1+Math.ceil(lv/2),4)});
+  // the piece counts of the real positions at this level (see tools/build_positions.py)
+  const lv=D.pLevel,lo=[3,9,12,15,18,21,24,27,29,31][lv-1],hi=[8,11,14,17,20,23,26,28,30,32][lv-1],hint=t('pHint2',{p:`${fmt(lo)}–${fmt(hi)}`,h:[2,3,4,4,4,4,4,4,4,3][lv-1]});
   $('#hallStat').textContent=t('hallStat',{n:hallSolved(),t:HALL.length});
   $('#mineStat').textContent=MINE().length?`${t('hallStat',{n:mineSolved(),t:MINE().length})} · ${D.mine.user}`:t('mineHome');
   $('#pracStat').textContent=t('lvTitle',{n:lv});
