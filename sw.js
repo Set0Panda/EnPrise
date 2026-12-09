@@ -4,7 +4,7 @@
 // come from the cache and refresh in the background. The fonts are self-hosted, so nothing
 // is fetched from other sites.
 // Bump VERSION to make installed copies drop the old cache.
-const VERSION = 'lpr-v2';
+const VERSION = 'lpr-v3';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
   './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png',
   './fonts/archivo-latin.woff2', './fonts/archivo-latin-ext.woff2', './fonts/inter-latin.woff2',
@@ -27,6 +27,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  if (url.searchParams.has('fresh')) return; // the page's new-version check always asks the network
   if (req.mode === 'navigate') { e.respondWith(page(req)); return; }
   e.respondWith(caches.open(VERSION).then(async (cache) => {
     const cached = await cache.match(req, { ignoreSearch: true });

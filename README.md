@@ -37,7 +37,7 @@ Campaign stars, best scores and streaks, solved Hall of Fame and My games boards
 
 - **Colour-blind safe by default.** Found pieces are blue, wrong taps orange and missed pieces yellow, and each marked square also gets a ✓, ✕ or ? so colour is never the only clue. The shared daily grid uses 🟦🟨⬛. **Classic colours** in Settings switches back to green and red.
 - **3-2-1 countdown** before the first timed board, with the level name, so the clock doesn't start before you're ready. Titles like "Memory round" show over the covered board before the pieces appear, never over the pieces while the clock runs.
-- **How to play** opens by itself on a first visit and shows a real example board with its hanging pieces marked, three short steps and the exact rules.
+- **How to play** shows a real example board with its hanging pieces marked, three short steps and the exact rules. First-time visitors get a small "New here? See how to play" link on the home screen instead of a pop-up; it goes away once they open How to play or finish a board.
 - **Fits the screen.** Every screen is laid out to fit phones, tablets and computers in either orientation without scrolling; it only scrolls if something truly doesn't fit.
 - **Keyboard play.** Arrow keys move between squares, Home/End and Page Up/Page Down jump along a row or column, Space marks a piece and Enter checks the board.
 - **Screen readers.** Every square says its piece and whether it's marked; after a board, each square says found, not hanging or missed, and results are read out.
@@ -74,5 +74,6 @@ On the live site, **Install app** on the home screen adds it to a phone or compu
 
 - `manifest.webmanifest`: name, colours, icons, shortcuts and store-style screenshots.
 - `sw.js`: offline support. The page is always fetched fresh when online, so updates arrive on the next open; bump `VERSION` in it to clear old caches.
+- **New version banner:** `index.html` carries a build stamp (`<meta name="build">`). A copy left open (a tab, an installed app) checks every 30 minutes and whenever it comes back into view; if the stamp online differs, the home screen shows "A new version is ready · Update". **Bump the stamp on every release.**
 - `fonts/`: Archivo and Inter, self-hosted (Latin and Cyrillic subsets from Google Fonts) under the SIL Open Font License, with their license files. The game makes no requests to other sites except My games, which reads from Lichess or Chess.com when you ask it to.
 - Offline needs the page served over http(s); opening `index.html` as a file still works, just without the app parts.
