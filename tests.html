@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>En Prise · rule tests</title>
+<style>
+  body{margin:0;padding:24px;background:#1f3d2b;color:#f7f1e1;font:15px/1.5 system-ui,sans-serif}
+  h1{margin:0 0 4px;font-size:22px}
+  #sum{margin:0 0 16px;font-weight:700}
+  #sum.pass{color:#56b4e9}#sum.fail{color:#ff5a36}
+  table{border-collapse:collapse;width:100%;max-width:980px}
+  td{padding:5px 8px;border-top:1px solid rgba(255,255,255,.12);vertical-align:top}
+  td:first-child{width:56px;font-weight:700}
+  tr.pass td:first-child{color:#56b4e9}tr.fail td:first-child{color:#ff5a36}
+  td.d{color:#cfc7b0;font-size:13px}
+  iframe{display:none}
+</style>
+</head>
+<body>
+<h1>En Prise · rule tests</h1>
+<p id="sum">Running…</p>
+<table id="out"></table>
+<!-- the real game, loaded through its test hook (window.__lpr); ?go=test skips the first-visit How to play -->
+<iframe id="game" src="index.html?go=test" title="game under test"></iframe>
+<script>
+const rows=[];let failed=0;
+function check(name,ok,detail=''){rows.push([ok,name,detail]);if(!ok)failed++}
+function render(){
+  document.getElementById('out').innerHTML=rows.map(([ok,n,d])=>`<tr class="${ok?'pass':'fail'}"><td>${ok?'PASS':'FAIL'}</td><td>${n}</td><td class="d">${d}</td></tr>`).join('');
+  const s=document.getElementById('sum');s.className=failed?'fail':'pass';
+  s.textContent=failed?`${failed} of ${rows.length} checks failed`:`All ${rows.length} checks passed`;
+}
+const SQ=s=>(8-+s[1])*8+'abcdefgh'.indexOf(s[0]);
+const NAME=i=>'abcdefgh'[i&7]+(8-(i>>3));
+// "wKa1 wRd4 bPe5" -> board array
+const board=s=>{const B=Array(64).fill(null);s.split(' ').forEach(x=>{B[SQ(x.slice(2))]={c:x[0],t:x[1].toLowerCase()}});return B};
+// FEN -> move-checker position
+function fen(f){const[b,turn,cs,ep]=f.split(' ');const B=[];
+  for(const ch of b.replace(/\//g,''))if(/\d/.test(ch))for(let k=0;k<+ch;k++)B.push(null);else B.push({t:ch.toLowerCase(),c:ch===ch.toUpperCase()?'w':'b'});
+  return{B,turn,cs:cs==='-'?'':cs,ep:ep==='-'?-1:SQ(ep)}}
+
+function run(L){
+  const kind=h=>h.cheap!==undefined?'cheap':h.trade?'trade':h.king!==undefined?'king':'free';
+  const hangs=s=>{const B=board(s);const r=L.hanging(B,L.analyse(B));return r.H.map(i=>NAME(i)+':'+kind(r.info[i])).sort().join(' ')||'none'};
+
+  // 1. what counts as hanging
+  const RULES=[
+    ['Undefended attacked piece hangs','wKa1 wNd4 bKh8 bRd8','d4:free'],
+    ['Defended rook attacked by a pawn hangs (cheaper attacker)','wKa1 wRd4 wPc3 bKh8 bPe5','d4:cheap'],
+    ['Defended knight attacked by a bishop is safe (equal value)','wKa1 wNd4 wPc3 bKh8 bBa7','none'],
+    ['Pawn attacked by two knights, defended by a pawn, is safe (trades lose)','wKa1 wPd4 wPc3 bKh8 bNc6 bNf5','none'],
+    ['Pawn attacked by two rooks, defended by one rook, hangs (trades win)','wKa1 wPd5 wRd1 bKh8 bRd8 bRb5','d5:trade'],
+    ['Queen defended only by its king still hangs to a pawn','wKe3 wQd4 bKh8 bPe5 bPf6','d4:cheap'],
+    ['A lone enemy king cannot take a defended piece','wKa1 wPd4 wPc3 bKe5','none'],
+    ['King cannot take back on a covered square','wKa1 wNb2 bKh8 bRb8 bBe5','b2:king'],
+    ['Kings never count as hanging','wKe4 bKh8 bRe8','none'],
+    ['Pinned defender still counts (pins ignored)','wKe1 wNe2 wPd4 bKh8 bRe8 bBb6','none'],
+  ];
+  for(const[n,s,want]of RULES){const got=hangs(s);check(n,got===want,`${s} → ${got}${got===want?'':' (want '+want+')'}`)}
+
+  // 2. the How to play example board
+  const demo=hangs('wKg1 wPf2 wPg2 wPh2 wPf3 wBe4 wNe5 bKg8 bPf7 bPg7 bPh7 bPd6 bRc6');
+  check('How to play example: exactly the rook c6 and knight e5',demo==='c6:free e5:free',demo);
+
+  // 3. Hall of Fame: the piece actually taken in the game must count
+  L.HALL.forEach((h,k)=>{const p=L.hallPos(k);check(`Hall of Fame ${k+1}: taken piece ${NAME(h.take)} counts`,p.H.includes(h.take),'hanging: '+p.H.map(NAME).join(' '))});
+
+  // 4. random boards: legal-looking armies, no king in check, answer matches the rules
+  const ARMY={p:8,n:2,b:2,r:2,q:1,k:1};let bad=[];const counts={};
+  L.setRng&&L.setRng((()=>{let a=12345;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}})());
+  for(let n=0;n<400;n++){const lv=1+n%10,g=L.generate(lv),B=g.B,att=L.analyse(B);
+    const tally={w:{},b:{}},bish={w:[],b:[]};
+    B.forEach((P,i)=>{if(!P)return;tally[P.c][P.t]=(tally[P.c][P.t]||0)+1;if(P.t==='b')bish[P.c].push(((i>>3)+(i&7))%2);if(P.t==='p'&&(i<8||i>55))bad.push(`board ${n}: pawn on back rank`)});
+    for(const c of'wb'){for(const t in tally[c])if(tally[c][t]>ARMY[t])bad.push(`board ${n}: too many ${c}${t}`);
+      if(bish[c].length===2&&bish[c][0]===bish[c][1])bad.push(`board ${n}: same-colour bishops`)}
+    const wk=B.findIndex(p=>p&&p.t==='k'&&p.c==='w'),bk=B.findIndex(p=>p&&p.t==='k'&&p.c==='b');
+    if(att.b[wk].length||att.w[bk].length)bad.push(`board ${n}: king in check`);
+    const again=L.hanging(B,att).H.slice().sort().join();if(again!==g.H.slice().sort().join())bad.push(`board ${n}: answer doesn't match the rules`);
+    const maxH=Math.min(1+Math.ceil(lv/2),4);if(g.H.length>maxH)bad.push(`board ${n}: ${g.H.length} hanging at level ${lv}`);
+    counts[g.H.length]=(counts[g.H.length]||0)+1}
+  check('400 generated boards are valid and match the rules',!bad.length,bad.slice(0,5).join('; ')||'answers per board: '+JSON.stringify(counts));
+  L.setRng&&L.setRng(Math.random);
+
+  // 5. the My games move checker against standard perft counts
+  const perft=(P,d)=>{if(!d)return 1;let n=0;for(const m of L.CH.legal(P)){const q=L.CH.copy(P);L.CH.apply(q,m);n+=perft(q,d-1)}return n};
+  const PERFT=[
+    ['Start position, depth 3',L.CH.start(),3,8902],
+    ['Kiwipete, depth 2','r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq -',2,2039],
+    ['Position 3 (en passant, pins), depth 3','8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - -',3,2812],
+    ['Position 4 (promotions, castling), depth 2','r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq -',2,264],
+  ];
+  for(const[n,P,d,want]of PERFT){const got=perft(typeof P==='string'?fen(P):P,d);check('Move checker perft: '+n,got===want,`${got} positions (want ${want})`)}
+
+  // 6. a real game replays move by move
+  try{const P=L.CH.start();for(const m of'e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O'.split(' '))L.CH.play(P,m);check('Ruy Lopez opening replays, castling included',true)}
+  catch(e){check('Ruy Lopez opening replays, castling included',false,e.message)}
+}
+
+const fr=document.getElementById('game');
+fr.addEventListener('load',()=>{
+  const L=fr.contentWindow.__lpr;
+  if(!L){check('Game loads and exposes its test hook',false);render();return}
+  check('Game loads and exposes its test hook',true);
+  try{run(L)}catch(e){check('Tests ran without crashing',false,e.stack||e.message)}
+  render();
+});
+</script>
+</body>
+</html>

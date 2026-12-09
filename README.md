@@ -2,7 +2,7 @@
 
 **Play it: https://set0panda.github.io/EnPrise/**
 
-*En prise* is the chess term for a piece that can be taken for free. This is a chess blunder-check game. A random position appears; tap every piece that is **hanging** — attacked by the other side and not defended by its own — for both colours, before the clock runs out. The reveal sweeps the board, draws the attacking lines, and explains every answer.
+*En prise* is the chess term for a piece the opponent can win by taking it. This is a chess blunder-check game. A random position appears; tap every piece that is **hanging**, for both colours, before the clock runs out: attacked with no defender, or attacked by a cheaper piece, or outnumbered so that the trades win material. The reveal sweeps the board, draws the attacking lines, and explains every answer.
 
 Most club games are lost to a hanging piece someone didn't notice. This drills exactly that scan.
 
@@ -10,8 +10,8 @@ The game used to be called Loose Piece Radar, in a repo named BlunderChecker. Th
 
 ## Modes
 
-- **Campaign** — a level map of 24 levels in 6 chapters, named after the ranks (Patzer → Radar grandmaster). Each level is 5 boards; 3, 4 or 5 perfect boards earn 1, 2 or 3 stars and unlock the next level. Every level adds pieces and takes time off the clock, and memory boards appear from chapter 3 (two per level from chapter 5).
-- **Arcade** — 3 lives, endless. Three perfect boards in a row moves you up a level (more pieces, less time). Every 5th board is a **memory round**: the pieces vanish after a few seconds and you tap the squares from memory. Any miss or wrong tap costs a life. Ends with a rank, from *Patzer* to *Radar grandmaster*.
+- **Campaign** — a level map of 24 levels in 6 chapters, named after the ranks (Patzer → Grandmaster). Each level is 5 boards; 3, 4 or 5 perfect boards earn 1, 2 or 3 stars and unlock the next level. Every level adds pieces and takes time off the clock, and memory boards appear from chapter 3 (two per level from chapter 5).
+- **Arcade** — 3 lives, endless. Three perfect boards in a row moves you up a level (more pieces, less time). Every 5th board is a **memory round**: the pieces vanish after a few seconds and you tap the squares from memory. Any miss or wrong tap costs a life. Ends with a rank, from *Patzer* to *Grandmaster*.
 - **Daily 10** — ten boards, the same for everyone on a given day (seeded from the date), ramping from level 1 to 7 with two memory rounds. Finish to get a shareable emoji grid to paste into your club chat.
 - **Practice** — no clock, no lives. Pick level 1–10 and optionally turn on memory boards.
 - **Hall of Fame** — 12 real positions from famous games, from the Immortal Game (1851) to Kasparov's Immortal (1999). Each is the moment just before a hanging piece was actually taken. Find the hanging pieces, guess which one was taken next, then read a short story of the game with a link to its Wikipedia article.
@@ -19,9 +19,9 @@ The game used to be called Loose Piece Radar, in a repo named BlunderChecker. Th
 
 ## Boards
 
-Random boards are drawn from a real army (at most 8 pawns, 2 knights, 2 bishops, 2 rooks and a queen per side, every side with at least one piece, a pair of bishops on opposite colours), with neither king in check and a side to move. The number of hanging pieces is picked first, so "nothing hanging" comes up about 12% of the time and other counts are evenly spread.
+Random boards are drawn from a real army (at most 8 pawns, 2 knights, 2 bishops, 2 rooks and a queen per side, every side with at least one piece, a pair of bishops on opposite colours), with neither king in check and a side to move. The number of hanging pieces is picked first, so "nothing hanging" comes up about 12% of the time on the lower levels and other counts are evenly spread. On the most crowded boards (levels 8–10) a position with nothing hanging is rare, as in real games.
 
-My games uses a built-in move checker (verified against the standard perft counts) to replay each game, and the same hanging-piece rules as the rest of the game. Without an engine it uses material a few moves later to skip trades and tricks: a blunder must leave the player at least 2 points down five plies on, a missed piece must not have been won anyway within two moves, pawns are left out, and a piece taken back on the square where it just captured or promoted counts as an exchange.
+My games uses a built-in move checker (verified against the standard perft counts) to replay each game, and only counts pieces that were truly free (no defender, or a king that couldn't take back), so its cards can say "free to take". Without an engine it uses material a few moves later to skip trades and tricks: a blunder must leave the player at least 2 points down five plies on, a missed piece must not have been won anyway within two moves, pawns are left out, and a piece taken back on the square where it just captured or promoted counts as an exchange.
 
 Hall of Fame positions were made by replaying each game's moves from Wikipedia with a strict checker (every move legal and unambiguous, every check and mate marker confirmed), then checked against a published diagram.
 
@@ -36,8 +36,8 @@ Campaign stars, best scores and streaks, solved Hall of Fame and My games boards
 ## Comfort and accessibility
 
 - **Colour-blind safe by default.** Found pieces are blue, wrong taps orange and missed pieces yellow, and each marked square also gets a ✓, ✕ or ? so colour is never the only clue. The shared daily grid uses 🟦🟨⬛. **Classic colours** in Settings switches back to green and red.
-- **3-2-1 countdown** before the first timed board, so the clock doesn't start before you're ready.
-- **How to play** shows a real example board with its hanging pieces marked, three short steps and the exact rules.
+- **3-2-1 countdown** before the first timed board, with the level name, so the clock doesn't start before you're ready. Titles like "Memory round" show over the covered board before the pieces appear, never over the pieces while the clock runs.
+- **How to play** opens by itself on a first visit and shows a real example board with its hanging pieces marked, three short steps and the exact rules.
 - **Fits the screen.** Every screen is laid out to fit phones, tablets and computers in either orientation without scrolling; it only scrolls if something truly doesn't fit.
 - **Keyboard play.** Arrow keys move between squares, Home/End and Page Up/Page Down jump along a row or column, Space marks a piece and Enter checks the board.
 - **Screen readers.** Every square says its piece and whether it's marked; after a board, each square says found, not hanging or missed, and results are read out.
@@ -45,10 +45,20 @@ Campaign stars, best scores and streaks, solved Hall of Fame and My games boards
 
 ## Rules it uses
 
-- A piece hangs if at least one enemy piece attacks it and no friendly piece defends it.
-- A king only counts as a defender if it could safely take back. If the square is also covered by another enemy piece, the king can't recapture, so the piece still hangs.
+A piece hangs if the other side can win material by taking it. Values: pawn 1, knight and bishop 3, rook 5, queen 9.
+
+- **No defender.** At least one enemy piece attacks it and no friendly piece defends it.
+- **Cheaper attacker.** An enemy piece worth less attacks it, even if it is defended (a rook attacked by a pawn hangs).
+- **Losing trades.** Otherwise the exchange on its square is played out, each side taking back with its cheapest piece first and stopping when carrying on would lose. If the attacker comes out ahead, the piece hangs (a pawn attacked by two rooks and defended by one rook hangs; a pawn attacked by two knights and defended by a pawn doesn't).
+- A king only counts as a defender if it could safely take back. If the square is also covered by another enemy piece, the king can't recapture. A king can only join an exchange as the last piece in.
 - Kings themselves never count as hanging, and neither king starts in check.
-- Pins and x-rays are ignored: a pinned piece still counts as a defender.
+- Pins and x-rays are ignored: a pinned piece still counts as a defender, and only pieces with a direct line to the square take part.
+
+The reveal names which of these applies to every piece.
+
+## Tests
+
+Open `tests.html` (served over http, like the game) to run the rule tests in the browser. It loads the real game and checks the rule cases above, the How to play example, that the piece actually taken in each Hall of Fame game counts as hanging, 400 generated boards (valid armies, no king in check, answers matching the rules), and the My games move checker against the standard perft counts.
 
 ## Languages
 
