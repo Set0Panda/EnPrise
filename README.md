@@ -74,4 +74,5 @@ On the live site, **Install app** on the home screen adds it to a phone or compu
 
 - `manifest.webmanifest`: name, colours, icons, shortcuts and store-style screenshots.
 - `sw.js`: offline support. The page is always fetched fresh when online, so updates arrive on the next open; bump `VERSION` in it to clear old caches.
+- `fonts/`: Archivo and Inter, self-hosted (Latin and Cyrillic subsets from Google Fonts) under the SIL Open Font License, with their license files. The game makes no requests to other sites except My games, which reads from Lichess or Chess.com when you ask it to.
 - Offline needs the page served over http(s); opening `index.html` as a file still works, just without the app parts.
