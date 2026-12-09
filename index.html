@@ -60,7 +60,7 @@ h2{font-size:clamp(30px,4.5vw,44px)}
   font:800 clamp(28px,6cqw,52px)/1 Archivo,sans-serif;color:var(--ink);text-shadow:0 3px 0 #0d2316,0 0 24px rgba(0,0,0,.6)}
 .banner{background:rgba(13,35,22,.88);padding:.4em .7em;border-radius:12px;text-shadow:none}
 .banner.show{animation:banner 1.4s ease-out}
-.pop{color:var(--ok)}.pop.zero{color:var(--miss)}
+.pop{color:var(--ok);top:72%}.pop.zero{color:var(--miss)}
 .pop.show{animation:float 1.1s ease-out}
 @keyframes banner{0%{opacity:0;scale:.8}15%,75%{opacity:1;scale:1}100%{opacity:0}}
 @keyframes float{0%{opacity:0;transform:translateY(20px)}20%{opacity:1}100%{opacity:0;transform:translateY(-60px)}}
@@ -140,7 +140,14 @@ details p{margin:.5em 0}
 .ostats div{background:var(--bg2);padding:12px 14px}
 .ostats span{display:block;font-size:13px;color:var(--mut)}
 .ostats strong{font:800 24px Archivo,sans-serif}
-@media(max-width:480px){.ostats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.ostats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#quit.arm{border-color:var(--acc);color:var(--acc)}
+@media(max-width:760px){
+  .panel{display:flex;flex-direction:column;gap:12px}
+  .panel .hud{order:1}.panel .bar{order:2}#msg{order:3;min-height:0}.panel .btns{order:4}.panel .stats{order:5}.panel .key{order:6}#why{order:7}
+  .panel .btns{position:sticky;bottom:0;z-index:6;padding:8px 0 calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(20,48,31,0),var(--bg) 35%)}
+  .stats div{padding:8px 10px}.stats strong{font-size:20px}
+}
 #copied{margin:0;color:var(--ok);min-height:1.5em}
 #shareText{width:100%;min-height:96px;font:15px/1.4 Inter,sans-serif;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px}
 /* language picker (same pattern as Lane Dodger) */
@@ -313,7 +320,7 @@ details p{margin:.5em 0}
    To add a language: copy the `en` block, translate it, and add its name to NAMES and a flag to FLAGS. */
 const I18N=(()=>{
 const STR={
-en:{campaign:"Campaign",campaignSub:"24 levels in 6 chapters. Earn stars to unlock harder boards.",campaignStat:"Level {n} · {s}/{t} stars",chapterN:"Chapter {n}",lblCampaign:"Level {l} · board {n} of 5",lvTitle:"Level {n}",chipPieces:"{n} pieces",chipTime:"{n}s per board",chipMemory:"Memory boards: {n}",chipNoMemory:"No memory boards",goal:"3 perfect boards = ★ · 4 = ★★ · 5 = ★★★",start:"Start",passed:"Level passed!",failed:"Not quite",needMore:"Get at least 3 of 5 boards perfect to unlock the next level.",nextLevel:"Next level",retry:"Retry",map:"Map",locked:"Locked",campDone:"Campaign complete!",perfectBoards:"{n} of 5 perfect",close:"Close",unlockedN:"Level {n} unlocked",sideBlack:"Black · pawns move down",sideWhite:"White · pawns move up",pHint:"**Level {n}**: {p} pieces on the board, up to {h} hanging. Higher levels add pieces.",memHint:"**Memory boards**: the pieces vanish after a few seconds and you tap the squares where the loose ones stood.",
+en:{quitSure:"Tap again to quit",campaign:"Campaign",campaignSub:"24 levels in 6 chapters. Earn stars to unlock harder boards.",campaignStat:"Level {n} · {s}/{t} stars",chapterN:"Chapter {n}",lblCampaign:"Level {l} · board {n} of 5",lvTitle:"Level {n}",chipPieces:"{n} pieces",chipTime:"{n}s per board",chipMemory:"Memory boards: {n}",chipNoMemory:"No memory boards",goal:"3 perfect boards = ★ · 4 = ★★ · 5 = ★★★",start:"Start",passed:"Level passed!",failed:"Not quite",needMore:"Get at least 3 of 5 boards perfect to unlock the next level.",nextLevel:"Next level",retry:"Retry",map:"Map",locked:"Locked",campDone:"Campaign complete!",perfectBoards:"{n} of 5 perfect",close:"Close",unlockedN:"Level {n} unlocked",sideBlack:"Black · pawns move down",sideWhite:"White · pawns move up",pHint:"**Level {n}**: {p} pieces on the board, up to {h} hanging. Higher levels add pieces.",memHint:"**Memory boards**: the pieces vanish after a few seconds and you tap the squares where the loose ones stood.",
 lede:"Most club games are lost to a piece nobody was watching. Scan the board, tap every loose piece on both sides, and beat the clock.",
 arcade:"Arcade",arcadeSub:"3 lives. Levels climb as you go. Every 5th board is a memory round.",
 daily:"Daily 10",dailySub:"Ten boards, the same for everyone today. Share your grid with the club.",
@@ -347,7 +354,7 @@ sharePts:"{n} pts",sharePerfect:"{n}/10 perfect",shareRun:"{n} boards · best st
 language:"Language",auto:"Automatic",sep:", ",
 pc:{p:["white pawn","black pawn"],n:["white knight","black knight"],b:["white bishop","black bishop"],r:["white rook","black rook"],q:["white queen","black queen"],k:["white king","black king"]}},
 
-es:{campaign:"Campaña",campaignSub:"24 niveles en 6 capítulos. Gana estrellas para desbloquear tableros más difíciles.",campaignStat:"Nivel {n} · {s}/{t} estrellas",chapterN:"Capítulo {n}",lblCampaign:"Nivel {l} · tablero {n} de 5",lvTitle:"Nivel {n}",chipPieces:"{n} piezas",chipTime:"{n} s por tablero",chipMemory:"Tableros de memoria: {n}",chipNoMemory:"Sin tableros de memoria",goal:"3 tableros perfectos = ★ · 4 = ★★ · 5 = ★★★",start:"Empezar",passed:"¡Nivel superado!",failed:"Casi",needMore:"Consigue al menos 3 tableros perfectos de 5 para desbloquear el siguiente nivel.",nextLevel:"Siguiente nivel",retry:"Reintentar",map:"Mapa",locked:"Bloqueado",campDone:"¡Campaña completada!",perfectBoards:"{n} de 5 perfectos",close:"Cerrar",unlockedN:"Nivel {n} desbloqueado",sideBlack:"Negras · los peones bajan",sideWhite:"Blancas · los peones suben",pHint:"**Nivel {n}**: {p} piezas en el tablero, hasta {h} colgadas. Los niveles altos añaden piezas.",memHint:"**Tableros de memoria**: las piezas desaparecen tras unos segundos y tocas las casillas donde estaban las colgadas.",
+es:{quitSure:"Toca otra vez para salir",campaign:"Campaña",campaignSub:"24 niveles en 6 capítulos. Gana estrellas para desbloquear tableros más difíciles.",campaignStat:"Nivel {n} · {s}/{t} estrellas",chapterN:"Capítulo {n}",lblCampaign:"Nivel {l} · tablero {n} de 5",lvTitle:"Nivel {n}",chipPieces:"{n} piezas",chipTime:"{n} s por tablero",chipMemory:"Tableros de memoria: {n}",chipNoMemory:"Sin tableros de memoria",goal:"3 tableros perfectos = ★ · 4 = ★★ · 5 = ★★★",start:"Empezar",passed:"¡Nivel superado!",failed:"Casi",needMore:"Consigue al menos 3 tableros perfectos de 5 para desbloquear el siguiente nivel.",nextLevel:"Siguiente nivel",retry:"Reintentar",map:"Mapa",locked:"Bloqueado",campDone:"¡Campaña completada!",perfectBoards:"{n} de 5 perfectos",close:"Cerrar",unlockedN:"Nivel {n} desbloqueado",sideBlack:"Negras · los peones bajan",sideWhite:"Blancas · los peones suben",pHint:"**Nivel {n}**: {p} piezas en el tablero, hasta {h} colgadas. Los niveles altos añaden piezas.",memHint:"**Tableros de memoria**: las piezas desaparecen tras unos segundos y tocas las casillas donde estaban las colgadas.",
 lede:"La mayoría de las partidas de club se pierden por una pieza que nadie vigilaba. Revisa el tablero, toca cada pieza colgada de ambos bandos y gana al reloj.",
 arcade:"Arcade",arcadeSub:"3 vidas. El nivel sube sobre la marcha. Cada 5.º tablero es una ronda de memoria.",
 daily:"Reto diario",dailySub:"Diez tableros, los mismos para todos hoy. Comparte tu cuadrícula con el club.",
@@ -380,7 +387,7 @@ copied:"Copiado. Pégalo en el chat del club.",copyBelow:"Copia el texto de abaj
 sharePts:"{n} pts",sharePerfect:"{n}/10 perfectos",shareRun:"{n} tableros · mejor racha {s}",language:"Idioma",auto:"Automático",
 pc:{p:["peón blanco","peón negro"],n:["caballo blanco","caballo negro"],b:["alfil blanco","alfil negro"],r:["torre blanca","torre negra"],q:["dama blanca","dama negra"],k:["rey blanco","rey negro"]}},
 
-fr:{campaign:"Campagne",campaignSub:"24 niveaux en 6 chapitres. Gagnez des étoiles pour débloquer des positions plus dures.",campaignStat:"Niveau {n} · {s}/{t} étoiles",chapterN:"Chapitre {n}",lblCampaign:"Niveau {l} · position {n} sur 5",lvTitle:"Niveau {n}",chipPieces:"{n} pièces",chipTime:"{n} s par position",chipMemory:"Mémoire : {n}",chipNoMemory:"Pas de mémoire",goal:"3 positions parfaites = ★ · 4 = ★★ · 5 = ★★★",start:"Commencer",passed:"Niveau réussi !",failed:"Presque",needMore:"Réussissez au moins 3 positions parfaites sur 5 pour débloquer le niveau suivant.",nextLevel:"Niveau suivant",retry:"Réessayer",map:"Carte",locked:"Verrouillé",campDone:"Campagne terminée !",perfectBoards:"{n} sur 5 parfaites",close:"Fermer",unlockedN:"Niveau {n} débloqué",sideBlack:"Noirs · les pions descendent",sideWhite:"Blancs · les pions montent",pHint:"**Niveau {n}** : {p} pièces sur l’échiquier, jusqu’à {h} en prise. Plus le niveau monte, plus il y a de pièces.",memHint:"**Positions de mémoire** : les pièces disparaissent après quelques secondes et vous touchez les cases où se trouvaient les pièces en prise.",
+fr:{quitSure:"Touchez encore pour quitter",campaign:"Campagne",campaignSub:"24 niveaux en 6 chapitres. Gagnez des étoiles pour débloquer des positions plus dures.",campaignStat:"Niveau {n} · {s}/{t} étoiles",chapterN:"Chapitre {n}",lblCampaign:"Niveau {l} · position {n} sur 5",lvTitle:"Niveau {n}",chipPieces:"{n} pièces",chipTime:"{n} s par position",chipMemory:"Mémoire : {n}",chipNoMemory:"Pas de mémoire",goal:"3 positions parfaites = ★ · 4 = ★★ · 5 = ★★★",start:"Commencer",passed:"Niveau réussi !",failed:"Presque",needMore:"Réussissez au moins 3 positions parfaites sur 5 pour débloquer le niveau suivant.",nextLevel:"Niveau suivant",retry:"Réessayer",map:"Carte",locked:"Verrouillé",campDone:"Campagne terminée !",perfectBoards:"{n} sur 5 parfaites",close:"Fermer",unlockedN:"Niveau {n} débloqué",sideBlack:"Noirs · les pions descendent",sideWhite:"Blancs · les pions montent",pHint:"**Niveau {n}** : {p} pièces sur l’échiquier, jusqu’à {h} en prise. Plus le niveau monte, plus il y a de pièces.",memHint:"**Positions de mémoire** : les pièces disparaissent après quelques secondes et vous touchez les cases où se trouvaient les pièces en prise.",
 lede:"La plupart des parties de club se perdent à cause d’une pièce que personne ne surveillait. Scrutez l’échiquier, touchez chaque pièce en prise des deux camps et battez la pendule.",
 arcade:"Arcade",arcadeSub:"3 vies. Le niveau monte au fil du jeu. Une position sur cinq est une manche de mémoire.",
 daily:"Défi du jour",dailySub:"Dix positions, les mêmes pour tout le monde aujourd’hui. Partagez votre grille avec le club.",
@@ -413,7 +420,7 @@ copied:"Copié. Collez-le dans le groupe du club.",copyBelow:"Copiez le texte ci
 sharePts:"{n} pts",sharePerfect:"{n}/10 parfaites",shareRun:"{n} positions · meilleure série {s}",language:"Langue",auto:"Automatique",
 pc:{p:["pion blanc","pion noir"],n:["cavalier blanc","cavalier noir"],b:["fou blanc","fou noir"],r:["tour blanche","tour noire"],q:["dame blanche","dame noire"],k:["roi blanc","roi noir"]}},
 
-de:{campaign:"Kampagne",campaignSub:"24 Level in 6 Kapiteln. Sammle Sterne und schalte schwerere Bretter frei.",campaignStat:"Level {n} · {s}/{t} Sterne",chapterN:"Kapitel {n}",lblCampaign:"Level {l} · Brett {n} von 5",lvTitle:"Level {n}",chipPieces:"{n} Figuren",chipTime:"{n} s pro Brett",chipMemory:"Gedächtnisbretter: {n}",chipNoMemory:"Keine Gedächtnisbretter",goal:"3 perfekte Bretter = ★ · 4 = ★★ · 5 = ★★★",start:"Los",passed:"Level geschafft!",failed:"Knapp daneben",needMore:"Schaffe mindestens 3 von 5 Brettern perfekt, um das nächste Level freizuschalten.",nextLevel:"Nächstes Level",retry:"Nochmal",map:"Karte",locked:"Gesperrt",campDone:"Kampagne geschafft!",perfectBoards:"{n} von 5 perfekt",close:"Schließen",unlockedN:"Level {n} freigeschaltet",sideBlack:"Schwarz · Bauern ziehen nach unten",sideWhite:"Weiß · Bauern ziehen nach oben",pHint:"**Level {n}**: {p} Figuren auf dem Brett, bis zu {h} hängend. Höhere Level bringen mehr Figuren.",memHint:"**Gedächtnisbretter**: Die Figuren verschwinden nach ein paar Sekunden, und du tippst die Felder an, auf denen die hängenden standen.",
+de:{quitSure:"Nochmal tippen zum Beenden",campaign:"Kampagne",campaignSub:"24 Level in 6 Kapiteln. Sammle Sterne und schalte schwerere Bretter frei.",campaignStat:"Level {n} · {s}/{t} Sterne",chapterN:"Kapitel {n}",lblCampaign:"Level {l} · Brett {n} von 5",lvTitle:"Level {n}",chipPieces:"{n} Figuren",chipTime:"{n} s pro Brett",chipMemory:"Gedächtnisbretter: {n}",chipNoMemory:"Keine Gedächtnisbretter",goal:"3 perfekte Bretter = ★ · 4 = ★★ · 5 = ★★★",start:"Los",passed:"Level geschafft!",failed:"Knapp daneben",needMore:"Schaffe mindestens 3 von 5 Brettern perfekt, um das nächste Level freizuschalten.",nextLevel:"Nächstes Level",retry:"Nochmal",map:"Karte",locked:"Gesperrt",campDone:"Kampagne geschafft!",perfectBoards:"{n} von 5 perfekt",close:"Schließen",unlockedN:"Level {n} freigeschaltet",sideBlack:"Schwarz · Bauern ziehen nach unten",sideWhite:"Weiß · Bauern ziehen nach oben",pHint:"**Level {n}**: {p} Figuren auf dem Brett, bis zu {h} hängend. Höhere Level bringen mehr Figuren.",memHint:"**Gedächtnisbretter**: Die Figuren verschwinden nach ein paar Sekunden, und du tippst die Felder an, auf denen die hängenden standen.",
 lede:"Die meisten Vereinspartien gehen durch eine Figur verloren, auf die niemand geachtet hat. Scanne das Brett, tippe jede hängende Figur beider Seiten an und schlag die Uhr.",
 arcade:"Arcade",arcadeSub:"3 Leben. Das Level steigt unterwegs. Jedes 5. Brett ist eine Gedächtnisrunde.",
 daily:"Tages-Challenge",dailySub:"Zehn Bretter, heute für alle gleich. Teile dein Raster mit dem Verein.",
@@ -446,7 +453,7 @@ copied:"Kopiert. Füge es in den Vereinschat ein.",copyBelow:"Kopiere den Text u
 sharePts:"{n} Pkt.",sharePerfect:"{n}/10 perfekt",shareRun:"{n} Bretter · beste Serie {s}",language:"Sprache",auto:"Automatisch",
 pc:{p:["weißer Bauer","schwarzer Bauer"],n:["weißer Springer","schwarzer Springer"],b:["weißer Läufer","schwarzer Läufer"],r:["weißer Turm","schwarzer Turm"],q:["weiße Dame","schwarze Dame"],k:["weißer König","schwarzer König"]}},
 
-pt:{campaign:"Campanha",campaignSub:"24 níveis em 6 capítulos. Ganhe estrelas para liberar tabuleiros mais difíceis.",campaignStat:"Nível {n} · {s}/{t} estrelas",chapterN:"Capítulo {n}",lblCampaign:"Nível {l} · tabuleiro {n} de 5",lvTitle:"Nível {n}",chipPieces:"{n} peças",chipTime:"{n} s por tabuleiro",chipMemory:"Memória: {n}",chipNoMemory:"Sem tabuleiros de memória",goal:"3 tabuleiros perfeitos = ★ · 4 = ★★ · 5 = ★★★",start:"Começar",passed:"Nível concluído!",failed:"Quase",needMore:"Faça pelo menos 3 tabuleiros perfeitos de 5 para liberar o próximo nível.",nextLevel:"Próximo nível",retry:"Tentar de novo",map:"Mapa",locked:"Bloqueado",campDone:"Campanha concluída!",perfectBoards:"{n} de 5 perfeitos",close:"Fechar",unlockedN:"Nível {n} liberado",sideBlack:"Pretas · peões descem",sideWhite:"Brancas · peões sobem",pHint:"**Nível {n}**: {p} peças no tabuleiro, até {h} penduradas. Níveis mais altos têm mais peças.",memHint:"**Tabuleiros de memória**: as peças somem após alguns segundos e você toca nas casas onde estavam as penduradas.",
+pt:{quitSure:"Toque de novo para sair",campaign:"Campanha",campaignSub:"24 níveis em 6 capítulos. Ganhe estrelas para liberar tabuleiros mais difíceis.",campaignStat:"Nível {n} · {s}/{t} estrelas",chapterN:"Capítulo {n}",lblCampaign:"Nível {l} · tabuleiro {n} de 5",lvTitle:"Nível {n}",chipPieces:"{n} peças",chipTime:"{n} s por tabuleiro",chipMemory:"Memória: {n}",chipNoMemory:"Sem tabuleiros de memória",goal:"3 tabuleiros perfeitos = ★ · 4 = ★★ · 5 = ★★★",start:"Começar",passed:"Nível concluído!",failed:"Quase",needMore:"Faça pelo menos 3 tabuleiros perfeitos de 5 para liberar o próximo nível.",nextLevel:"Próximo nível",retry:"Tentar de novo",map:"Mapa",locked:"Bloqueado",campDone:"Campanha concluída!",perfectBoards:"{n} de 5 perfeitos",close:"Fechar",unlockedN:"Nível {n} liberado",sideBlack:"Pretas · peões descem",sideWhite:"Brancas · peões sobem",pHint:"**Nível {n}**: {p} peças no tabuleiro, até {h} penduradas. Níveis mais altos têm mais peças.",memHint:"**Tabuleiros de memória**: as peças somem após alguns segundos e você toca nas casas onde estavam as penduradas.",
 lede:"A maioria das partidas de clube é perdida por uma peça que ninguém estava vigiando. Examine o tabuleiro, toque em cada peça pendurada dos dois lados e vença o relógio.",
 arcade:"Arcade",arcadeSub:"3 vidas. O nível sobe durante o jogo. A cada 5 tabuleiros há uma rodada de memória.",
 daily:"Desafio diário",dailySub:"Dez tabuleiros, os mesmos para todos hoje. Compartilhe sua grade com o clube.",
@@ -479,7 +486,7 @@ copied:"Copiado. Cole no grupo do clube.",copyBelow:"Copie o texto abaixo.",
 sharePts:"{n} pts",sharePerfect:"{n}/10 perfeitos",shareRun:"{n} tabuleiros · melhor sequência {s}",language:"Idioma",auto:"Automático",
 pc:{p:["peão branco","peão preto"],n:["cavalo branco","cavalo preto"],b:["bispo branco","bispo preto"],r:["torre branca","torre preta"],q:["dama branca","dama preta"],k:["rei branco","rei preto"]}},
 
-it:{campaign:"Campagna",campaignSub:"24 livelli in 6 capitoli. Guadagna stelle per sbloccare posizioni più difficili.",campaignStat:"Livello {n} · {s}/{t} stelle",chapterN:"Capitolo {n}",lblCampaign:"Livello {l} · posizione {n} di 5",lvTitle:"Livello {n}",chipPieces:"{n} pezzi",chipTime:"{n} s per posizione",chipMemory:"Memoria: {n}",chipNoMemory:"Niente memoria",goal:"3 posizioni perfette = ★ · 4 = ★★ · 5 = ★★★",start:"Inizia",passed:"Livello superato!",failed:"Quasi",needMore:"Fai almeno 3 posizioni perfette su 5 per sbloccare il livello successivo.",nextLevel:"Livello successivo",retry:"Riprova",map:"Mappa",locked:"Bloccato",campDone:"Campagna completata!",perfectBoards:"{n} su 5 perfette",close:"Chiudi",unlockedN:"Livello {n} sbloccato",sideBlack:"Nero · i pedoni scendono",sideWhite:"Bianco · i pedoni salgono",pHint:"**Livello {n}**: {p} pezzi sulla scacchiera, fino a {h} in presa. I livelli alti aggiungono pezzi.",memHint:"**Posizioni a memoria**: i pezzi spariscono dopo qualche secondo e tocchi le case dove stavano quelli in presa.",
+it:{quitSure:"Tocca di nuovo per uscire",campaign:"Campagna",campaignSub:"24 livelli in 6 capitoli. Guadagna stelle per sbloccare posizioni più difficili.",campaignStat:"Livello {n} · {s}/{t} stelle",chapterN:"Capitolo {n}",lblCampaign:"Livello {l} · posizione {n} di 5",lvTitle:"Livello {n}",chipPieces:"{n} pezzi",chipTime:"{n} s per posizione",chipMemory:"Memoria: {n}",chipNoMemory:"Niente memoria",goal:"3 posizioni perfette = ★ · 4 = ★★ · 5 = ★★★",start:"Inizia",passed:"Livello superato!",failed:"Quasi",needMore:"Fai almeno 3 posizioni perfette su 5 per sbloccare il livello successivo.",nextLevel:"Livello successivo",retry:"Riprova",map:"Mappa",locked:"Bloccato",campDone:"Campagna completata!",perfectBoards:"{n} su 5 perfette",close:"Chiudi",unlockedN:"Livello {n} sbloccato",sideBlack:"Nero · i pedoni scendono",sideWhite:"Bianco · i pedoni salgono",pHint:"**Livello {n}**: {p} pezzi sulla scacchiera, fino a {h} in presa. I livelli alti aggiungono pezzi.",memHint:"**Posizioni a memoria**: i pezzi spariscono dopo qualche secondo e tocchi le case dove stavano quelli in presa.",
 lede:"Quasi tutte le partite di circolo si perdono per un pezzo che nessuno stava guardando. Scruta la scacchiera, tocca ogni pezzo in presa di entrambi i colori e batti l’orologio.",
 arcade:"Arcade",arcadeSub:"3 vite. Il livello sale mentre giochi. Ogni 5ª posizione è un round di memoria.",
 daily:"Sfida del giorno",dailySub:"Dieci posizioni, uguali per tutti oggi. Condividi la tua griglia con il circolo.",
@@ -512,7 +519,7 @@ copied:"Copiato. Incollalo nella chat del circolo.",copyBelow:"Copia il testo qu
 sharePts:"{n} punti",sharePerfect:"{n}/10 perfette",shareRun:"{n} posizioni · serie migliore {s}",language:"Lingua",auto:"Automatica",
 pc:{p:["pedone bianco","pedone nero"],n:["cavallo bianco","cavallo nero"],b:["alfiere bianco","alfiere nero"],r:["torre bianca","torre nera"],q:["donna bianca","donna nera"],k:["re bianco","re nero"]}},
 
-ja:{campaign:"キャンペーン",campaignSub:"6章・全24レベル。星を集めて難しい盤面を解放しよう。",campaignStat:"レベル{n} · 星 {s}/{t}",chapterN:"第{n}章",lblCampaign:"レベル{l} · {n}/5盤",lvTitle:"レベル {n}",chipPieces:"駒{n}個",chipTime:"1盤{n}秒",chipMemory:"記憶盤 {n}",chipNoMemory:"記憶盤なし",goal:"パーフェクト3盤 = ★ · 4 = ★★ · 5 = ★★★",start:"スタート",passed:"レベルクリア！",failed:"あと少し",needMore:"5盤中3盤以上パーフェクトで次のレベルが解放されます。",nextLevel:"次のレベル",retry:"リトライ",map:"マップ",locked:"ロック中",campDone:"キャンペーン制覇！",perfectBoards:"5盤中{n}盤パーフェクト",close:"閉じる",unlockedN:"レベル{n}解放",sideBlack:"黒 · ポーンは下へ進む",sideWhite:"白 · ポーンは上へ進む",pHint:"**レベル{n}**：盤上の駒{p}個、浮き駒は最大{h}個。レベルが上がるほど駒が増えます。",memHint:"**記憶モード**：数秒後に駒が消えるので、浮き駒があったマスをタップします。",
+ja:{quitSure:"もう一度タップで終了",campaign:"キャンペーン",campaignSub:"6章・全24レベル。星を集めて難しい盤面を解放しよう。",campaignStat:"レベル{n} · 星 {s}/{t}",chapterN:"第{n}章",lblCampaign:"レベル{l} · {n}/5盤",lvTitle:"レベル {n}",chipPieces:"駒{n}個",chipTime:"1盤{n}秒",chipMemory:"記憶盤 {n}",chipNoMemory:"記憶盤なし",goal:"パーフェクト3盤 = ★ · 4 = ★★ · 5 = ★★★",start:"スタート",passed:"レベルクリア！",failed:"あと少し",needMore:"5盤中3盤以上パーフェクトで次のレベルが解放されます。",nextLevel:"次のレベル",retry:"リトライ",map:"マップ",locked:"ロック中",campDone:"キャンペーン制覇！",perfectBoards:"5盤中{n}盤パーフェクト",close:"閉じる",unlockedN:"レベル{n}解放",sideBlack:"黒 · ポーンは下へ進む",sideWhite:"白 · ポーンは上へ進む",pHint:"**レベル{n}**：盤上の駒{p}個、浮き駒は最大{h}個。レベルが上がるほど駒が増えます。",memHint:"**記憶モード**：数秒後に駒が消えるので、浮き駒があったマスをタップします。",
 lede:"クラブ戦の多くは、誰も見ていなかった一つの駒で負けます。盤面を見渡して、両陣営の浮き駒をすべてタップし、時間内に見つけよう。",
 arcade:"アーケード",arcadeSub:"ライフは3つ。進むほどレベルアップ。5盤ごとに記憶ラウンド。",
 daily:"デイリー10",dailySub:"今日は全員同じ10盤。結果のグリッドをクラブで共有しよう。",
@@ -545,7 +552,7 @@ copied:"コピーしました。クラブのチャットに貼り付けよう。
 sharePts:"{n}点",sharePerfect:"パーフェクト {n}/10",shareRun:"{n}盤 · 最高連続 {s}",language:"言語",auto:"自動",sep:"、",
 pc:{p:["白のポーン","黒のポーン"],n:["白のナイト","黒のナイト"],b:["白のビショップ","黒のビショップ"],r:["白のルーク","黒のルーク"],q:["白のクイーン","黒のクイーン"],k:["白のキング","黒のキング"]}},
 
-zh:{campaign:"闯关",campaignSub:"6章共24关。赢取星星，解锁更难的棋盘。",campaignStat:"第{n}关 · 星星 {s}/{t}",chapterN:"第{n}章",lblCampaign:"第{l}关 · 第{n}/5盘",lvTitle:"第{n}关",chipPieces:"{n}枚棋子",chipTime:"每盘{n}秒",chipMemory:"{n}个记忆盘",chipNoMemory:"无记忆盘",goal:"全对3盘 = ★ · 4 = ★★ · 5 = ★★★",start:"开始",passed:"过关！",failed:"差一点",needMore:"5盘中至少全对3盘才能解锁下一关。",nextLevel:"下一关",retry:"重试",map:"地图",locked:"未解锁",campDone:"全部通关！",perfectBoards:"5盘中{n}盘全对",close:"关闭",unlockedN:"第{n}关已解锁",sideBlack:"黑方 · 兵向下走",sideWhite:"白方 · 兵向上走",pHint:"**等级{n}**：棋盘上{p}枚棋子，最多{h}枚无根子。等级越高棋子越多。",memHint:"**记忆棋盘**：几秒后棋子消失，你要点出无根子原来所在的格子。",
+zh:{quitSure:"再点一次退出",campaign:"闯关",campaignSub:"6章共24关。赢取星星，解锁更难的棋盘。",campaignStat:"第{n}关 · 星星 {s}/{t}",chapterN:"第{n}章",lblCampaign:"第{l}关 · 第{n}/5盘",lvTitle:"第{n}关",chipPieces:"{n}枚棋子",chipTime:"每盘{n}秒",chipMemory:"{n}个记忆盘",chipNoMemory:"无记忆盘",goal:"全对3盘 = ★ · 4 = ★★ · 5 = ★★★",start:"开始",passed:"过关！",failed:"差一点",needMore:"5盘中至少全对3盘才能解锁下一关。",nextLevel:"下一关",retry:"重试",map:"地图",locked:"未解锁",campDone:"全部通关！",perfectBoards:"5盘中{n}盘全对",close:"关闭",unlockedN:"第{n}关已解锁",sideBlack:"黑方 · 兵向下走",sideWhite:"白方 · 兵向上走",pHint:"**等级{n}**：棋盘上{p}枚棋子，最多{h}枚无根子。等级越高棋子越多。",memHint:"**记忆棋盘**：几秒后棋子消失，你要点出无根子原来所在的格子。",
 lede:"大多数俱乐部对局，都输在一枚没人留意的棋子上。扫视棋盘，点出双方所有的无根子，抢在时间耗尽之前。",
 arcade:"街机",arcadeSub:"3条命，等级逐步提升，每第5盘是记忆回合。",
 daily:"每日十题",dailySub:"今天所有人都是同样的十盘。把你的成绩格子分享给俱乐部。",
@@ -578,7 +585,7 @@ copied:"已复制，粘贴到俱乐部群聊吧。",copyBelow:"请复制下面�
 sharePts:"{n}分",sharePerfect:"全对 {n}/10",shareRun:"{n}盘 · 最长连胜 {s}",language:"语言",auto:"自动",sep:"、",
 pc:{p:["白兵","黑兵"],n:["白马","黑马"],b:["白象","黑象"],r:["白车","黑车"],q:["白后","黑后"],k:["白王","黑王"]}},
 
-ko:{campaign:"캠페인",campaignSub:"6개 챕터, 24레벨. 별을 모아 더 어려운 보드를 여세요.",campaignStat:"레벨 {n} · 별 {s}/{t}",chapterN:"챕터 {n}",lblCampaign:"레벨 {l} · {n}/5 보드",lvTitle:"레벨 {n}",chipPieces:"기물 {n}개",chipTime:"보드당 {n}초",chipMemory:"기억 보드 {n}개",chipNoMemory:"기억 보드 없음",goal:"완벽 3판 = ★ · 4 = ★★ · 5 = ★★★",start:"시작",passed:"레벨 통과!",failed:"아깝다",needMore:"5판 중 3판 이상 완벽해야 다음 레벨이 열립니다.",nextLevel:"다음 레벨",retry:"다시",map:"지도",locked:"잠김",campDone:"캠페인 완료!",perfectBoards:"5판 중 {n}판 완벽",close:"닫기",unlockedN:"레벨 {n} 열림",sideBlack:"흑 · 폰은 아래로 전진",sideWhite:"백 · 폰은 위로 전진",pHint:"**레벨 {n}**: 보드 위 기물 {p}개, 무방비 기물 최대 {h}개. 레벨이 오를수록 기물이 늘어납니다.",memHint:"**기억 보드**: 몇 초 뒤 기물이 사라지면 무방비 기물이 있던 칸을 탭합니다.",
+ko:{quitSure:"한 번 더 누르면 종료",campaign:"캠페인",campaignSub:"6개 챕터, 24레벨. 별을 모아 더 어려운 보드를 여세요.",campaignStat:"레벨 {n} · 별 {s}/{t}",chapterN:"챕터 {n}",lblCampaign:"레벨 {l} · {n}/5 보드",lvTitle:"레벨 {n}",chipPieces:"기물 {n}개",chipTime:"보드당 {n}초",chipMemory:"기억 보드 {n}개",chipNoMemory:"기억 보드 없음",goal:"완벽 3판 = ★ · 4 = ★★ · 5 = ★★★",start:"시작",passed:"레벨 통과!",failed:"아깝다",needMore:"5판 중 3판 이상 완벽해야 다음 레벨이 열립니다.",nextLevel:"다음 레벨",retry:"다시",map:"지도",locked:"잠김",campDone:"캠페인 완료!",perfectBoards:"5판 중 {n}판 완벽",close:"닫기",unlockedN:"레벨 {n} 열림",sideBlack:"흑 · 폰은 아래로 전진",sideWhite:"백 · 폰은 위로 전진",pHint:"**레벨 {n}**: 보드 위 기물 {p}개, 무방비 기물 최대 {h}개. 레벨이 오를수록 기물이 늘어납니다.",memHint:"**기억 보드**: 몇 초 뒤 기물이 사라지면 무방비 기물이 있던 칸을 탭합니다.",
 lede:"클럽 대국은 대부분 아무도 신경 쓰지 않던 기물 하나 때문에 집니다. 보드를 살펴 양쪽의 무방비 기물을 모두 탭하고 시간 안에 찾아내세요.",
 arcade:"아케이드",arcadeSub:"목숨 3개. 진행할수록 레벨이 오릅니다. 5판마다 기억 라운드.",
 daily:"데일리 10",dailySub:"오늘은 모두에게 같은 10판. 결과 그리드를 클럽에 공유하세요.",
@@ -611,7 +618,7 @@ copied:"복사했습니다. 클럽 채팅에 붙여 넣으세요.",copyBelow:"�
 sharePts:"{n}점",sharePerfect:"완벽 {n}/10",shareRun:"{n}보드 · 최고 연속 {s}",language:"언어",auto:"자동",
 pc:{p:["백 폰","흑 폰"],n:["백 나이트","흑 나이트"],b:["백 비숍","흑 비숍"],r:["백 룩","흑 룩"],q:["백 퀸","흑 퀸"],k:["백 킹","흑 킹"]}},
 
-hi:{campaign:"अभियान",campaignSub:"6 अध्याय, 24 लेवल। सितारे जीतें और कठिन बोर्ड खोलें।",campaignStat:"लेवल {n} · {s}/{t} सितारे",chapterN:"अध्याय {n}",lblCampaign:"लेवल {l} · बोर्ड {n} / 5",lvTitle:"लेवल {n}",chipPieces:"{n} मोहरे",chipTime:"हर बोर्ड {n} सेकंड",chipMemory:"याददाश्त बोर्ड: {n}",chipNoMemory:"कोई याददाश्त बोर्ड नहीं",goal:"3 सही बोर्ड = ★ · 4 = ★★ · 5 = ★★★",start:"शुरू करें",passed:"लेवल पार!",failed:"थोड़ा और",needMore:"अगला लेवल खोलने के लिए 5 में से कम से कम 3 बोर्ड बिल्कुल सही करें।",nextLevel:"अगला लेवल",retry:"फिर कोशिश",map:"नक्शा",locked:"बंद",campDone:"अभियान पूरा!",perfectBoards:"5 में से {n} बिल्कुल सही",close:"बंद करें",unlockedN:"लेवल {n} खुल गया",sideBlack:"काला · प्यादे नीचे चलते हैं",sideWhite:"सफ़ेद · प्यादे ऊपर चलते हैं",pHint:"**लेवल {n}**: बोर्ड पर {p} मोहरे, ज़्यादा से ज़्यादा {h} असुरक्षित। ऊँचे लेवल पर मोहरे बढ़ते हैं।",memHint:"**याददाश्त बोर्ड**: कुछ सेकंड बाद मोहरे गायब हो जाते हैं, और आप उन खानों पर टैप करते हैं जहाँ असुरक्षित मोहरे थे।",
+hi:{quitSure:"छोड़ने के लिए फिर टैप करें",campaign:"अभियान",campaignSub:"6 अध्याय, 24 लेवल। सितारे जीतें और कठिन बोर्ड खोलें।",campaignStat:"लेवल {n} · {s}/{t} सितारे",chapterN:"अध्याय {n}",lblCampaign:"लेवल {l} · बोर्ड {n} / 5",lvTitle:"लेवल {n}",chipPieces:"{n} मोहरे",chipTime:"हर बोर्ड {n} सेकंड",chipMemory:"याददाश्त बोर्ड: {n}",chipNoMemory:"कोई याददाश्त बोर्ड नहीं",goal:"3 सही बोर्ड = ★ · 4 = ★★ · 5 = ★★★",start:"शुरू करें",passed:"लेवल पार!",failed:"थोड़ा और",needMore:"अगला लेवल खोलने के लिए 5 में से कम से कम 3 बोर्ड बिल्कुल सही करें।",nextLevel:"अगला लेवल",retry:"फिर कोशिश",map:"नक्शा",locked:"बंद",campDone:"अभियान पूरा!",perfectBoards:"5 में से {n} बिल्कुल सही",close:"बंद करें",unlockedN:"लेवल {n} खुल गया",sideBlack:"काला · प्यादे नीचे चलते हैं",sideWhite:"सफ़ेद · प्यादे ऊपर चलते हैं",pHint:"**लेवल {n}**: बोर्ड पर {p} मोहरे, ज़्यादा से ज़्यादा {h} असुरक्षित। ऊँचे लेवल पर मोहरे बढ़ते हैं।",memHint:"**याददाश्त बोर्ड**: कुछ सेकंड बाद मोहरे गायब हो जाते हैं, और आप उन खानों पर टैप करते हैं जहाँ असुरक्षित मोहरे थे।",
 lede:"क्लब की ज़्यादातर बाज़ियाँ उस मोहरे की वजह से हारी जाती हैं जिस पर किसी का ध्यान नहीं था। बोर्ड देखें, दोनों तरफ़ के हर असुरक्षित मोहरे पर टैप करें और घड़ी को मात दें।",
 arcade:"आर्केड",arcadeSub:"3 जानें। खेलते-खेलते लेवल बढ़ता है। हर 5वाँ बोर्ड याददाश्त राउंड है।",
 daily:"डेली 10",dailySub:"दस बोर्ड, आज सबके लिए एक जैसे। अपना ग्रिड क्लब के साथ शेयर करें।",
@@ -644,7 +651,7 @@ copied:"कॉपी हो गया। क्लब चैट में पे
 sharePts:"{n} अंक",sharePerfect:"{n}/10 बिल्कुल सही",shareRun:"{n} बोर्ड · सबसे लंबा सिलसिला {s}",language:"भाषा",auto:"अपने आप",
 pc:{p:["सफ़ेद प्यादा","काला प्यादा"],n:["सफ़ेद घोड़ा","काला घोड़ा"],b:["सफ़ेद ऊँट","काला ऊँट"],r:["सफ़ेद हाथी","काला हाथी"],q:["सफ़ेद वज़ीर","काला वज़ीर"],k:["सफ़ेद राजा","काला राजा"]}},
 
-uk:{campaign:"Кампанія",campaignSub:"24 рівні в 6 розділах. Здобувайте зірки, щоб відкрити складніші дошки.",campaignStat:"Рівень {n} · зірок {s}/{t}",chapterN:"Розділ {n}",lblCampaign:"Рівень {l} · дошка {n} з 5",lvTitle:"Рівень {n}",chipPieces:"Фігур: {n}",chipTime:"{n} с на дошку",chipMemory:"Дошок на пам’ять: {n}",chipNoMemory:"Без дошок на пам’ять",goal:"3 ідеальні дошки = ★ · 4 = ★★ · 5 = ★★★",start:"Почати",passed:"Рівень пройдено!",failed:"Майже",needMore:"Пройдіть ідеально щонайменше 3 дошки з 5, щоб відкрити наступний рівень.",nextLevel:"Наступний рівень",retry:"Ще раз",map:"Мапа",locked:"Закрито",campDone:"Кампанію пройдено!",perfectBoards:"{n} з 5 ідеально",close:"Закрити",unlockedN:"Рівень {n} відкрито",sideBlack:"Чорні · пішаки йдуть униз",sideWhite:"Білі · пішаки йдуть угору",pHint:"**Рівень {n}**: фігур на дошці: {p}, висячих до {h}. Вищі рівні додають фігур.",memHint:"**Дошки на пам’ять**: фігури зникають за кілька секунд, і ви торкаєтеся полів, де стояли висячі.",
+uk:{quitSure:"Торкніться ще раз, щоб вийти",campaign:"Кампанія",campaignSub:"24 рівні в 6 розділах. Здобувайте зірки, щоб відкрити складніші дошки.",campaignStat:"Рівень {n} · зірок {s}/{t}",chapterN:"Розділ {n}",lblCampaign:"Рівень {l} · дошка {n} з 5",lvTitle:"Рівень {n}",chipPieces:"Фігур: {n}",chipTime:"{n} с на дошку",chipMemory:"Дошок на пам’ять: {n}",chipNoMemory:"Без дошок на пам’ять",goal:"3 ідеальні дошки = ★ · 4 = ★★ · 5 = ★★★",start:"Почати",passed:"Рівень пройдено!",failed:"Майже",needMore:"Пройдіть ідеально щонайменше 3 дошки з 5, щоб відкрити наступний рівень.",nextLevel:"Наступний рівень",retry:"Ще раз",map:"Мапа",locked:"Закрито",campDone:"Кампанію пройдено!",perfectBoards:"{n} з 5 ідеально",close:"Закрити",unlockedN:"Рівень {n} відкрито",sideBlack:"Чорні · пішаки йдуть униз",sideWhite:"Білі · пішаки йдуть угору",pHint:"**Рівень {n}**: фігур на дошці: {p}, висячих до {h}. Вищі рівні додають фігур.",memHint:"**Дошки на пам’ять**: фігури зникають за кілька секунд, і ви торкаєтеся полів, де стояли висячі.",
 lede:"Більшість клубних партій програють через фігуру, за якою ніхто не стежив. Огляньте дошку, торкніться кожної висячої фігури обох сторін і встигніть до кінця часу.",
 arcade:"Аркада",arcadeSub:"3 життя. Рівень зростає по ходу гри. Кожна 5-та дошка — раунд на пам’ять.",
 daily:"Щоденні 10",dailySub:"Десять дошок, сьогодні однакових для всіх. Поділіться своєю сіткою з клубом.",
@@ -677,7 +684,7 @@ copied:"Скопійовано. Вставте в чат клубу.",copyBelow:
 sharePts:"{n} оч.",sharePerfect:"{n}/10 ідеально",shareRun:"{n} дошок · найкраща серія {s}",language:"Мова",auto:"Автоматично",
 pc:{p:["білий пішак","чорний пішак"],n:["білий кінь","чорний кінь"],b:["білий слон","чорний слон"],r:["біла тура","чорна тура"],q:["білий ферзь","чорний ферзь"],k:["білий король","чорний король"]}},
 
-ka:{campaign:"კამპანია",campaignSub:"24 დონე 6 თავში. მოაგროვეთ ვარსკვლავები და გახსენით უფრო რთული დაფები.",campaignStat:"დონე {n} · ვარსკვლავები {s}/{t}",chapterN:"თავი {n}",lblCampaign:"დონე {l} · დაფა {n} / 5",lvTitle:"დონე {n}",chipPieces:"{n} ფიგურა",chipTime:"{n} წმ დაფაზე",chipMemory:"მეხსიერების დაფები: {n}",chipNoMemory:"მეხსიერების დაფების გარეშე",goal:"3 სრულყოფილი დაფა = ★ · 4 = ★★ · 5 = ★★★",start:"დაწყება",passed:"დონე გავლილია!",failed:"ცოტაც",needMore:"შემდეგი დონის გასახსნელად 5-დან მინიმუმ 3 დაფა სრულყოფილად გაიარეთ.",nextLevel:"შემდეგი დონე",retry:"თავიდან",map:"რუკა",locked:"ჩაკეტილია",campDone:"კამპანია დასრულდა!",perfectBoards:"5-დან {n} სრულყოფილი",close:"დახურვა",unlockedN:"დონე {n} გაიხსნა",sideBlack:"შავები · პაიკები ქვემოთ მიდიან",sideWhite:"თეთრები · პაიკები ზემოთ მიდიან",pHint:"**დონე {n}**: დაფაზე {p} ფიგურა, მაქსიმუმ {h} დაუცველი. მაღალ დონეებზე ფიგურები მეტია.",memHint:"**მეხსიერების დაფები**: რამდენიმე წამში ფიგურები ქრება და თქვენ ეხებით უჯრებს, სადაც დაუცველი ფიგურები იდგა.",
+ka:{quitSure:"გასასვლელად კიდევ შეეხეთ",campaign:"კამპანია",campaignSub:"24 დონე 6 თავში. მოაგროვეთ ვარსკვლავები და გახსენით უფრო რთული დაფები.",campaignStat:"დონე {n} · ვარსკვლავები {s}/{t}",chapterN:"თავი {n}",lblCampaign:"დონე {l} · დაფა {n} / 5",lvTitle:"დონე {n}",chipPieces:"{n} ფიგურა",chipTime:"{n} წმ დაფაზე",chipMemory:"მეხსიერების დაფები: {n}",chipNoMemory:"მეხსიერების დაფების გარეშე",goal:"3 სრულყოფილი დაფა = ★ · 4 = ★★ · 5 = ★★★",start:"დაწყება",passed:"დონე გავლილია!",failed:"ცოტაც",needMore:"შემდეგი დონის გასახსნელად 5-დან მინიმუმ 3 დაფა სრულყოფილად გაიარეთ.",nextLevel:"შემდეგი დონე",retry:"თავიდან",map:"რუკა",locked:"ჩაკეტილია",campDone:"კამპანია დასრულდა!",perfectBoards:"5-დან {n} სრულყოფილი",close:"დახურვა",unlockedN:"დონე {n} გაიხსნა",sideBlack:"შავები · პაიკები ქვემოთ მიდიან",sideWhite:"თეთრები · პაიკები ზემოთ მიდიან",pHint:"**დონე {n}**: დაფაზე {p} ფიგურა, მაქსიმუმ {h} დაუცველი. მაღალ დონეებზე ფიგურები მეტია.",memHint:"**მეხსიერების დაფები**: რამდენიმე წამში ფიგურები ქრება და თქვენ ეხებით უჯრებს, სადაც დაუცველი ფიგურები იდგა.",
 lede:"კლუბური პარტიების უმეტესობა იმ ფიგურის გამო იკარგება, რომელსაც არავინ აქცევდა ყურადღებას. დაათვალიერეთ დაფა, შეეხეთ ორივე მხარის ყველა დაუცველ ფიგურას და დაასწარით საათს.",
 arcade:"არკადა",arcadeSub:"3 სიცოცხლე. დონე თამაშისას იზრდება. ყოველი მე-5 დაფა მეხსიერების რაუნდია.",
 daily:"დღის 10",dailySub:"ათი დაფა, დღეს ყველასთვის ერთნაირი. გაუზიარეთ თქვენი ბადე კლუბს.",
@@ -968,7 +975,7 @@ function openCard(k){
   $('#lvCard').hidden=false;$('#lcStart').focus();
 }
 function closeCard(){$('#lvCard').hidden=true}
-function showMap(){stopTimers();closeCard();renderMap();show('map')}
+function showMap(){stopTimers();closeCard();renderMap();show('map');const c=document.querySelector('.node.cur');if(c)c.scrollIntoView({block:'center'})}
 function endCampaign(stats){
   const k=G.lv.k,p=G.results.filter(r=>r==='p').length,stars=p>=5?3:p>=4?2:p>=3?1:0;
   const prev=starsOf(k),newUnlock=stars>0&&!prev&&k<24;
@@ -1039,10 +1046,10 @@ function newBoard(){
   }
 }
 function startClock(){
-  G.end=performance.now()+G.limit*1000;
+  G.end=performance.now()+G.limit*1000+400;
   const tick=()=>{
     const left=Math.max(0,G.end-performance.now())/1000;
-    $('#barfill').style.transform=`scaleX(${left/G.limit})`;
+    $('#barfill').style.transform=`scaleX(${Math.min(1,left/G.limit)})`;
     $('#bar').classList.toggle('low',left<3);
     const s=Math.ceil(left);if(s<=3&&s>0&&s!==G.lastSec){G.lastSec=s;SFX.tick()}
     if(left<=0)return reveal(true);
@@ -1055,6 +1062,7 @@ function tap(i){
   if(G.phase==='play'&&G.flash)return;
   if(G.phase==='play'&&!G.pos.B[i])return;
   if(G.sel.has(i)){G.sel.delete(i);SFX.untap()}else{G.sel.add(i);SFX.tap()}
+  go.textContent=G.sel.size?`${t('check')} · ${fmt(G.sel.size)}`:t('check');
   drawBoard();
 }
 function whyHanging(i,missed){
@@ -1185,16 +1193,25 @@ $('#lvPlus').onclick=()=>{D.pLevel=Math.min(10,D.pLevel+1);save();renderHome()};
 $('#pFlash').onchange=e=>{D.pFlash=e.target.checked;save()};
 $('#sound').onclick=()=>{D.mute=!D.mute;save();renderHome();SFX.tap()};
 go.onclick=()=>G.phase==='reveal'?(G.done?endGame():newBoard()):reveal(false);
-$('#quit').onclick=()=>{if(G.mode==='campaign'){showMap();return}if(G.mode==='daily'){goHome()}else if(G.boards)endGame();else goHome()};
+let quitArm=0,quitT;
+const disarmQuit=()=>{quitArm=0;clearTimeout(quitT);$('#quit').textContent=t('quit');$('#quit').classList.remove('arm')};
+$('#quit').onclick=()=>{
+  if(G.mode!=='practice'&&!quitArm){quitArm=1;$('#quit').textContent=t('quitSure');$('#quit').classList.add('arm');quitT=setTimeout(disarmQuit,3000);return}
+  disarmQuit();
+  if(G.mode==='campaign'){showMap();return}if(G.mode==='daily'){goHome()}else if(G.boards)endGame();else goHome()};
 $('#homeBtn').onclick=goHome;
 $('#share').onclick=async()=>{
   try{await navigator.clipboard.writeText(G.shareText);$('#copied').textContent=t('copied')}
   catch(e){const ta=$('#shareText');ta.value=G.shareText;ta.hidden=false;ta.select();$('#copied').textContent=t('copyBelow')}
 };
 document.addEventListener('keydown',e=>{
-  if(e.key==='Enter'&&!$('#play').hidden&&e.target.tagName!=='BUTTON'){e.preventDefault();go.click()}
+  if(e.key==='Enter'&&!$('#play').hidden&&(e.target.tagName!=='BUTTON'||e.target.classList.contains('sq'))){e.preventDefault();go.click()}
 });
 I18N.onChange(renderHome);
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){G.hiddenAt=performance.now();return}
+  if(G.hiddenAt){const d=performance.now()-G.hiddenAt;G.hiddenAt=0;if(G.end&&G.phase!=='reveal')G.end+=d}
+});
 renderDemo();
 document.querySelectorAll('.sideIco').forEach(e=>e.innerHTML=pieceHTML({t:'k',c:e.dataset.side}));
 I18N.apply();
