@@ -1,7 +1,7 @@
 {
-  "name": "Loose Piece Radar",
-  "short_name": "Loose Pieces",
-  "description": "Chess board-vision trainer: tap every loose piece before the clock runs out. Campaign, daily set, arcade and famous games.",
+  "name": "En Prise",
+  "short_name": "En Prise",
+  "description": "Chess board-vision trainer: tap every hanging piece before the clock runs out. Campaign, daily set, arcade and famous games.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
@@ -80,7 +80,7 @@
       "sizes": "824x1830",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Find every loose piece"
+      "label": "Find every hanging piece"
     },
     {
       "src": "screenshots/hall.png",
@@ -94,7 +94,7 @@
       "sizes": "1280x720",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "Loose Piece Radar on a computer"
+      "label": "En Prise on a computer"
     }
   ]
 }
