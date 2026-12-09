@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="2026-12-09.2">
+<meta name="build" content="2026-12-09.3">
 <meta name="theme-color" content="#14301f">
 <meta name="description" content="Chess board-vision trainer: tap every hanging piece before the clock runs out. Campaign, daily set, arcade and famous games. Works offline.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1792,7 +1792,10 @@ function newBoard(){
   $('#sideW').classList.toggle('turn',G.pos.turn==='w');$('#sideB').classList.toggle('turn',G.pos.turn==='b');G.phase='play';G.lastSec=0;G.end=0;
   lines.innerHTML='';why.innerHTML='';$('#revStory').innerHTML='';$('#whyBtn').hidden=true;$('#whyBtn').classList.remove('hot');board.classList.remove('hid');
   $('#play').classList.toggle('story',story());$('#play').classList.remove('rev');
-  G.limit=(G.mode==='practice'||story())?0:G.mode==='campaign'?G.lv.time:Math.max(8,22-G.level*1.5);
+  // The clock: early levels as before, never under 12 s, and a quarter second more per piece beyond 16,
+  // because pins and pieces lined up behind take real counting on a full board.
+  const clock=lv=>Math.round(Math.max(12,22-lv*1.5)+Math.max(0,G.pos.B.filter(Boolean).length-16)*.25);
+  G.limit=(G.mode==='practice'||story())?0:G.mode==='campaign'?Math.max(G.lv.time,clock(G.lv.gen)):clock(G.level);
   if(D.relax&&G.mode!=='daily'&&G.limit)G.limit=Math.round(G.limit*1.5);
   $('#bar').style.visibility=G.limit?'visible':'hidden';$('#bar').classList.remove('low');
   $('#barfill').style.transform='scaleX(1)';
