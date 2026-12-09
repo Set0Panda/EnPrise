@@ -11,10 +11,13 @@ Most club games are lost to a loose piece someone didn't notice. This drills exa
 - **Daily 10** — ten boards, the same for everyone on a given day (seeded from the date), ramping from level 1 to 7 with two memory rounds. Finish to get a shareable emoji grid to paste into your club chat.
 - **Practice** — no clock, no lives. Pick level 1–10 and optionally turn on memory boards.
 - **Hall of Fame** — 12 real positions from famous games, from the Immortal Game (1851) to Kasparov's Immortal (1999). Each is the moment just before a loose piece was actually taken. Find the loose pieces, guess which one was taken next, then read a short story of the game with a link to its Wikipedia article.
+- **My games** — type a Lichess or Chess.com username and it reads that player's last 60 public games (no login, straight from the site to the browser) and turns their own loose-piece moments into boards: pieces they left loose and lost for nothing, and loose pieces of the opponent's they didn't take. Each one links back to the game.
 
 ## Boards
 
 Random boards are drawn from a real army (at most 8 pawns, 2 knights, 2 bishops, 2 rooks and a queen per side, every side with at least one piece, a pair of bishops on opposite colours), with neither king in check and a side to move. The number of loose pieces is picked first, so "nothing hanging" comes up about 12% of the time and other counts are evenly spread.
+
+My games uses a built-in move checker (verified against the standard perft counts) to replay each game, and the same loose-piece rules as the rest of the game. Without an engine it uses material a few moves later to skip trades and tricks: a blunder must leave the player at least 2 points down five plies on, a missed piece must not have been won anyway within two moves, pawns are left out, and a piece taken back on the square where it just captured or promoted counts as an exchange.
 
 Hall of Fame positions were made by replaying each game's moves from Wikipedia with a strict checker (every move legal and unambiguous, every check and mate marker confirmed), then checked against a published diagram.
 
