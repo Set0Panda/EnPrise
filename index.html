@@ -38,8 +38,8 @@ h2{font-size:clamp(30px,4.5vw,44px)}
 .pc>*{grid-area:1/1;font-style:normal;font-weight:400}
 .pc.w i{color:#fff}.pc.w b{color:#151515}
 .pc.b i{color:#151515;text-shadow:0 0 1px rgba(255,255,255,.25)}
-.pc.pop{animation:pop .35s cubic-bezier(.3,1.6,.6,1) backwards;animation-delay:var(--d)}
-@keyframes pop{from{transform:scale(.2);opacity:0}}
+.pc.in{animation:pcin .35s cubic-bezier(.3,1.6,.6,1) backwards;animation-delay:var(--d)}
+@keyframes pcin{from{transform:scale(.2);opacity:0}}
 .hid .pc{opacity:0}
 .sq::after{content:"";position:absolute;inset:7%;border-radius:50%;pointer-events:none}
 .sq.sel::after{border:.9cqw solid var(--acc);box-shadow:0 0 0 .5cqw rgba(255,90,54,.25)}
@@ -63,7 +63,7 @@ h2{font-size:clamp(30px,4.5vw,44px)}
 @keyframes float{0%{opacity:0;transform:translateY(20px)}20%{opacity:1}100%{opacity:0;transform:translateY(-60px)}}
 .wrap.shake{animation:shake .4s}
 @keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
-@media(prefers-reduced-motion:reduce){.sweep.go,.sweep.loop,.pc.pop,.wrap.shake{animation:none}.sweep.loop{opacity:0}.pc{transition:none}}
+@media(prefers-reduced-motion:reduce){.sweep.go,.sweep.loop,.pc.in,.wrap.shake{animation:none}.sweep.loop{opacity:0}.pc{transition:none}}
 /* shared controls */
 .btns{display:flex;gap:10px;flex-wrap:wrap}
 button{font-family:inherit}
@@ -133,6 +133,19 @@ details p{margin:.5em 0}
 @media(max-width:480px){.ostats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #copied{margin:0;color:var(--ok);min-height:1.5em}
 #shareText{width:100%;min-height:96px;font:15px/1.4 Inter,sans-serif;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px}
+/* language picker (same pattern as Lane Dodger) */
+.homehead{position:relative}
+.homehead h1{padding-right:72px}
+.langPick{position:absolute;top:clamp(22px,3.5vw,44px);right:max(5vw,16px);z-index:5}
+.langPick button{border:1px solid var(--line);background:var(--bg2);border-radius:10px;cursor:pointer;line-height:0;color:var(--ink)}
+.langPick svg{display:block;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+#langBtn{position:relative;display:flex;align-items:center;justify-content:center;width:56px;height:46px;padding:0}
+#langBtn .autoBadge{position:absolute;right:-6px;top:-6px;width:18px;height:18px;border-radius:50%;background:var(--acc);color:#1b0d07;font:800 11px/18px Archivo,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--bg)}
+#langMenu{position:absolute;top:calc(100% + 8px);right:0;display:grid;grid-template-columns:repeat(4,auto);gap:8px;padding:10px;background:var(--bg3);border-radius:14px;box-shadow:0 14px 36px rgba(0,0,0,.55)}
+#langMenu button{display:flex;align-items:center;justify-content:center;width:56px;height:46px;padding:0}
+#langMenu button[aria-checked=true]{box-shadow:inset 0 0 0 2px var(--acc);background:rgba(255,90,54,.14)}
+#langMenu button[data-code=auto]{grid-column:1/-1;width:auto;gap:10px;padding:0 12px;justify-content:flex-start}
+#langMenu small{font:600 14px/1 Inter,sans-serif;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -140,31 +153,32 @@ details p{margin:.5em 0}
 <section id="home">
   <header class="homehead">
     <h1>Loose Piece Radar</h1>
-    <p class="lede">Most club games are lost to a piece nobody was watching. Scan the board, tap every loose piece on both sides, and beat the clock.</p>
+    <p class="lede" data-i18n="lede"></p>
+    <div class="langPick"><button id="langBtn" type="button" aria-haspopup="true" aria-expanded="false"></button><div id="langMenu" role="menu" hidden></div></div>
   </header>
   <div class="game">
     <div class="wrap">
-      <div class="board" id="demo" role="img" aria-label="Example board with its hanging pieces circled"></div>
+      <div class="board" id="demo" role="img" data-i18n-aria="demoAria"></div>
       <svg class="arrows" id="demoArrows" viewBox="0 0 8 8" aria-hidden="true"></svg>
       <div class="sweep loop"></div>
     </div>
     <div class="menu">
-      <button class="mode hot" id="mArcade"><strong>Arcade</strong><span>3 lives. Levels climb as you go. Every 5th board is a memory round.</span><em id="arcBest"></em></button>
-      <button class="mode" id="mDaily"><strong>Daily 10</strong><span>Ten boards, the same for everyone today. Share your grid with the club.</span><em id="dailyStat"></em></button>
+      <button class="mode hot" id="mArcade"><strong data-i18n="arcade"></strong><span data-i18n="arcadeSub"></span><em id="arcBest"></em></button>
+      <button class="mode" id="mDaily"><strong data-i18n="daily"></strong><span data-i18n="dailySub"></span><em id="dailyStat"></em></button>
       <div class="mode prac">
-        <button id="mPractice"><strong>Practice</strong><span>No clock, no lives. Pick a level and take your time.</span></button>
+        <button id="mPractice"><strong data-i18n="practice"></strong><span data-i18n="practiceSub"></span></button>
         <div class="opts">
-          Level
-          <span class="step"><button id="lvMinus" aria-label="Lower level">−</button><output id="lvOut">3</output><button id="lvPlus" aria-label="Higher level">+</button></span>
-          <label class="chk"><input type="checkbox" id="pFlash"> Memory boards</label>
+          <span data-i18n="level"></span>
+          <span class="step"><button id="lvMinus" data-i18n-aria="lowerLevel">−</button><output id="lvOut">3</output><button id="lvPlus" data-i18n-aria="higherLevel">+</button></span>
+          <label class="chk"><input type="checkbox" id="pFlash"> <span data-i18n="memoryBoards"></span></label>
         </div>
       </div>
-      <div class="hfoot"><button class="ghost" id="sound" aria-pressed="true">Sound on</button></div>
+      <div class="hfoot"><button class="ghost" id="sound" aria-pressed="true"></button></div>
       <details class="how">
-        <summary>How to play</summary>
-        <p><b>Hanging</b> means at least one enemy piece attacks it and none of its own pieces defend it. Kings never count. Pins and x-rays are ignored, so a pinned piece still counts as a defender.</p>
-        <p>Tap the pieces, then press <b>Check</b> (or Enter). If nothing is hanging, press Check with nothing marked. A perfect board keeps your combo going: up to ×3 points. Any miss or wrong tap costs a life in Arcade.</p>
-        <p><b>Memory rounds</b>: the pieces vanish after a few seconds and you tap the squares where the loose ones stood.</p>
+        <summary data-i18n="howToPlay"></summary>
+        <p data-i18n="how1" data-rich></p>
+        <p data-i18n="how2" data-rich></p>
+        <p data-i18n="how3" data-rich></p>
       </details>
     </div>
   </div>
@@ -183,17 +197,17 @@ details p{margin:.5em 0}
       <div class="pop" id="pop"></div>
     </div>
     <aside class="panel">
-      <div class="hud"><button class="ghost" id="quit">Quit</button><span class="lbl" id="modeLbl"></span><span class="hearts" id="hearts" aria-label=""></span></div>
+      <div class="hud"><button class="ghost" id="quit" data-i18n="quit"></button><span class="lbl" id="modeLbl"></span><span class="hearts" id="hearts" role="img"></span></div>
       <div class="stats">
-        <div><span>Score</span><strong id="score">0</strong></div>
-        <div><span>Combo</span><strong id="combo">×1</strong></div>
-        <div><span>Level</span><strong id="level">1</strong></div>
-        <div><span>Streak</span><strong id="streak">0</strong></div>
+        <div><span data-i18n="score"></span><strong id="score">0</strong></div>
+        <div><span data-i18n="combo"></span><strong id="combo">×1</strong></div>
+        <div><span data-i18n="level"></span><strong id="level">1</strong></div>
+        <div><span data-i18n="streak"></span><strong id="streak">0</strong></div>
       </div>
       <div class="bar" id="bar"><i id="barfill"></i></div>
       <p id="msg" aria-live="polite"></p>
-      <div class="btns"><button class="big" id="go">Check</button></div>
-      <div class="key"><span class="k1">Found</span><span class="k2">Wrong</span><span class="k3">Missed</span></div>
+      <div class="btns"><button class="big" id="go"></button></div>
+      <div class="key"><span class="k1" data-i18n="found"></span><span class="k2" data-i18n="wrong"></span><span class="k3" data-i18n="missed"></span></div>
       <ol id="why"></ol>
     </aside>
   </div>
@@ -201,39 +215,512 @@ details p{margin:.5em 0}
 
 <section id="over" hidden>
   <div class="over">
-    <h2 id="oTitle">Game over</h2>
+    <h2 id="oTitle"></h2>
     <div class="huge" id="oScore">0</div>
     <p id="oRank"></p>
     <div class="grid" id="oGrid"></div>
     <div class="ostats" id="oStats"></div>
-    <div class="btns"><button class="big" id="again">Play again</button><button class="ghost" id="share">Copy result</button><button class="ghost" id="homeBtn">Home</button></div>
+    <div class="btns"><button class="big" id="again"></button><button class="ghost" id="share" data-i18n="copyResult"></button><button class="ghost" id="homeBtn" data-i18n="home"></button></div>
     <p id="copied" aria-live="polite"></p>
-    <textarea id="shareText" readonly hidden aria-label="Result text to copy"></textarea>
+    <textarea id="shareText" readonly hidden data-i18n-aria="resultAria"></textarea>
   </div>
 </section>
 
 <script>
+/* ---------- Localisation ----------
+   Same approach as Lane Dodger: follows the device language (navigator.languages) unless the
+   player picks one from the flag menu; any missing string falls back to English.
+   To add a language: copy the `en` block, translate it, and add its name to NAMES and a flag to FLAGS. */
+const I18N=(()=>{
+const STR={
+en:{lede:"Most club games are lost to a piece nobody was watching. Scan the board, tap every loose piece on both sides, and beat the clock.",
+arcade:"Arcade",arcadeSub:"3 lives. Levels climb as you go. Every 5th board is a memory round.",
+daily:"Daily 10",dailySub:"Ten boards, the same for everyone today. Share your grid with the club.",
+practice:"Practice",practiceSub:"No clock, no lives. Pick a level and take your time.",
+level:"Level",memoryBoards:"Memory boards",soundOn:"Sound on",soundOff:"Sound off",howToPlay:"How to play",
+how1:"**Hanging** means at least one enemy piece attacks it and none of its own pieces defend it. A king only counts as a defender if it could safely take back. Kings themselves never count. Pins and x-rays are ignored, so a pinned piece still counts as a defender.",
+how2:"Tap the pieces, then press **Check** (or Enter). If nothing is hanging, press Check with nothing marked. A perfect board keeps your combo going: up to ×3 points. Any miss or wrong tap costs a life in Arcade.",
+how3:"**Memory rounds**: the pieces vanish after a few seconds and you tap the squares where the loose ones stood.",
+lowerLevel:"Lower level",higherLevel:"Higher level",demoAria:"Example board with its hanging pieces circled",
+quit:"Quit",score:"Score",combo:"Combo",streak:"Streak",check:"Check",found:"Found",wrong:"Wrong",missed:"Missed",
+playAgain:"Play again",copyResult:"Copy result",home:"Home",resultAria:"Result text to copy",nextBoard:"Next board",seeResults:"See results",
+bestLine:"Best {n} · {rank}",noRuns:"No runs yet",dailyDone:"Done today: {grid} {n}",dailyReady:"Today's set is ready",
+lblArcade:"Arcade · board {n}",lblDaily:"Daily · board {n} of 10",lblPractice:"Practice · level {n}",livesLeft:"{n} lives left",
+memoryRound:"Memory round",levelN:"Level {n}",
+flashMsg:"Memorise the board. The pieces vanish in **{s}s**.",flashTap:"Tap the squares where the hanging pieces stood.",
+playMsg:"Tap every hanging piece, either colour. Nothing hanging? Press Check.",
+time:"Time!",sweep:"Clean sweep: all {n} found.",noneHanging:"Right, nothing was hanging.",comboMsg:"Combo ×{m}.",
+foundOf:"{ok} of {n} found.",foundOfWrong:"{ok} of {n} found, {w} wrong.",lifeLost:"**Life lost.**",
+whyOk:"**{p}**: hanging. Hit by {a}, no defenders.",whyMiss:"**Missed {p}**: hit by {a}, no defenders.",
+whyOkK:"**{p}**: hanging. Only the {k} defends it, and it can't take back: {c} covers {sq}.",
+whyMissK:"**Missed {p}**: only the {k} defends it, and it can't take back: {c} covers {sq}.",
+whyEmpty:"**{sq}** was empty.",whyKing:"**{p}**: kings don't count.",whyNotAtt:"**{p}**: not attacked.",
+whyDef:"**{p}**: attacked, but defended by {d}.",allDefended:"Every attacked piece on this board was defended.",
+gameOver:"Game over",runEnded:"Run ended",dailyTitle:"Daily {d}",practiceDone:"Practice done",
+ranks:["Patzer","Coffeehouse hustler","Club player","Expert","Master","Radar grandmaster"],
+newBest:"New personal best!",bestN:"Best {n}",reachedLv:"reached level {n}",memoryLbl:"memory boards",
+perfectOf:"{n} of 10 perfect",tomorrow:"New boards tomorrow",playArcade:"Play Arcade",practiseAgain:"Practise again",
+sBoards:"Boards",sPerfect:"Perfect",sBestStreak:"Best streak",sFound:"Pieces found",sAcc:"Accuracy",sWrong:"Wrong taps",
+copied:"Copied. Paste it in your club chat.",copyBelow:"Copy the text below.",
+sharePts:"{n} pts",sharePerfect:"{n}/10 perfect",shareRun:"{n} boards · best streak {s}",
+language:"Language",auto:"Automatic",sep:", ",
+pc:{p:["white pawn","black pawn"],n:["white knight","black knight"],b:["white bishop","black bishop"],r:["white rook","black rook"],q:["white queen","black queen"],k:["white king","black king"]}},
+
+es:{lede:"La mayoría de las partidas de club se pierden por una pieza que nadie vigilaba. Revisa el tablero, toca cada pieza colgada de ambos bandos y gana al reloj.",
+arcade:"Arcade",arcadeSub:"3 vidas. El nivel sube sobre la marcha. Cada 5.º tablero es una ronda de memoria.",
+daily:"Reto diario",dailySub:"Diez tableros, los mismos para todos hoy. Comparte tu cuadrícula con el club.",
+practice:"Práctica",practiceSub:"Sin reloj ni vidas. Elige un nivel y tómate tu tiempo.",
+level:"Nivel",memoryBoards:"Tableros de memoria",soundOn:"Sonido: sí",soundOff:"Sonido: no",howToPlay:"Cómo se juega",
+how1:"**Colgada** significa que al menos una pieza rival la ataca y ninguna propia la defiende. Un rey solo cuenta como defensor si puede recapturar sin peligro. Los reyes nunca cuentan como colgados. Se ignoran clavadas y rayos X: una pieza clavada sigue contando como defensora.",
+how2:"Toca las piezas y pulsa **Comprobar** (o Intro). Si no hay nada colgado, pulsa Comprobar sin marcar nada. Un tablero perfecto mantiene el combo: hasta ×3 puntos. En Arcade, cualquier fallo o toque erróneo cuesta una vida.",
+how3:"**Rondas de memoria**: las piezas desaparecen tras unos segundos y tocas las casillas donde estaban las colgadas.",
+lowerLevel:"Bajar nivel",higherLevel:"Subir nivel",demoAria:"Tablero de ejemplo con sus piezas colgadas marcadas",
+quit:"Salir",score:"Puntos",combo:"Combo",streak:"Racha",check:"Comprobar",found:"Encontrada",wrong:"Error",missed:"Omitida",
+playAgain:"Jugar otra vez",copyResult:"Copiar resultado",home:"Inicio",resultAria:"Texto del resultado para copiar",nextBoard:"Siguiente tablero",seeResults:"Ver resultados",
+bestLine:"Récord {n} · {rank}",noRuns:"Aún sin partidas",dailyDone:"Hecho hoy: {grid} {n}",dailyReady:"El reto de hoy está listo",
+lblArcade:"Arcade · tablero {n}",lblDaily:"Diario · tablero {n} de 10",lblPractice:"Práctica · nivel {n}",livesLeft:"Quedan {n} vidas",
+memoryRound:"Ronda de memoria",levelN:"Nivel {n}",
+flashMsg:"Memoriza el tablero. Las piezas desaparecen en **{s} s**.",flashTap:"Toca las casillas donde estaban las piezas colgadas.",
+playMsg:"Toca cada pieza colgada, de cualquier color. ¿Nada colgado? Pulsa Comprobar.",
+time:"¡Tiempo!",sweep:"¡Limpio! Las {n} encontradas.",noneHanging:"Correcto: no había nada colgado.",comboMsg:"Combo ×{m}.",
+foundOf:"{ok} de {n} encontradas.",foundOfWrong:"{ok} de {n} encontradas. Errores: {w}.",lifeLost:"**Vida perdida.**",
+whyOk:"**{p}**: pieza colgada. Atacantes: {a}. Sin defensores.",whyMiss:"**Se te pasó: {p}**. Atacantes: {a}. Sin defensores.",
+whyOkK:"**{p}**: pieza colgada. Solo la defiende el {k}, que no puede recapturar: {c} controla {sq}.",
+whyMissK:"**Se te pasó: {p}**. Solo la defiende el {k}, que no puede recapturar: {c} controla {sq}.",
+whyEmpty:"**{sq}** estaba vacía.",whyKing:"**{p}**: los reyes no cuentan.",whyNotAtt:"**{p}**: sin atacantes.",
+whyDef:"**{p}**: bajo ataque, pero con defensores: {d}.",allDefended:"Todas las piezas atacadas de este tablero estaban defendidas.",
+gameOver:"Fin de la partida",runEnded:"Partida terminada",dailyTitle:"Diario · {d}",practiceDone:"Práctica terminada",
+ranks:["Paquete","Jugador de café","Jugador de club","Experto","Maestro","Gran maestro del radar"],
+newBest:"¡Nuevo récord personal!",bestN:"Récord {n}",reachedLv:"llegaste al nivel {n}",memoryLbl:"tableros de memoria",
+perfectOf:"{n} de 10 perfectos",tomorrow:"Nuevos tableros mañana",playArcade:"Jugar Arcade",practiseAgain:"Practicar otra vez",
+sBoards:"Tableros",sPerfect:"Perfectos",sBestStreak:"Mejor racha",sFound:"Piezas encontradas",sAcc:"Precisión",sWrong:"Toques erróneos",
+copied:"Copiado. Pégalo en el chat del club.",copyBelow:"Copia el texto de abajo.",
+sharePts:"{n} pts",sharePerfect:"{n}/10 perfectos",shareRun:"{n} tableros · mejor racha {s}",language:"Idioma",auto:"Automático",
+pc:{p:["peón blanco","peón negro"],n:["caballo blanco","caballo negro"],b:["alfil blanco","alfil negro"],r:["torre blanca","torre negra"],q:["dama blanca","dama negra"],k:["rey blanco","rey negro"]}},
+
+fr:{lede:"La plupart des parties de club se perdent à cause d’une pièce que personne ne surveillait. Scrutez l’échiquier, touchez chaque pièce en prise des deux camps et battez la pendule.",
+arcade:"Arcade",arcadeSub:"3 vies. Le niveau monte au fil du jeu. Une position sur cinq est une manche de mémoire.",
+daily:"Défi du jour",dailySub:"Dix positions, les mêmes pour tout le monde aujourd’hui. Partagez votre grille avec le club.",
+practice:"Entraînement",practiceSub:"Ni pendule ni vies. Choisissez un niveau et prenez votre temps.",
+level:"Niveau",memoryBoards:"Positions de mémoire",soundOn:"Son activé",soundOff:"Son coupé",howToPlay:"Comment jouer",
+how1:"**En prise** : au moins une pièce adverse l’attaque et aucune pièce de son camp ne la défend. Un roi ne compte comme défenseur que s’il peut reprendre sans danger. Les rois eux-mêmes ne comptent jamais. Clouages et rayons X sont ignorés : une pièce clouée compte toujours comme défenseur.",
+how2:"Touchez les pièces, puis **Vérifier** (ou Entrée). Si rien n’est en prise, appuyez sur Vérifier sans rien marquer. Une position parfaite prolonge le combo : jusqu’à ×3 points. En Arcade, tout oubli ou erreur coûte une vie.",
+how3:"**Manches de mémoire** : les pièces disparaissent après quelques secondes et vous touchez les cases où se trouvaient les pièces en prise.",
+lowerLevel:"Baisser le niveau",higherLevel:"Monter le niveau",demoAria:"Échiquier d’exemple avec les pièces en prise entourées",
+quit:"Quitter",score:"Score",combo:"Combo",streak:"Série",check:"Vérifier",found:"Trouvée",wrong:"Erreur",missed:"Oubliée",
+playAgain:"Rejouer",copyResult:"Copier le résultat",home:"Accueil",resultAria:"Texte du résultat à copier",nextBoard:"Position suivante",seeResults:"Voir les résultats",
+bestLine:"Record {n} · {rank}",noRuns:"Aucune partie pour l’instant",dailyDone:"Fait aujourd’hui : {grid} {n}",dailyReady:"Le défi du jour est prêt",
+lblArcade:"Arcade · position {n}",lblDaily:"Défi · position {n} sur 10",lblPractice:"Entraînement · niveau {n}",livesLeft:"{n} vies restantes",
+memoryRound:"Manche de mémoire",levelN:"Niveau {n}",
+flashMsg:"Mémorisez la position. Les pièces disparaissent dans **{s} s**.",flashTap:"Touchez les cases où se trouvaient les pièces en prise.",
+playMsg:"Touchez chaque pièce en prise, des deux couleurs. Rien en prise ? Appuyez sur Vérifier.",
+time:"Temps écoulé !",sweep:"Sans faute : les {n} trouvées.",noneHanging:"Exact, rien n’était en prise.",comboMsg:"Combo ×{m}.",
+foundOf:"{ok} sur {n} trouvées.",foundOfWrong:"{ok} sur {n} trouvées. Erreurs : {w}.",lifeLost:"**Vie perdue.**",
+whyOk:"**{p}** : en prise. Attaquants : {a}. Aucun défenseur.",whyMiss:"**Oubli : {p}**. Attaquants : {a}. Aucun défenseur.",
+whyOkK:"**{p}** : en prise. Seul le {k} défend, mais il ne peut pas reprendre : {c} contrôle {sq}.",
+whyMissK:"**Oubli : {p}**. Seul le {k} défend, mais il ne peut pas reprendre : {c} contrôle {sq}.",
+whyEmpty:"**{sq}** était vide.",whyKing:"**{p}** : les rois ne comptent pas.",whyNotAtt:"**{p}** : aucun attaquant.",
+whyDef:"**{p}** : sous attaque, mais avec défenseurs : {d}.",allDefended:"Toutes les pièces attaquées de cette position étaient défendues.",
+gameOver:"Partie terminée",runEnded:"Partie arrêtée",dailyTitle:"Défi · {d}",practiceDone:"Entraînement terminé",
+ranks:["Pousse-bois","Joueur de café","Joueur de club","Expert","Maître","Grand maître du radar"],
+newBest:"Nouveau record personnel !",bestN:"Record {n}",reachedLv:"niveau {n} atteint",memoryLbl:"positions de mémoire",
+perfectOf:"{n} sur 10 parfaites",tomorrow:"Nouvelles positions demain",playArcade:"Jouer en Arcade",practiseAgain:"Recommencer",
+sBoards:"Positions",sPerfect:"Parfaites",sBestStreak:"Meilleure série",sFound:"Pièces trouvées",sAcc:"Précision",sWrong:"Erreurs",
+copied:"Copié. Collez-le dans le groupe du club.",copyBelow:"Copiez le texte ci-dessous.",
+sharePts:"{n} pts",sharePerfect:"{n}/10 parfaites",shareRun:"{n} positions · meilleure série {s}",language:"Langue",auto:"Automatique",
+pc:{p:["pion blanc","pion noir"],n:["cavalier blanc","cavalier noir"],b:["fou blanc","fou noir"],r:["tour blanche","tour noire"],q:["dame blanche","dame noire"],k:["roi blanc","roi noir"]}},
+
+de:{lede:"Die meisten Vereinspartien gehen durch eine Figur verloren, auf die niemand geachtet hat. Scanne das Brett, tippe jede hängende Figur beider Seiten an und schlag die Uhr.",
+arcade:"Arcade",arcadeSub:"3 Leben. Das Level steigt unterwegs. Jedes 5. Brett ist eine Gedächtnisrunde.",
+daily:"Tages-Challenge",dailySub:"Zehn Bretter, heute für alle gleich. Teile dein Raster mit dem Verein.",
+practice:"Training",practiceSub:"Keine Uhr, keine Leben. Wähle ein Level und lass dir Zeit.",
+level:"Level",memoryBoards:"Gedächtnisbretter",soundOn:"Ton an",soundOff:"Ton aus",howToPlay:"So wird gespielt",
+how1:"**Hängend** heißt: Mindestens eine gegnerische Figur greift sie an und keine eigene Figur deckt sie. Ein König zählt nur als Deckung, wenn er gefahrlos zurückschlagen kann. Könige selbst zählen nie. Fesselungen und Röntgenangriffe werden ignoriert, eine gefesselte Figur zählt also weiter als Deckung.",
+how2:"Tippe die Figuren an und dann auf **Prüfen** (oder Enter). Hängt nichts, tippe ohne Markierung auf Prüfen. Ein perfektes Brett hält deine Kombo am Laufen: bis zu ×3 Punkte. Im Arcade-Modus kostet jeder Fehler ein Leben.",
+how3:"**Gedächtnisrunden**: Die Figuren verschwinden nach ein paar Sekunden, und du tippst die Felder an, auf denen die hängenden standen.",
+lowerLevel:"Level senken",higherLevel:"Level erhöhen",demoAria:"Beispielbrett mit markierten hängenden Figuren",
+quit:"Beenden",score:"Punkte",combo:"Kombo",streak:"Serie",check:"Prüfen",found:"Gefunden",wrong:"Falsch",missed:"Übersehen",
+playAgain:"Nochmal spielen",copyResult:"Ergebnis kopieren",home:"Start",resultAria:"Ergebnistext zum Kopieren",nextBoard:"Nächstes Brett",seeResults:"Ergebnis ansehen",
+bestLine:"Rekord {n} · {rank}",noRuns:"Noch keine Runde",dailyDone:"Heute erledigt: {grid} {n}",dailyReady:"Die heutigen Bretter sind bereit",
+lblArcade:"Arcade · Brett {n}",lblDaily:"Tages-Challenge · Brett {n} von 10",lblPractice:"Training · Level {n}",livesLeft:"Noch {n} Leben",
+memoryRound:"Gedächtnisrunde",levelN:"Level {n}",
+flashMsg:"Merk dir das Brett. Die Figuren verschwinden in **{s} s**.",flashTap:"Tippe die Felder an, auf denen die hängenden Figuren standen.",
+playMsg:"Tippe jede hängende Figur an, egal welche Farbe. Nichts hängt? Tippe auf Prüfen.",
+time:"Zeit!",sweep:"Alles gefunden: {n} von {n}.",noneHanging:"Richtig, nichts hing.",comboMsg:"Kombo ×{m}.",
+foundOf:"{ok} von {n} gefunden.",foundOfWrong:"{ok} von {n} gefunden, {w} falsch.",lifeLost:"**Leben verloren.**",
+whyOk:"**{p}**: hängt. Angreifer: {a}. Keine Deckung.",whyMiss:"**Übersehen: {p}**. Angreifer: {a}. Keine Deckung.",
+whyOkK:"**{p}**: hängt. Einzige Deckung: {k}, aber Zurückschlagen geht nicht: {c} kontrolliert {sq}.",
+whyMissK:"**Übersehen: {p}**. Einzige Deckung: {k}, aber Zurückschlagen geht nicht: {c} kontrolliert {sq}.",
+whyEmpty:"**{sq}** war leer.",whyKing:"**{p}**: Könige zählen nicht.",whyNotAtt:"**{p}**: nicht angegriffen.",
+whyDef:"**{p}**: angegriffen, aber gedeckt. Deckung: {d}.",allDefended:"Jede angegriffene Figur auf diesem Brett war gedeckt.",
+gameOver:"Spiel vorbei",runEnded:"Runde beendet",dailyTitle:"Tages-Challenge · {d}",practiceDone:"Training beendet",
+ranks:["Patzer","Kaffeehausspieler","Vereinsspieler","Experte","Meister","Radar-Großmeister"],
+newBest:"Neuer persönlicher Rekord!",bestN:"Rekord {n}",reachedLv:"Level {n} erreicht",memoryLbl:"Gedächtnisbretter",
+perfectOf:"{n} von 10 perfekt",tomorrow:"Morgen gibt es neue Bretter",playArcade:"Arcade spielen",practiseAgain:"Weiter trainieren",
+sBoards:"Bretter",sPerfect:"Perfekt",sBestStreak:"Beste Serie",sFound:"Gefundene Figuren",sAcc:"Genauigkeit",sWrong:"Falsche Tipps",
+copied:"Kopiert. Füge es in den Vereinschat ein.",copyBelow:"Kopiere den Text unten.",
+sharePts:"{n} Pkt.",sharePerfect:"{n}/10 perfekt",shareRun:"{n} Bretter · beste Serie {s}",language:"Sprache",auto:"Automatisch",
+pc:{p:["weißer Bauer","schwarzer Bauer"],n:["weißer Springer","schwarzer Springer"],b:["weißer Läufer","schwarzer Läufer"],r:["weißer Turm","schwarzer Turm"],q:["weiße Dame","schwarze Dame"],k:["weißer König","schwarzer König"]}},
+
+pt:{lede:"A maioria das partidas de clube é perdida por uma peça que ninguém estava vigiando. Examine o tabuleiro, toque em cada peça pendurada dos dois lados e vença o relógio.",
+arcade:"Arcade",arcadeSub:"3 vidas. O nível sobe durante o jogo. A cada 5 tabuleiros há uma rodada de memória.",
+daily:"Desafio diário",dailySub:"Dez tabuleiros, os mesmos para todos hoje. Compartilhe sua grade com o clube.",
+practice:"Treino",practiceSub:"Sem relógio, sem vidas. Escolha um nível e jogue no seu ritmo.",
+level:"Nível",memoryBoards:"Tabuleiros de memória",soundOn:"Som ligado",soundOff:"Som desligado",howToPlay:"Como jogar",
+how1:"**Pendurada** significa que pelo menos uma peça adversária a ataca e nenhuma peça própria a defende. Um rei só conta como defensor se puder recapturar com segurança. Os próprios reis nunca contam. Cravadas e raios X são ignorados: uma peça cravada ainda conta como defensora.",
+how2:"Toque nas peças e depois em **Verificar** (ou Enter). Se nada estiver pendurado, toque em Verificar sem marcar nada. Um tabuleiro perfeito mantém o combo: até ×3 pontos. No Arcade, qualquer erro custa uma vida.",
+how3:"**Rodadas de memória**: as peças somem após alguns segundos e você toca nas casas onde estavam as penduradas.",
+lowerLevel:"Diminuir nível",higherLevel:"Aumentar nível",demoAria:"Tabuleiro de exemplo com as peças penduradas marcadas",
+quit:"Sair",score:"Pontos",combo:"Combo",streak:"Sequência",check:"Verificar",found:"Achada",wrong:"Errada",missed:"Esquecida",
+playAgain:"Jogar de novo",copyResult:"Copiar resultado",home:"Início",resultAria:"Texto do resultado para copiar",nextBoard:"Próximo tabuleiro",seeResults:"Ver resultado",
+bestLine:"Recorde {n} · {rank}",noRuns:"Nenhuma partida ainda",dailyDone:"Feito hoje: {grid} {n}",dailyReady:"O desafio de hoje está pronto",
+lblArcade:"Arcade · tabuleiro {n}",lblDaily:"Diário · tabuleiro {n} de 10",lblPractice:"Treino · nível {n}",livesLeft:"{n} vidas restantes",
+memoryRound:"Rodada de memória",levelN:"Nível {n}",
+flashMsg:"Memorize o tabuleiro. As peças somem em **{s} s**.",flashTap:"Toque nas casas onde estavam as peças penduradas.",
+playMsg:"Toque em cada peça pendurada, de qualquer cor. Nada pendurado? Toque em Verificar.",
+time:"Tempo!",sweep:"Perfeito: todas as {n} achadas.",noneHanging:"Certo, nada estava pendurado.",comboMsg:"Combo ×{m}.",
+foundOf:"{ok} de {n} achadas.",foundOfWrong:"{ok} de {n} achadas. Erros: {w}.",lifeLost:"**Vida perdida.**",
+whyOk:"**{p}**: peça pendurada. Atacantes: {a}. Sem defensores.",whyMiss:"**Esqueceu: {p}**. Atacantes: {a}. Sem defensores.",
+whyOkK:"**{p}**: peça pendurada. Só o {k} defende, e ele não pode recapturar: {c} controla {sq}.",
+whyMissK:"**Esqueceu: {p}**. Só o {k} defende, e ele não pode recapturar: {c} controla {sq}.",
+whyEmpty:"**{sq}** estava vazia.",whyKing:"**{p}**: reis não contam.",whyNotAtt:"**{p}**: sem atacantes.",
+whyDef:"**{p}**: sob ataque, mas com defensores: {d}.",allDefended:"Todas as peças atacadas neste tabuleiro estavam defendidas.",
+gameOver:"Fim de jogo",runEnded:"Partida encerrada",dailyTitle:"Diário · {d}",practiceDone:"Treino concluído",
+ranks:["Patzer","Jogador de café","Jogador de clube","Especialista","Mestre","Grande mestre do radar"],
+newBest:"Novo recorde pessoal!",bestN:"Recorde {n}",reachedLv:"chegou ao nível {n}",memoryLbl:"tabuleiros de memória",
+perfectOf:"{n} de 10 perfeitos",tomorrow:"Novos tabuleiros amanhã",playArcade:"Jogar Arcade",practiseAgain:"Treinar de novo",
+sBoards:"Tabuleiros",sPerfect:"Perfeitos",sBestStreak:"Melhor sequência",sFound:"Peças achadas",sAcc:"Precisão",sWrong:"Toques errados",
+copied:"Copiado. Cole no grupo do clube.",copyBelow:"Copie o texto abaixo.",
+sharePts:"{n} pts",sharePerfect:"{n}/10 perfeitos",shareRun:"{n} tabuleiros · melhor sequência {s}",language:"Idioma",auto:"Automático",
+pc:{p:["peão branco","peão preto"],n:["cavalo branco","cavalo preto"],b:["bispo branco","bispo preto"],r:["torre branca","torre preta"],q:["dama branca","dama preta"],k:["rei branco","rei preto"]}},
+
+it:{lede:"Quasi tutte le partite di circolo si perdono per un pezzo che nessuno stava guardando. Scruta la scacchiera, tocca ogni pezzo in presa di entrambi i colori e batti l’orologio.",
+arcade:"Arcade",arcadeSub:"3 vite. Il livello sale mentre giochi. Ogni 5ª posizione è un round di memoria.",
+daily:"Sfida del giorno",dailySub:"Dieci posizioni, uguali per tutti oggi. Condividi la tua griglia con il circolo.",
+practice:"Allenamento",practiceSub:"Niente orologio, niente vite. Scegli un livello e prenditi il tuo tempo.",
+level:"Livello",memoryBoards:"Posizioni a memoria",soundOn:"Audio attivo",soundOff:"Audio disattivato",howToPlay:"Come si gioca",
+how1:"**In presa** significa che almeno un pezzo avversario lo attacca e nessun pezzo amico lo difende. Un re conta come difensore solo se può riprendere senza pericolo. I re stessi non contano mai. Inchiodature e raggi X sono ignorati: un pezzo inchiodato conta ancora come difensore.",
+how2:"Tocca i pezzi, poi premi **Verifica** (o Invio). Se niente è in presa, premi Verifica senza segnare nulla. Una posizione perfetta tiene vivo il combo: fino a ×3 punti. In Arcade ogni errore costa una vita.",
+how3:"**Round di memoria**: i pezzi spariscono dopo qualche secondo e tocchi le case dove stavano quelli in presa.",
+lowerLevel:"Abbassa livello",higherLevel:"Alza livello",demoAria:"Scacchiera di esempio con i pezzi in presa cerchiati",
+quit:"Esci",score:"Punti",combo:"Combo",streak:"Serie",check:"Verifica",found:"Trovato",wrong:"Sbagliato",missed:"Mancato",
+playAgain:"Gioca ancora",copyResult:"Copia risultato",home:"Home",resultAria:"Testo del risultato da copiare",nextBoard:"Prossima posizione",seeResults:"Vedi risultati",
+bestLine:"Record {n} · {rank}",noRuns:"Nessuna partita ancora",dailyDone:"Fatta oggi: {grid} {n}",dailyReady:"La sfida di oggi è pronta",
+lblArcade:"Arcade · posizione {n}",lblDaily:"Sfida · posizione {n} di 10",lblPractice:"Allenamento · livello {n}",livesLeft:"{n} vite rimaste",
+memoryRound:"Round di memoria",levelN:"Livello {n}",
+flashMsg:"Memorizza la posizione. I pezzi spariscono tra **{s} s**.",flashTap:"Tocca le case dove stavano i pezzi in presa.",
+playMsg:"Tocca ogni pezzo in presa, di qualsiasi colore. Niente in presa? Premi Verifica.",
+time:"Tempo!",sweep:"Perfetto: trovati tutti e {n}.",noneHanging:"Giusto, niente era in presa.",comboMsg:"Combo ×{m}.",
+foundOf:"{ok} su {n} trovati.",foundOfWrong:"{ok} su {n} trovati. Errori: {w}.",lifeLost:"**Vita persa.**",
+whyOk:"**{p}**: in presa. Attaccanti: {a}. Nessun difensore.",whyMiss:"**Da segnare: {p}**. Attaccanti: {a}. Nessun difensore.",
+whyOkK:"**{p}**: in presa. Unico difensore: il {k}, che non può riprendere: {c} controlla {sq}.",
+whyMissK:"**Da segnare: {p}**. Unico difensore: il {k}, che non può riprendere: {c} controlla {sq}.",
+whyEmpty:"**{sq}** era vuota.",whyKing:"**{p}**: i re non contano.",whyNotAtt:"**{p}**: nessun attaccante.",
+whyDef:"**{p}**: sotto attacco ma con difensori: {d}.",allDefended:"Ogni pezzo attaccato in questa posizione era difeso.",
+gameOver:"Partita finita",runEnded:"Partita interrotta",dailyTitle:"Sfida · {d}",practiceDone:"Allenamento finito",
+ranks:["Schiappa","Giocatore da bar","Giocatore di circolo","Esperto","Maestro","Gran maestro del radar"],
+newBest:"Nuovo record personale!",bestN:"Record {n}",reachedLv:"livello {n} raggiunto",memoryLbl:"posizioni a memoria",
+perfectOf:"{n} su 10 perfette",tomorrow:"Nuove posizioni domani",playArcade:"Gioca Arcade",practiseAgain:"Allenati ancora",
+sBoards:"Posizioni",sPerfect:"Perfette",sBestStreak:"Serie migliore",sFound:"Pezzi trovati",sAcc:"Precisione",sWrong:"Tocchi sbagliati",
+copied:"Copiato. Incollalo nella chat del circolo.",copyBelow:"Copia il testo qui sotto.",
+sharePts:"{n} punti",sharePerfect:"{n}/10 perfette",shareRun:"{n} posizioni · serie migliore {s}",language:"Lingua",auto:"Automatica",
+pc:{p:["pedone bianco","pedone nero"],n:["cavallo bianco","cavallo nero"],b:["alfiere bianco","alfiere nero"],r:["torre bianca","torre nera"],q:["donna bianca","donna nera"],k:["re bianco","re nero"]}},
+
+ja:{lede:"クラブ戦の多くは、誰も見ていなかった一つの駒で負けます。盤面を見渡して、両陣営の浮き駒をすべてタップし、時間内に見つけよう。",
+arcade:"アーケード",arcadeSub:"ライフは3つ。進むほどレベルアップ。5盤ごとに記憶ラウンド。",
+daily:"デイリー10",dailySub:"今日は全員同じ10盤。結果のグリッドをクラブで共有しよう。",
+practice:"練習",practiceSub:"時間制限もライフもなし。レベルを選んでじっくり。",
+level:"レベル",memoryBoards:"記憶モード",soundOn:"サウンド オン",soundOff:"サウンド オフ",howToPlay:"遊び方",
+how1:"**浮き駒**とは、相手の駒に1つ以上攻撃されていて、味方の駒に1つも守られていない駒のこと。キングは安全に取り返せる場合だけ守りとして数えます。キング自身は対象外です。ピンやX線攻撃は考慮しないので、ピンされた駒も守り駒として数えます。",
+how2:"駒をタップしてから**チェック**（またはEnter）。浮き駒がなければ何も選ばずにチェック。パーフェクトを続けるとコンボで最大×3点。アーケードでは見逃しや誤タップでライフが1つ減ります。",
+how3:"**記憶ラウンド**：数秒後に駒が消えるので、浮き駒があったマスをタップします。",
+lowerLevel:"レベルを下げる",higherLevel:"レベルを上げる",demoAria:"浮き駒に印を付けた例の盤面",
+quit:"やめる",score:"スコア",combo:"コンボ",streak:"連続",check:"チェック",found:"正解",wrong:"誤り",missed:"見逃し",
+playAgain:"もう一度",copyResult:"結果をコピー",home:"ホーム",resultAria:"コピー用の結果テキスト",nextBoard:"次の盤面",seeResults:"結果を見る",
+bestLine:"ベスト {n} · {rank}",noRuns:"まだプレイなし",dailyDone:"今日の結果：{grid} {n}",dailyReady:"今日の10盤が待っています",
+lblArcade:"アーケード · {n}盤目",lblDaily:"デイリー · {n}/10盤",lblPractice:"練習 · レベル{n}",livesLeft:"残りライフ {n}",
+memoryRound:"記憶ラウンド",levelN:"レベル {n}",
+flashMsg:"盤面を覚えよう。**{s}秒**で駒が消えます。",flashTap:"浮き駒があったマスをタップしよう。",
+playMsg:"浮き駒を色に関係なくすべてタップ。なければそのままチェック。",
+time:"時間切れ！",sweep:"パーフェクト：{n}個すべて発見。",noneHanging:"正解、浮き駒はありませんでした。",comboMsg:"コンボ ×{m}。",
+foundOf:"{n}個中{ok}個発見。",foundOfWrong:"{n}個中{ok}個発見、誤り{w}個。",lifeLost:"**ライフ -1**",
+whyOk:"**{p}**：浮き駒。攻撃：{a}。守りなし。",whyMiss:"**見逃し：{p}**。攻撃：{a}。守りなし。",
+whyOkK:"**{p}**：浮き駒。守りは{k}だけだが取り返せない：{sq}には{c}が利いている。",
+whyMissK:"**見逃し：{p}**。守りは{k}だけだが取り返せない：{sq}には{c}が利いている。",
+whyEmpty:"**{sq}**は空きマスでした。",whyKing:"**{p}**：キングは数えません。",whyNotAtt:"**{p}**：攻撃されていません。",
+whyDef:"**{p}**：攻撃されているが守りあり。守り：{d}。",allDefended:"この盤面で攻撃されている駒はすべて守られていました。",
+gameOver:"ゲームオーバー",runEnded:"終了",dailyTitle:"デイリー · {d}",practiceDone:"練習終了",
+ranks:["ヘボ","カフェ指し","クラブ選手","エキスパート","マスター","レーダー・グランドマスター"],
+newBest:"自己ベスト更新！",bestN:"ベスト {n}",reachedLv:"到達レベル {n}",memoryLbl:"記憶モード",
+perfectOf:"10盤中{n}盤パーフェクト",tomorrow:"明日また新しい盤面",playArcade:"アーケードで遊ぶ",practiseAgain:"もう一度練習",
+sBoards:"盤面数",sPerfect:"パーフェクト",sBestStreak:"最高連続",sFound:"発見した駒",sAcc:"正確さ",sWrong:"誤タップ",
+copied:"コピーしました。クラブのチャットに貼り付けよう。",copyBelow:"下のテキストをコピーしてください。",
+sharePts:"{n}点",sharePerfect:"パーフェクト {n}/10",shareRun:"{n}盤 · 最高連続 {s}",language:"言語",auto:"自動",sep:"、",
+pc:{p:["白のポーン","黒のポーン"],n:["白のナイト","黒のナイト"],b:["白のビショップ","黒のビショップ"],r:["白のルーク","黒のルーク"],q:["白のクイーン","黒のクイーン"],k:["白のキング","黒のキング"]}},
+
+zh:{lede:"大多数俱乐部对局，都输在一枚没人留意的棋子上。扫视棋盘，点出双方所有的无根子，抢在时间耗尽之前。",
+arcade:"街机",arcadeSub:"3条命，等级逐步提升，每第5盘是记忆回合。",
+daily:"每日十题",dailySub:"今天所有人都是同样的十盘。把你的成绩格子分享给俱乐部。",
+practice:"练习",practiceSub:"不计时，不扣命。选个等级慢慢来。",
+level:"等级",memoryBoards:"记忆棋盘",soundOn:"声音：开",soundOff:"声音：关",howToPlay:"玩法",
+how1:"**无根子**：至少被一枚对方棋子攻击，且没有任何己方棋子保护。王只有在能安全吃回时才算保护者。王本身不算在内。不考虑牵制和X光攻击，被牵制的棋子仍算作保护者。",
+how2:"点选棋子，然后按**检查**（或回车）。如果没有无根子，什么都不选直接检查。连续全对可累积连击，最高×3分。街机模式中，漏选或错选都会失去一条命。",
+how3:"**记忆回合**：几秒后棋子会消失，你要点出无根子原来所在的格子。",
+lowerLevel:"降低等级",higherLevel:"提高等级",demoAria:"示例棋盘，无根子已圈出",
+quit:"退出",score:"得分",combo:"连击",streak:"连胜",check:"检查",found:"找到",wrong:"错选",missed:"漏选",
+playAgain:"再玩一次",copyResult:"复制成绩",home:"首页",resultAria:"可复制的成绩文字",nextBoard:"下一盘",seeResults:"查看成绩",
+bestLine:"最佳 {n} · {rank}",noRuns:"还没有记录",dailyDone:"今日已完成：{grid} {n}",dailyReady:"今日题目已就绪",
+lblArcade:"街机 · 第{n}盘",lblDaily:"每日 · 第{n}/10盘",lblPractice:"练习 · 等级{n}",livesLeft:"剩余{n}条命",
+memoryRound:"记忆回合",levelN:"等级 {n}",
+flashMsg:"记住棋盘，棋子将在**{s}秒**后消失。",flashTap:"点出无根子原来所在的格子。",
+playMsg:"点出所有无根子，不分颜色。没有的话直接按检查。",
+time:"时间到！",sweep:"全部找到：共{n}枚。",noneHanging:"正确，没有无根子。",comboMsg:"连击 ×{m}。",
+foundOf:"找到{ok}/{n}枚。",foundOfWrong:"找到{ok}/{n}枚，错选{w}枚。",lifeLost:"**失去一条命。**",
+whyOk:"**{p}**：无根子。攻击者：{a}。无保护。",whyMiss:"**漏选 {p}**。攻击者：{a}。无保护。",
+whyOkK:"**{p}**：无根子。只有{k}保护，但它不能吃回：{c}控制着{sq}。",
+whyMissK:"**漏选 {p}**。只有{k}保护，但它不能吃回：{c}控制着{sq}。",
+whyEmpty:"**{sq}**是空格。",whyKing:"**{p}**：王不算。",whyNotAtt:"**{p}**：没有被攻击。",
+whyDef:"**{p}**：被攻击，但有保护：{d}。",allDefended:"这盘中所有被攻击的棋子都有保护。",
+gameOver:"游戏结束",runEnded:"已结束",dailyTitle:"每日 · {d}",practiceDone:"练习结束",
+ranks:["臭棋篓子","茶馆棋手","俱乐部棋手","专家","大师","雷达特级大师"],
+newBest:"刷新个人最佳！",bestN:"最佳 {n}",reachedLv:"达到等级{n}",memoryLbl:"记忆棋盘",
+perfectOf:"10盘中{n}盘全对",tomorrow:"明天有新题",playArcade:"玩街机模式",practiseAgain:"再练一次",
+sBoards:"盘数",sPerfect:"全对",sBestStreak:"最长连胜",sFound:"找到棋子",sAcc:"准确率",sWrong:"错选次数",
+copied:"已复制，粘贴到俱乐部群聊吧。",copyBelow:"请复制下面的文字。",
+sharePts:"{n}分",sharePerfect:"全对 {n}/10",shareRun:"{n}盘 · 最长连胜 {s}",language:"语言",auto:"自动",sep:"、",
+pc:{p:["白兵","黑兵"],n:["白马","黑马"],b:["白象","黑象"],r:["白车","黑车"],q:["白后","黑后"],k:["白王","黑王"]}},
+
+ko:{lede:"클럽 대국은 대부분 아무도 신경 쓰지 않던 기물 하나 때문에 집니다. 보드를 살펴 양쪽의 무방비 기물을 모두 탭하고 시간 안에 찾아내세요.",
+arcade:"아케이드",arcadeSub:"목숨 3개. 진행할수록 레벨이 오릅니다. 5판마다 기억 라운드.",
+daily:"데일리 10",dailySub:"오늘은 모두에게 같은 10판. 결과 그리드를 클럽에 공유하세요.",
+practice:"연습",practiceSub:"시간 제한도 목숨도 없음. 레벨을 골라 천천히.",
+level:"레벨",memoryBoards:"기억 보드",soundOn:"소리 켬",soundOff:"소리 끔",howToPlay:"게임 방법",
+how1:"**무방비 기물**은 상대 기물 하나 이상에게 공격받고 있는데 자기편 기물이 하나도 지켜 주지 않는 기물입니다. 킹은 안전하게 되잡을 수 있을 때만 수비로 셉니다. 킹 자체는 대상이 아닙니다. 핀과 X선 공격은 무시하므로 핀에 걸린 기물도 수비로 셉니다.",
+how2:"기물을 탭한 뒤 **확인**(또는 Enter)을 누르세요. 무방비 기물이 없으면 아무것도 고르지 않고 확인. 연속으로 완벽하면 콤보가 쌓여 최대 ×3점. 아케이드에서는 놓치거나 잘못 탭하면 목숨을 잃습니다.",
+how3:"**기억 라운드**: 몇 초 뒤 기물이 사라지면 무방비 기물이 있던 칸을 탭하세요.",
+lowerLevel:"레벨 낮추기",higherLevel:"레벨 올리기",demoAria:"무방비 기물에 표시한 예시 보드",
+quit:"그만하기",score:"점수",combo:"콤보",streak:"연속",check:"확인",found:"찾음",wrong:"오답",missed:"놓침",
+playAgain:"다시 하기",copyResult:"결과 복사",home:"홈",resultAria:"복사할 결과 텍스트",nextBoard:"다음 보드",seeResults:"결과 보기",
+bestLine:"최고 {n} · {rank}",noRuns:"아직 기록 없음",dailyDone:"오늘 완료: {grid} {n}",dailyReady:"오늘의 10판 준비 완료",
+lblArcade:"아케이드 · {n}번째 보드",lblDaily:"데일리 · {n}/10 보드",lblPractice:"연습 · 레벨 {n}",livesLeft:"남은 목숨 {n}",
+memoryRound:"기억 라운드",levelN:"레벨 {n}",
+flashMsg:"보드를 기억하세요. **{s}초** 뒤 기물이 사라집니다.",flashTap:"무방비 기물이 있던 칸을 탭하세요.",
+playMsg:"색에 상관없이 무방비 기물을 모두 탭하세요. 없으면 바로 확인.",
+time:"시간 종료!",sweep:"완벽: {n}개 모두 찾았습니다.",noneHanging:"정답, 무방비 기물이 없었습니다.",comboMsg:"콤보 ×{m}.",
+foundOf:"{n}개 중 {ok}개 찾음.",foundOfWrong:"{n}개 중 {ok}개 찾음, 오답 {w}개.",lifeLost:"**목숨 하나 잃음.**",
+whyOk:"**{p}**: 무방비. 공격: {a}. 수비 없음.",whyMiss:"**놓침: {p}**. 공격: {a}. 수비 없음.",
+whyOkK:"**{p}**: 무방비. 수비는 {k}뿐인데 되잡을 수 없음: {sq}는 {c}의 공격 범위.",
+whyMissK:"**놓침: {p}**. 수비는 {k}뿐인데 되잡을 수 없음: {sq}는 {c}의 공격 범위.",
+whyEmpty:"**{sq}**는 빈칸이었습니다.",whyKing:"**{p}**: 킹은 세지 않습니다.",whyNotAtt:"**{p}**: 공격받지 않음.",
+whyDef:"**{p}**: 공격받지만 수비 있음. 수비: {d}.",allDefended:"이 보드에서 공격받는 기물은 모두 수비되고 있었습니다.",
+gameOver:"게임 오버",runEnded:"종료",dailyTitle:"데일리 · {d}",practiceDone:"연습 끝",
+ranks:["하수","카페 기사","클럽 선수","엑스퍼트","마스터","레이더 그랜드마스터"],
+newBest:"개인 최고 기록!",bestN:"최고 {n}",reachedLv:"레벨 {n} 도달",memoryLbl:"기억 보드",
+perfectOf:"10판 중 {n}판 완벽",tomorrow:"내일 새 보드가 나옵니다",playArcade:"아케이드 하기",practiseAgain:"다시 연습",
+sBoards:"보드",sPerfect:"완벽",sBestStreak:"최고 연속",sFound:"찾은 기물",sAcc:"정확도",sWrong:"오답 탭",
+copied:"복사했습니다. 클럽 채팅에 붙여 넣으세요.",copyBelow:"아래 텍스트를 복사하세요.",
+sharePts:"{n}점",sharePerfect:"완벽 {n}/10",shareRun:"{n}보드 · 최고 연속 {s}",language:"언어",auto:"자동",
+pc:{p:["백 폰","흑 폰"],n:["백 나이트","흑 나이트"],b:["백 비숍","흑 비숍"],r:["백 룩","흑 룩"],q:["백 퀸","흑 퀸"],k:["백 킹","흑 킹"]}},
+
+hi:{lede:"क्लब की ज़्यादातर बाज़ियाँ उस मोहरे की वजह से हारी जाती हैं जिस पर किसी का ध्यान नहीं था। बोर्ड देखें, दोनों तरफ़ के हर असुरक्षित मोहरे पर टैप करें और घड़ी को मात दें।",
+arcade:"आर्केड",arcadeSub:"3 जानें। खेलते-खेलते लेवल बढ़ता है। हर 5वाँ बोर्ड याददाश्त राउंड है।",
+daily:"डेली 10",dailySub:"दस बोर्ड, आज सबके लिए एक जैसे। अपना ग्रिड क्लब के साथ शेयर करें।",
+practice:"अभ्यास",practiceSub:"न घड़ी, न जानें। लेवल चुनें और आराम से खेलें।",
+level:"लेवल",memoryBoards:"याददाश्त बोर्ड",soundOn:"आवाज़ चालू",soundOff:"आवाज़ बंद",howToPlay:"कैसे खेलें",
+how1:"**असुरक्षित** का मतलब: कम से कम एक विरोधी मोहरा उस पर हमला कर रहा है और उसका कोई अपना मोहरा उसे बचा नहीं रहा। राजा तभी रक्षक गिना जाता है जब वह सुरक्षित रूप से वापस मार सके। राजा खुद कभी नहीं गिने जाते। पिन और एक्स-रे को नज़रअंदाज़ किया जाता है, इसलिए पिन हुआ मोहरा भी रक्षक गिना जाता है।",
+how2:"मोहरों पर टैप करें, फिर **जाँचें** (या Enter) दबाएँ। अगर कुछ भी असुरक्षित नहीं है, तो बिना कुछ चुने जाँचें दबाएँ। बिल्कुल सही बोर्ड से कॉम्बो चलता रहता है: ×3 अंक तक। आर्केड में हर चूक या गलत टैप पर एक जान जाती है।",
+how3:"**याददाश्त राउंड**: कुछ सेकंड बाद मोहरे गायब हो जाते हैं, और आपको उन खानों पर टैप करना है जहाँ असुरक्षित मोहरे थे।",
+lowerLevel:"लेवल घटाएँ",higherLevel:"लेवल बढ़ाएँ",demoAria:"उदाहरण बोर्ड, असुरक्षित मोहरों पर घेरा",
+quit:"छोड़ें",score:"स्कोर",combo:"कॉम्बो",streak:"लगातार",check:"जाँचें",found:"मिला",wrong:"गलत",missed:"छूटा",
+playAgain:"फिर खेलें",copyResult:"नतीजा कॉपी करें",home:"होम",resultAria:"कॉपी करने के लिए नतीजा",nextBoard:"अगला बोर्ड",seeResults:"नतीजे देखें",
+bestLine:"सर्वश्रेष्ठ {n} · {rank}",noRuns:"अभी कोई खेल नहीं",dailyDone:"आज पूरा: {grid} {n}",dailyReady:"आज के बोर्ड तैयार हैं",
+lblArcade:"आर्केड · बोर्ड {n}",lblDaily:"डेली · बोर्ड {n} / 10",lblPractice:"अभ्यास · लेवल {n}",livesLeft:"{n} जानें बाकी",
+memoryRound:"याददाश्त राउंड",levelN:"लेवल {n}",
+flashMsg:"बोर्ड याद कर लें। मोहरे **{s} सेकंड** में गायब होंगे।",flashTap:"उन खानों पर टैप करें जहाँ असुरक्षित मोहरे थे।",
+playMsg:"हर असुरक्षित मोहरे पर टैप करें, किसी भी रंग का। कुछ नहीं? सीधे जाँचें दबाएँ।",
+time:"समय खत्म!",sweep:"शानदार: सभी {n} मिल गए।",noneHanging:"सही, कुछ भी असुरक्षित नहीं था।",comboMsg:"कॉम्बो ×{m}।",
+foundOf:"{n} में से {ok} मिले।",foundOfWrong:"{n} में से {ok} मिले, {w} गलत।",lifeLost:"**एक जान गई।**",
+whyOk:"**{p}**: असुरक्षित। हमलावर: {a}। कोई रक्षक नहीं।",whyMiss:"**छूटा: {p}**। हमलावर: {a}। कोई रक्षक नहीं।",
+whyOkK:"**{p}**: असुरक्षित। सिर्फ़ {k} बचा रहा है, पर वापस नहीं मार सकता: {sq} पर {c} का नियंत्रण है।",
+whyMissK:"**छूटा: {p}**। सिर्फ़ {k} बचा रहा है, पर वापस नहीं मार सकता: {sq} पर {c} का नियंत्रण है।",
+whyEmpty:"**{sq}** खाली था।",whyKing:"**{p}**: राजा नहीं गिने जाते।",whyNotAtt:"**{p}**: कोई हमला नहीं।",
+whyDef:"**{p}**: हमला है, पर रक्षक भी: {d}।",allDefended:"इस बोर्ड पर हमला झेल रहा हर मोहरा सुरक्षित था।",
+gameOver:"गेम ओवर",runEnded:"खेल खत्म",dailyTitle:"डेली · {d}",practiceDone:"अभ्यास पूरा",
+ranks:["नौसिखिया","चायख़ाने का खिलाड़ी","क्लब खिलाड़ी","एक्सपर्ट","मास्टर","रडार ग्रैंडमास्टर"],
+newBest:"नया निजी रिकॉर्ड!",bestN:"सर्वश्रेष्ठ {n}",reachedLv:"लेवल {n} तक पहुँचे",memoryLbl:"याददाश्त बोर्ड",
+perfectOf:"10 में से {n} बिल्कुल सही",tomorrow:"कल नए बोर्ड",playArcade:"आर्केड खेलें",practiseAgain:"फिर अभ्यास करें",
+sBoards:"बोर्ड",sPerfect:"बिल्कुल सही",sBestStreak:"सबसे लंबा सिलसिला",sFound:"मिले मोहरे",sAcc:"सटीकता",sWrong:"गलत टैप",
+copied:"कॉपी हो गया। क्लब चैट में पेस्ट करें।",copyBelow:"नीचे का टेक्स्ट कॉपी करें।",
+sharePts:"{n} अंक",sharePerfect:"{n}/10 बिल्कुल सही",shareRun:"{n} बोर्ड · सबसे लंबा सिलसिला {s}",language:"भाषा",auto:"अपने आप",
+pc:{p:["सफ़ेद प्यादा","काला प्यादा"],n:["सफ़ेद घोड़ा","काला घोड़ा"],b:["सफ़ेद ऊँट","काला ऊँट"],r:["सफ़ेद हाथी","काला हाथी"],q:["सफ़ेद वज़ीर","काला वज़ीर"],k:["सफ़ेद राजा","काला राजा"]}},
+
+uk:{lede:"Більшість клубних партій програють через фігуру, за якою ніхто не стежив. Огляньте дошку, торкніться кожної висячої фігури обох сторін і встигніть до кінця часу.",
+arcade:"Аркада",arcadeSub:"3 життя. Рівень зростає по ходу гри. Кожна 5-та дошка — раунд на пам’ять.",
+daily:"Щоденні 10",dailySub:"Десять дошок, сьогодні однакових для всіх. Поділіться своєю сіткою з клубом.",
+practice:"Тренування",practiceSub:"Без годинника й без життів. Оберіть рівень і не поспішайте.",
+level:"Рівень",memoryBoards:"Дошки на пам’ять",soundOn:"Звук увімк.",soundOff:"Звук вимк.",howToPlay:"Як грати",
+how1:"**Висяча фігура** — та, яку атакує хоча б одна фігура суперника і не захищає жодна своя. Король вважається захисником, лише якщо може безпечно відбити. Самі королі не рахуються. Зв’язки й рентген не враховуються, тож зв’язана фігура все одно вважається захисником.",
+how2:"Торкніться фігур, а потім **Перевірити** (або Enter). Якщо нічого не висить, натисніть Перевірити, нічого не позначивши. Ідеальна дошка продовжує комбо: до ×3 очок. В Аркаді будь-який пропуск чи помилка коштує життя.",
+how3:"**Раунди на пам’ять**: фігури зникають за кілька секунд, і ви торкаєтеся полів, де стояли висячі.",
+lowerLevel:"Знизити рівень",higherLevel:"Підвищити рівень",demoAria:"Приклад дошки з позначеними висячими фігурами",
+quit:"Вийти",score:"Очки",combo:"Комбо",streak:"Серія",check:"Перевірити",found:"Знайдено",wrong:"Помилка",missed:"Пропущено",
+playAgain:"Грати знову",copyResult:"Копіювати результат",home:"Головна",resultAria:"Текст результату для копіювання",nextBoard:"Наступна дошка",seeResults:"Результати",
+bestLine:"Рекорд {n} · {rank}",noRuns:"Ще немає ігор",dailyDone:"Сьогодні: {grid} {n}",dailyReady:"Сьогоднішні дошки готові",
+lblArcade:"Аркада · дошка {n}",lblDaily:"Щоденні · дошка {n} з 10",lblPractice:"Тренування · рівень {n}",livesLeft:"Залишилося життів: {n}",
+memoryRound:"Раунд на пам’ять",levelN:"Рівень {n}",
+flashMsg:"Запам’ятайте дошку. Фігури зникнуть через **{s} с**.",flashTap:"Торкніться полів, де стояли висячі фігури.",
+playMsg:"Торкніться кожної висячої фігури будь-якого кольору. Нічого не висить? Натисніть Перевірити.",
+time:"Час!",sweep:"Чисто: знайдено всі {n}.",noneHanging:"Правильно, нічого не висіло.",comboMsg:"Комбо ×{m}.",
+foundOf:"Знайдено {ok} з {n}.",foundOfWrong:"Знайдено {ok} з {n}, помилок: {w}.",lifeLost:"**Мінус життя.**",
+whyOk:"**{p}**: висить. Атакують: {a}. Захисників немає.",whyMiss:"**Пропущено: {p}**. Атакують: {a}. Захисників немає.",
+whyOkK:"**{p}**: висить. Захищає лише {k}, але відбити не може: {sq} контролює {c}.",
+whyMissK:"**Пропущено: {p}**. Захищає лише {k}, але відбити не може: {sq} контролює {c}.",
+whyEmpty:"Поле **{sq}** було порожнє.",whyKing:"**{p}**: королі не рахуються.",whyNotAtt:"**{p}**: атак немає.",
+whyDef:"**{p}**: під атакою, але є захист: {d}.",allDefended:"Усі атаковані фігури на цій дошці були захищені.",
+gameOver:"Гру закінчено",runEnded:"Забіг завершено",dailyTitle:"Щоденні · {d}",practiceDone:"Тренування завершено",
+ranks:["Партач","Кав’ярняний гравець","Клубний гравець","Експерт","Майстер","Гросмейстер радара"],
+newBest:"Новий особистий рекорд!",bestN:"Рекорд {n}",reachedLv:"досягнуто рівня {n}",memoryLbl:"дошки на пам’ять",
+perfectOf:"{n} з 10 ідеально",tomorrow:"Нові дошки завтра",playArcade:"Грати в Аркаду",practiseAgain:"Тренуватися ще",
+sBoards:"Дошки",sPerfect:"Ідеально",sBestStreak:"Найкраща серія",sFound:"Знайдено фігур",sAcc:"Точність",sWrong:"Хибні дотики",
+copied:"Скопійовано. Вставте в чат клубу.",copyBelow:"Скопіюйте текст нижче.",
+sharePts:"{n} оч.",sharePerfect:"{n}/10 ідеально",shareRun:"{n} дошок · найкраща серія {s}",language:"Мова",auto:"Автоматично",
+pc:{p:["білий пішак","чорний пішак"],n:["білий кінь","чорний кінь"],b:["білий слон","чорний слон"],r:["біла тура","чорна тура"],q:["білий ферзь","чорний ферзь"],k:["білий король","чорний король"]}},
+
+ka:{lede:"კლუბური პარტიების უმეტესობა იმ ფიგურის გამო იკარგება, რომელსაც არავინ აქცევდა ყურადღებას. დაათვალიერეთ დაფა, შეეხეთ ორივე მხარის ყველა დაუცველ ფიგურას და დაასწარით საათს.",
+arcade:"არკადა",arcadeSub:"3 სიცოცხლე. დონე თამაშისას იზრდება. ყოველი მე-5 დაფა მეხსიერების რაუნდია.",
+daily:"დღის 10",dailySub:"ათი დაფა, დღეს ყველასთვის ერთნაირი. გაუზიარეთ თქვენი ბადე კლუბს.",
+practice:"ვარჯიში",practiceSub:"არც საათი, არც სიცოცხლეები. აირჩიეთ დონე და იფიქრეთ მშვიდად.",
+level:"დონე",memoryBoards:"მეხსიერების დაფები",soundOn:"ხმა ჩართულია",soundOff:"ხმა გამორთულია",howToPlay:"როგორ ვითამაშოთ",
+how1:"**დაუცველი** ნიშნავს, რომ მას ერთი მოწინააღმდეგის ფიგურა მაინც უტევს და არცერთი საკუთარი ფიგურა არ იცავს. მეფე დამცველად მხოლოდ მაშინ ითვლება, თუ უსაფრთხოდ შეუძლია უკან აღება. თავად მეფეები არ ითვლება. ბმა და რენტგენი არ გაითვალისწინება, ამიტომ შეკრული ფიგურაც დამცველად ითვლება.",
+how2:"შეეხეთ ფიგურებს, შემდეგ დააჭირეთ **შემოწმებას** (ან Enter-ს). თუ არაფერია დაუცველი, დააჭირეთ შემოწმებას ისე, რომ არაფერი მონიშნოთ. სრულყოფილი დაფა კომბოს აგრძელებს: ×3 ქულამდე. არკადაში ყოველი გამოტოვება ან შეცდომა ერთ სიცოცხლეს ღირს.",
+how3:"**მეხსიერების რაუნდები**: რამდენიმე წამში ფიგურები ქრება და თქვენ ეხებით უჯრებს, სადაც დაუცველი ფიგურები იდგა.",
+lowerLevel:"დონის დაწევა",higherLevel:"დონის აწევა",demoAria:"მაგალითი დაფა მონიშნული დაუცველი ფიგურებით",
+quit:"გასვლა",score:"ქულა",combo:"კომბო",streak:"სერია",check:"შემოწმება",found:"ნაპოვნი",wrong:"შეცდომა",missed:"გამოტოვებული",
+playAgain:"თავიდან თამაში",copyResult:"შედეგის კოპირება",home:"მთავარი",resultAria:"შედეგის ტექსტი კოპირებისთვის",nextBoard:"შემდეგი დაფა",seeResults:"შედეგები",
+bestLine:"რეკორდი {n} · {rank}",noRuns:"ჯერ თამაში არ ყოფილა",dailyDone:"დღეს: {grid} {n}",dailyReady:"დღევანდელი დაფები მზადაა",
+lblArcade:"არკადა · დაფა {n}",lblDaily:"დღის 10 · დაფა {n} / 10",lblPractice:"ვარჯიში · დონე {n}",livesLeft:"დარჩა {n} სიცოცხლე",
+memoryRound:"მეხსიერების რაუნდი",levelN:"დონე {n}",
+flashMsg:"დაიმახსოვრეთ დაფა. ფიგურები **{s} წამში** გაქრება.",flashTap:"შეეხეთ უჯრებს, სადაც დაუცველი ფიგურები იდგა.",
+playMsg:"შეეხეთ ყველა დაუცველ ფიგურას, ნებისმიერი ფერის. არაფერია? დააჭირეთ შემოწმებას.",
+time:"დრო ამოიწურა!",sweep:"სუფთად: ნაპოვნია ყველა {n}.",noneHanging:"სწორია, არაფერი იყო დაუცველი.",comboMsg:"კომბო ×{m}.",
+foundOf:"ნაპოვნია {ok} / {n}.",foundOfWrong:"ნაპოვნია {ok} / {n}, შეცდომა: {w}.",lifeLost:"**სიცოცხლე დაიკარგა.**",
+whyOk:"**{p}**: დაუცველია. უტევს: {a}. დამცველი არ ჰყავს.",whyMiss:"**გამოტოვებული: {p}**. უტევს: {a}. დამცველი არ ჰყავს.",
+whyOkK:"**{p}**: დაუცველია. მხოლოდ {k} იცავს, მაგრამ უკან ვერ აიღებს: {sq}-ს {c} აკონტროლებს.",
+whyMissK:"**გამოტოვებული: {p}**. მხოლოდ {k} იცავს, მაგრამ უკან ვერ აიღებს: {sq}-ს {c} აკონტროლებს.",
+whyEmpty:"**{sq}** ცარიელი იყო.",whyKing:"**{p}**: მეფეები არ ითვლება.",whyNotAtt:"**{p}**: არავინ უტევს.",
+whyDef:"**{p}**: შეტევის ქვეშაა, მაგრამ დაცულია: {d}.",allDefended:"ამ დაფაზე ყველა შეტევის ქვეშ მყოფი ფიგურა დაცული იყო.",
+gameOver:"თამაში დასრულდა",runEnded:"რაუნდი დასრულდა",dailyTitle:"დღის 10 · {d}",practiceDone:"ვარჯიში დასრულდა",
+ranks:["დამწყები","კაფეს მოთამაშე","კლუბის მოთამაშე","ექსპერტი","ოსტატი","რადარის დიდოსტატი"],
+newBest:"ახალი პირადი რეკორდი!",bestN:"რეკორდი {n}",reachedLv:"მიღწეული დონე {n}",memoryLbl:"მეხსიერების დაფები",
+perfectOf:"10-დან {n} სრულყოფილი",tomorrow:"ახალი დაფები ხვალ",playArcade:"არკადის თამაში",practiseAgain:"კიდევ ვარჯიში",
+sBoards:"დაფები",sPerfect:"სრულყოფილი",sBestStreak:"საუკეთესო სერია",sFound:"ნაპოვნი ფიგურები",sAcc:"სიზუსტე",sWrong:"არასწორი შეხებები",
+copied:"დაკოპირდა. ჩასვით კლუბის ჩატში.",copyBelow:"დააკოპირეთ ქვემოთ მოცემული ტექსტი.",
+sharePts:"{n} ქულა",sharePerfect:"{n}/10 სრულყოფილი",shareRun:"{n} დაფა · საუკეთესო სერია {s}",language:"ენა",auto:"ავტომატური",
+pc:{p:["თეთრი პაიკი","შავი პაიკი"],n:["თეთრი მხედარი","შავი მხედარი"],b:["თეთრი კუ","შავი კუ"],r:["თეთრი ეტლი","შავი ეტლი"],q:["თეთრი ლაზიერი","შავი ლაზიერი"],k:["თეთრი მეფე","შავი მეფე"]}}
+};
+const NAMES={en:'English',es:'Español',fr:'Français',de:'Deutsch',pt:'Português',it:'Italiano',ja:'日本語',zh:'中文（简体）',ko:'한국어',hi:'हिन्दी',uk:'Українська',ka:'ქართული'};
+const KEY='lprLang';
+function detect(){
+  const prefs=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'en'];
+  for(const l of prefs){const base=String(l).toLowerCase().split('-')[0];if(STR[base])return base}
+  return 'en';
+}
+let pref='auto';
+try{pref=localStorage.getItem(KEY)||'auto'}catch(e){}
+if(pref!=='auto'&&!STR[pref])pref='auto';
+let lang=pref==='auto'?detect():pref;
+let nf=new Intl.NumberFormat(lang,{maximumFractionDigits:2});
+const subs=[];
+const raw=k=>(STR[lang]&&STR[lang][k]!==undefined)?STR[lang][k]:STR.en[k];
+// t('bestLine',{n:1840,rank:'Expert'}) → "Best 1,840 · Expert"; numbers are formatted for the language
+function t(key,vars){
+  let s=raw(key);if(s===undefined)return key;
+  if(vars)s=s.replace(/\{(\w+)\}/g,(m,k)=>k in vars?(typeof vars[k]==='number'?nf.format(vars[k]):vars[k]):m);
+  return s;
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// "**word** rest" → <b>word</b> rest, everything else escaped
+const rich=(s,tag='b')=>esc(s).split('**').map((p,i)=>i%2?`<${tag}>${p}</${tag}>`:p).join('');
+function apply(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i18n]').forEach(e=>{const s=t(e.dataset.i18n);if(e.hasAttribute('data-rich'))e.innerHTML=rich(s);else e.textContent=s});
+  document.querySelectorAll('[data-i18n-aria]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.i18nAria)));
+  subs.forEach(f=>f());
+}
+function set(p){
+  pref=STR[p]?p:'auto';
+  try{localStorage.setItem(KEY,pref)}catch(e){}
+  lang=pref==='auto'?detect():pref;
+  nf=new Intl.NumberFormat(lang,{maximumFractionDigits:2});
+  apply();
+}
+/* flags: inline SVG, because Windows shows flag emoji as plain letters */
+const star=(cx,cy,r,rot=0)=>{const p=[];for(let i=0;i<10;i++){const a=rot+Math.PI/5*i-Math.PI/2,rr=i%2?r*.4:r;p.push((cx+rr*Math.cos(a)).toFixed(2)+','+(cy+rr*Math.sin(a)).toFixed(2))}return `<polygon points="${p.join(' ')}" fill="#FFDE00"/>`};
+const vbar=(a,b,c)=>`<rect width="10" height="20" fill="${a}"/><rect x="10" width="10" height="20" fill="${b}"/><rect x="20" width="10" height="20" fill="${c}"/>`;
+const hbar=(a,b,c,mid=20/3)=>{const top=(20-mid)/2;return `<rect width="30" height="20" fill="${b}"/><rect width="30" height="${top}" fill="${a}"/><rect y="${top+mid}" width="30" height="${top}" fill="${c}"/>`};
+const trigram=(x,y,rot,broken)=>{let s=`<g transform="translate(${x} ${y}) rotate(${rot})" fill="#000">`;for(let i=0;i<3;i++){const yy=(i-1)*1.25-.4;s+=broken[i]?`<rect x="-2.4" y="${yy}" width="2" height="0.8"/><rect x="0.4" y="${yy}" width="2" height="0.8"/>`:`<rect x="-2.4" y="${yy}" width="4.8" height="0.8"/>`}return s+'</g>'};
+const FLAGS={
+  en:`<rect width="30" height="20" fill="#012169"/><path d="M0,0 30,20 M30,0 0,20" stroke="#fff" stroke-width="4"/><path d="M0,0 30,20 M30,0 0,20" stroke="#C8102E" stroke-width="1.4"/><path d="M15,0 V20 M0,10 H30" stroke="#fff" stroke-width="6"/><path d="M15,0 V20 M0,10 H30" stroke="#C8102E" stroke-width="3.4"/>`,
+  es:hbar('#AA151B','#F1BF00','#AA151B',10),
+  fr:vbar('#002395','#fff','#ED2939'),
+  de:hbar('#000','#DD0000','#FFCE00'),
+  pt:`<rect width="30" height="20" fill="#009C3B"/><polygon points="15,2.2 27.5,10 15,17.8 2.5,10" fill="#FFDF00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/><path d="M10.6,9 Q15,7.6 19.5,10.6" stroke="#fff" stroke-width="0.8" fill="none"/>`,
+  it:vbar('#009246','#fff','#CE2B37'),
+  ja:`<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#BC002D"/>`,
+  zh:`<rect width="30" height="20" fill="#EE1C25"/>${star(5,5,3)}${star(10,2,1,.4)}${star(12,4,1,.9)}${star(12,7,1,0)}${star(10,9,1,.4)}`,
+  ko:`<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="5" fill="#0047A0"/><path d="M10,10 A5,5 0 0 1 20,10 A2.5,2.5 0 0 1 15,10 A2.5,2.5 0 0 0 10,10Z" fill="#CD2E3A" transform="rotate(33.7 15 10)"/>${trigram(6,4.5,-56.3,[0,0,0])}${trigram(24,15.5,-56.3,[1,1,1])}${trigram(24,4.5,56.3,[1,0,1])}${trigram(6,15.5,56.3,[0,1,0])}`,
+  hi:`${hbar('#FF9933','#fff','#138808')}<circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width="0.6"/><circle cx="15" cy="10" r="0.6" fill="#000080"/>`,
+  uk:`<rect width="30" height="10" fill="#0057B7"/><rect y="10" width="30" height="10" fill="#FFD700"/>`,
+  ka:`<rect width="30" height="20" fill="#fff"/><g fill="#FF0000"><rect x="13" width="4" height="20"/><rect y="8" width="30" height="4"/>${[[6.5,4],[23.5,4],[6.5,16],[23.5,16]].map(([x,y])=>`<rect x="${x-.7}" y="${y-2}" width="1.4" height="4"/><rect x="${x-2}" y="${y-.7}" width="4" height="1.4"/>`).join('')}</g>`,
+  auto:`<rect width="30" height="20" fill="#2b3156"/><g fill="none" stroke="#4f9dff" stroke-width="1.1"><circle cx="15" cy="10" r="7"/><ellipse cx="15" cy="10" rx="3" ry="7"/><path d="M8,10 H22 M9,6.5 H21 M9,13.5 H21"/></g>`
+};
+const flagSvg=code=>`<svg viewBox="0 0 30 20" width="30" height="20" aria-hidden="true">${FLAGS[code]}</svg>`;
+const btn=document.getElementById('langBtn'),menu=document.getElementById('langMenu');
+const openMenu=open=>{menu.hidden=!open;btn.setAttribute('aria-expanded',open);if(open)(menu.querySelector('[aria-checked="true"]')||menu.firstChild).focus()};
+function fillPicker(){
+  btn.innerHTML=flagSvg(lang)+(pref==='auto'?'<b class="autoBadge">A</b>':'');
+  btn.title=t('language')+': '+(pref==='auto'?t('auto')+' · ':'')+NAMES[lang];
+  btn.setAttribute('aria-label',btn.title);menu.setAttribute('aria-label',t('language'));
+  menu.innerHTML='';
+  for(const code of['auto',...Object.keys(STR)]){
+    const b=document.createElement('button');b.type='button';b.setAttribute('role','menuitemradio');b.setAttribute('aria-checked',code===pref);
+    const name=code==='auto'?t('auto')+' ('+NAMES[detect()]+')':NAMES[code];
+    b.title=name;b.setAttribute('aria-label',name);b.dataset.code=code;b.innerHTML=flagSvg(code);
+    if(code==='auto'){const s=document.createElement('small');s.textContent=t('auto')+' · '+NAMES[detect()];b.appendChild(s)}
+    b.addEventListener('click',()=>{openMenu(false);set(code);btn.focus()});
+    menu.appendChild(b);
+  }
+}
+subs.push(fillPicker);
+btn.addEventListener('click',e=>{e.stopPropagation();openMenu(menu.hidden)});
+document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target))openMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){e.stopPropagation();openMenu(false);btn.focus()}},true);
+return{t,rich,esc,apply,onChange:f=>subs.push(f),num:n=>nf.format(n),
+  piece:P=>raw('pc')[P.t][P.c==='w'?0:1],rank:i=>raw('ranks')[i],get lang(){return lang}};
+})();
+</script>
+<script>
 {
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const NAME={k:'king',q:'queen',r:'rook',b:'bishop',n:'knight',p:'pawn'};
-const COL={w:'White',b:'Black'};
+const {t,rich,esc}=I18N;
+const $=s=>document.querySelector(s);
 const FILL={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'}, LINE={k:'♔',q:'♕',r:'♖',b:'♗',n:'♘',p:'♙'};
 const VS='︎';
 const DI=[[1,1],[1,-1],[-1,1],[-1,-1]], OR=[[1,0],[-1,0],[0,1],[0,-1]];
 const DAILY_LV=[1,2,2,3,3,4,4,5,6,7], DAILY_FLASH=[4,8];
-const RANKS=[[0,'Patzer'],[1500,'Coffeehouse hustler'],[4000,'Club player'],[8000,'Expert'],[14000,'Master'],[22000,'Radar grandmaster']];
+const RANKS=[0,1500,4000,8000,14000,22000];
 const HEART='<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>';
 const sqn=i=>'abcdefgh'[i&7]+(8-(i>>3));
 const on=(r,f)=>r>=0&&r<8&&f>=0&&f<8;
 let rng=Math.random;
 const rnd=n=>Math.floor(rng()*n);
 const opp=c=>c==='w'?'b':'w';
-const rankOf=s=>RANKS.filter(r=>s>=r[0]).pop()[1];
-const fmt=n=>n.toLocaleString();
+const rankOf=s=>I18N.rank(RANKS.filter(r=>s>=r).length-1);
+const fmt=n=>I18N.num(n);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function hashStr(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
 function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-function prettyDay(){return new Date().toLocaleDateString(undefined,{day:'numeric',month:'short'})}
+function prettyDay(){return new Date().toLocaleDateString(I18N.lang,{day:'numeric',month:'short'})}
 
 /* ---------- chess ---------- */
 function attacks(B,i){
@@ -251,10 +738,27 @@ function analyse(B){
   B.forEach((P,i)=>{if(P)for(const s of attacks(B,i))att[P.c][s].push(i)});
   return att;
 }
+// Enemy pieces that would cover square s after the piece on a captures there (so a king can't take back).
+function coverAfter(B,s,a){
+  const B2=B.slice();B2[s]=B[a];B2[a]=null;
+  const out=[];B2.forEach((P,i)=>{if(P&&P.c===B[a].c&&i!==s&&attacks(B2,i).includes(s))out.push(i)});
+  return out;
+}
+// Why the piece on i hangs, or null. A lone king only defends if it could safely take back.
+function hangInfo(B,att,i){
+  const P=B[i];if(!P||P.t==='k')return null;
+  const A=att[opp(P.c)][i];if(!A.length)return null;
+  const D=att[P.c][i];
+  if(D.some(d=>B[d].t!=='k'))return null;
+  if(!D.length)return{A};
+  // an enemy king can't be the capturer here: it would land next to the defending king
+  for(const a of A){if(B[a].t==='k')continue;const cov=coverAfter(B,i,a);if(cov.length)return{A,king:D[0],cover:cov}}
+  return null;
+}
 function hanging(B,att){
-  const H=[];
-  B.forEach((P,i)=>{if(P&&P.t!=='k'&&att[opp(P.c)][i].length&&!att[P.c][i].length)H.push(i)});
-  return H;
+  const H=[],info={};
+  B.forEach((P,i)=>{const h=hangInfo(B,att,i);if(h){H.push(i);info[i]=h}});
+  return{H,info};
 }
 function generate(level){
   const per=Math.min(3+level,12), maxH=Math.min(1+Math.ceil(level/2),4), pool='pppppnnnbbbrrq';
@@ -270,7 +774,7 @@ function generate(level){
     }}
     const att=analyse(B);
     if(att.b[wk].length||att.w[bk].length)continue;
-    const H=hanging(B,att);last={B,att,H};
+    const{H,info}=hanging(B,att);last={B,att,H,info};
     if(H.length>maxH)continue;
     if(!H.length&&rng()>.08)continue;
     return last;
@@ -289,9 +793,9 @@ let AC=null;
 function tone(freq,dur=.08,type='sine',vol=.12,when=0){
   if(D.mute)return;
   try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();
-    const t=AC.currentTime+when,o=AC.createOscillator(),g=AC.createGain();
-    o.type=type;o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-    o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur+.02)}catch(e){}
+    const t0=AC.currentTime+when,o=AC.createOscillator(),g=AC.createGain();
+    o.type=type;o.frequency.setValueAtTime(freq,t0);g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+    o.connect(g).connect(AC.destination);o.start(t0);o.stop(t0+dur+.02)}catch(e){}
 }
 const SFX={
   tap:()=>tone(660,.05,'triangle',.12), untap:()=>tone(440,.05,'triangle',.1),
@@ -310,15 +814,15 @@ for(let i=0;i<64;i++){
   b.addEventListener('click',()=>tap(i));board.appendChild(b);sqs.push(b);
 }
 const pieceHTML=(P,anim,i)=>{
-  const a=anim?` pop" style="--d:${((i>>3)+(i&7))*18}ms`:'';
+  const a=anim?` in" style="--d:${((i>>3)+(i&7))*18}ms`:'';
   return P.c==='w'?`<span class="pc w${a}"><i>${FILL[P.t]}${VS}</i><b>${LINE[P.t]}${VS}</b></span>`
                   :`<span class="pc b${a}"><i>${FILL[P.t]}${VS}</i></span>`;
 };
 const squareHTML=(B,i,anim)=>{const f=i&7,r=i>>3;
   return (f===0?`<span class="co r">${8-r}</span>`:'')+(r===7?`<span class="co f">${'abcdefgh'[f]}</span>`:'')+(B[i]?pieceHTML(B[i],anim,i):'')};
 const arrowsHTML=(B,att,H)=>{const c=i=>[(i&7)+.5,(i>>3)+.5];
-  return H.flatMap(t=>att[opp(B[t].c)][t].map(a=>{
-    const[x1,y1]=c(a),[x2,y2]=c(t),dx=x2-x1,dy=y2-y1,d=Math.hypot(dx,dy),k=(d-.36)/d;
+  return H.flatMap(tg=>att[opp(B[tg].c)][tg].map(a=>{
+    const[x1,y1]=c(a),[x2,y2]=c(tg),dx=x2-x1,dy=y2-y1,d=Math.hypot(dx,dy),k=(d-.36)/d;
     return `<line x1="${x1}" y1="${y1}" x2="${x1+dx*k}" y2="${y1+dy*k}" stroke="#ff5a36" stroke-width=".1" stroke-linecap="round" opacity=".9" marker-end="url(#ah)"/>`;
   })).join('')};
 
@@ -330,31 +834,32 @@ function renderDemo(){
 
 /* ---------- game state ---------- */
 const G={mode:'arcade',sel:new Set()};
-const label=i=>{const P=G.pos.B[i];return P?`${COL[P.c]} ${NAME[P.t]} ${sqn(i)}`:sqn(i)};
-const who=list=>list.map(s=>`${COL[G.pos.B[s].c].toLowerCase()} ${NAME[G.pos.B[s].t]} ${sqn(s)}`).join(', ');
+const pname=i=>`${I18N.piece(G.pos.B[i])} ${sqn(i)}`;
+const label=i=>G.pos.B[i]?cap(pname(i)):sqn(i);
+const who=list=>list.map(pname).join(t('sep'));
 const mult=()=>1+.25*Math.min(G.streak,8);
 
 function show(id){for(const s of['home','play','over'])$('#'+s).hidden=s!==id;window.scrollTo(0,0)}
 function retrigger(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
-function banner(t){const b=$('#banner');b.textContent=t;retrigger(b,'show')}
-function popup(pts){const p=$('#pop');p.textContent=pts>0?`+${fmt(pts)}`:'+0';p.classList.toggle('zero',!pts);retrigger(p,'show')}
+function banner(s){const b=$('#banner');b.textContent=s;retrigger(b,'show')}
+function popup(pts){const p=$('#pop');p.textContent='+'+fmt(pts);p.classList.toggle('zero',!pts);retrigger(p,'show')}
 
 function drawBoard(anim){
   const B=G.pos.B;
   sqs.forEach((el,i)=>{
     el.innerHTML=squareHTML(B,i,anim);
     el.className='sq'+(((i>>3)+(i&7))%2?' d':'')+(G.sel.has(i)?' sel':'');
-    el.setAttribute('aria-label',(G.phase==='hidden'?sqn(i):label(i))+(G.sel.has(i)?', marked':''));
+    el.setAttribute('aria-label',(G.phase==='hidden'?sqn(i):label(i))+(G.sel.has(i)?' ✓':''));
   });
 }
 function hud(){
-  $('#modeLbl').textContent=G.mode==='arcade'?`Arcade · board ${G.boards+1}`:G.mode==='daily'?`Daily · board ${Math.min(G.idx+1,10)} of 10`:`Practice · level ${G.level}`;
+  $('#modeLbl').textContent=G.mode==='arcade'?t('lblArcade',{n:G.boards+1}):G.mode==='daily'?t('lblDaily',{n:Math.min(G.idx+1,10)}):t('lblPractice',{n:G.level});
   const h=$('#hearts');
-  if(G.mode==='arcade'){h.innerHTML=[0,1,2].map(i=>`<svg viewBox="0 0 24 24" class="ht${i<G.lives?'':' lost'}">${HEART}</svg>`).join('');h.setAttribute('aria-label',`${G.lives} lives left`)}
-  else{h.innerHTML='';h.setAttribute('aria-label','')}
+  if(G.mode==='arcade'){h.innerHTML=[0,1,2].map(i=>`<svg viewBox="0 0 24 24" class="ht${i<G.lives?'':' lost'}">${HEART}</svg>`).join('');h.setAttribute('aria-label',t('livesLeft',{n:G.lives}))}
+  else{h.innerHTML='';h.removeAttribute('aria-label')}
   $('#score').textContent=fmt(G.score);
-  const m=mult();$('#combo').textContent='×'+(Math.round(m*100)/100);$('#combo').classList.toggle('hot',m>1);
-  $('#level').textContent=G.level;$('#streak').textContent=G.streak;
+  const m=mult();$('#combo').textContent='×'+fmt(m);$('#combo').classList.toggle('hot',m>1);
+  $('#level').textContent=fmt(G.level);$('#streak').textContent=fmt(G.streak);
 }
 function stopTimers(){cancelAnimationFrame(G.raf);clearTimeout(G.flashT)}
 
@@ -374,16 +879,16 @@ function newBoard(){
   G.limit=G.mode==='practice'?0:Math.max(8,22-G.level*1.5);
   $('#bar').style.visibility=G.limit?'visible':'hidden';$('#bar').classList.remove('low');
   $('#barfill').style.transform='scaleX(1)';
-  go.textContent='Check';
+  go.textContent=t('check');
   drawBoard(true);hud();
   if(G.flash){
     const showT=Math.max(2.5,7-G.level*.5);
-    banner('Memory round');
-    msg.innerHTML=`Memorise the board. The pieces vanish in <strong>${showT.toFixed(1)}s</strong>.`;
+    banner(t('memoryRound'));
+    msg.innerHTML=rich(t('flashMsg',{s:showT}),'strong');
     G.flashT=setTimeout(()=>{G.phase='hidden';board.classList.add('hid');SFX.hide();drawBoard();
-      msg.textContent='Tap the squares where the hanging pieces stood.';if(G.limit)startClock()},showT*1000);
+      msg.textContent=t('flashTap');if(G.limit)startClock()},showT*1000);
   }else{
-    msg.textContent=`Tap every hanging piece, either colour. Nothing hanging? Press Check.`;
+    msg.textContent=t('playMsg');
     if(G.limit)startClock();
   }
 }
@@ -406,6 +911,11 @@ function tap(i){
   if(G.sel.has(i)){G.sel.delete(i);SFX.untap()}else{G.sel.add(i);SFX.tap()}
   drawBoard();
 }
+function whyHanging(i,missed){
+  const{B,info}=G.pos,h=info[i];
+  if(h.king!==undefined)return t(missed?'whyMissK':'whyOkK',{p:label(i),k:pname(h.king),c:who(h.cover),sq:sqn(i)});
+  return t(missed?'whyMiss':'whyOk',{p:label(i),a:who(h.A)});
+}
 function reveal(timeout){
   if(G.phase==='reveal')return;
   stopTimers();
@@ -425,39 +935,47 @@ function reveal(timeout){
   ok.forEach(i=>sqs[i].classList.add('ok'));bad.forEach(i=>sqs[i].classList.add('bad'));miss.forEach(i=>sqs[i].classList.add('miss'));
   lines.innerHTML=arrowsHTML(B,att,H);
   retrigger($('#sweep'),'go');popup(pts);
-  if(perfect){SFX.good();if(lvUp){setTimeout(SFX.level,380);setTimeout(()=>banner(`Level ${G.level}`),500)}}
+  if(perfect){SFX.good();if(lvUp){setTimeout(SFX.level,380);setTimeout(()=>banner(t('levelN',{n:G.level})),500)}}
   else{SFX.bad();retrigger($('#wrap'),'shake')}
-  const head=timeout?'Time! ':'';
-  msg.innerHTML=perfect
-    ?`${head}${H.length?`Clean sweep: all ${H.length} found.`:'Right, nothing was hanging.'}${m>1?` Combo ×${Math.round(m*100)/100}.`:''}`
-    :`${head}${ok.length} of ${H.length} found${bad.length?`, ${bad.length} wrong`:''}.${G.mode==='arcade'?` <strong>Life lost.</strong>`:''}`;
+  const parts=[];
+  if(timeout)parts.push(t('time'));
+  if(perfect){parts.push(H.length?t('sweep',{n:H.length}):t('noneHanging'));if(m>1)parts.push(t('comboMsg',{m}))}
+  else{parts.push(bad.length?t('foundOfWrong',{ok:ok.length,n:H.length,w:bad.length}):t('foundOf',{ok:ok.length,n:H.length}));if(G.mode==='arcade')parts.push(t('lifeLost'))}
+  msg.innerHTML=rich(parts.join(' '),'strong');
   const out=[];
-  ok.forEach(i=>out.push(['ok',`<b>${label(i)}</b>: hanging. Hit by ${who(att[opp(B[i].c)][i])}, no defenders.`]));
-  miss.forEach(i=>out.push(['miss',`<b>Missed ${label(i)}</b>: hit by ${who(att[opp(B[i].c)][i])}, no defenders.`]));
+  ok.forEach(i=>out.push(['ok',whyHanging(i,false)]));
+  miss.forEach(i=>out.push(['miss',whyHanging(i,true)]));
   bad.forEach(i=>{const P=B[i];
-    out.push(['bad',!P?`<b>${sqn(i)}</b> was empty.`
-      :P.t==='k'?`<b>${label(i)}</b>: kings don't count.`
-      :!att[opp(P.c)][i].length?`<b>${label(i)}</b>: not attacked.`
-      :`<b>${label(i)}</b>: attacked, but defended by ${who(att[P.c][i])}.`])});
-  if(!H.length&&!out.length)out.push(['ok','Every attacked piece on this board was defended.']);
-  why.innerHTML=out.map(([k,t])=>`<li class="${k}">${t}</li>`).join('');
+    out.push(['bad',!P?t('whyEmpty',{sq:sqn(i)})
+      :P.t==='k'?t('whyKing',{p:label(i)})
+      :!att[opp(P.c)][i].length?t('whyNotAtt',{p:label(i)})
+      :t('whyDef',{p:label(i),d:who(att[P.c][i])})])});
+  if(!H.length&&!out.length)out.push(['ok',t('allDefended')]);
+  why.innerHTML=out.map(([k,s])=>`<li class="${k}">${rich(s)}</li>`).join('');
   G.done=(G.mode==='arcade'&&G.lives<=0)||(G.mode==='daily'&&G.idx>=10);
-  go.textContent=G.done?'See results':'Next board';
+  go.textContent=G.done?t('seeResults'):t('nextBoard');
   hud();go.focus();
 }
 
 /* ---------- results ---------- */
+function statRows(s){
+  if(!s||Array.isArray(s))return null;
+  const acc=s.total?Math.round(100*s.found/s.total)+'%':'—';
+  return [[t('sBoards'),fmt(s.boards)],[t('sPerfect'),fmt(s.perfect)],[t('sBestStreak'),fmt(s.bestStreak)],[t('sFound'),`${fmt(s.found)}/${fmt(s.total)}`],[t('sAcc'),acc],[t('sWrong'),fmt(s.wrong)]];
+}
 function shareFor(kind,data){
   const url=/^https?:/.test(location.protocol)?'\n'+location.href.split('#')[0]:'';
   return kind==='daily'
-    ?`Loose Piece Radar · Daily ${prettyDay()}\n${data.grid}\n${fmt(data.score)} pts · ${[...data.grid].filter(c=>c==='🟩').length}/10 perfect${url}`
-    :`Loose Piece Radar · Arcade\n${fmt(data.score)} pts · ${rankOf(data.score)}\n${data.boards} boards · best streak ${data.bestStreak}${url}`;
+    ?`Loose Piece Radar · ${t('dailyTitle',{d:prettyDay()})}\n${data.grid}\n${t('sharePts',{n:data.score})} · ${t('sharePerfect',{n:[...data.grid].filter(c=>c==='🟩').length})}${url}`
+    :`Loose Piece Radar · ${t('arcade')}\n${t('sharePts',{n:data.score})} · ${rankOf(data.score)}\n${t('shareRun',{n:data.boards,s:data.bestStreak})}${url}`;
 }
 function showResults(o){
   $('#oTitle').textContent=o.title;$('#oScore').textContent=fmt(o.score);
-  $('#oRank').innerHTML=o.rank||'';$('#oGrid').textContent=o.grid||'';
-  $('#oStats').innerHTML=(o.stats||[]).map(([k,v])=>`<div><span>${k}</span><strong>${v}</strong></div>`).join('');
-  $('#oStats').hidden=!o.stats;
+  $('#oRank').innerHTML=o.rank?`${esc(o.rank)}${o.sub?`<small>${esc(o.sub)}</small>`:''}`:'';
+  $('#oGrid').textContent=o.grid||'';
+  const rows=statRows(o.stats);
+  $('#oStats').innerHTML=rows?rows.map(([k,v])=>`<div><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join(''):'';
+  $('#oStats').hidden=!rows;
   $('#again').textContent=o.againLabel;$('#again').onclick=o.again;
   $('#share').hidden=!o.share;G.shareText=o.share||'';
   $('#copied').textContent='';$('#shareText').hidden=true;
@@ -465,35 +983,34 @@ function showResults(o){
 }
 function endGame(){
   stopTimers();
-  const acc=G.total?Math.round(100*G.found/G.total)+'%':'—';
-  const stats=[['Boards',G.boards],['Perfect',G.perfect],['Best streak',G.bestStreak],['Pieces found',`${G.found}/${G.total}`],['Accuracy',acc],['Wrong taps',G.wrong]];
+  const stats={boards:G.boards,perfect:G.perfect,bestStreak:G.bestStreak,found:G.found,total:G.total,wrong:G.wrong};
   D.bestStreak=Math.max(D.bestStreak,G.bestStreak);
   if(G.mode==='arcade'){
     const newBest=G.score>D.best;if(newBest)D.best=G.score;save();SFX.over();
-    showResults({title:G.lives<=0?'Game over':'Run ended',score:G.score,
-      rank:`${rankOf(G.score)}<small>${newBest&&G.score?'New personal best!':`Best ${fmt(D.best)}`} · reached level ${G.level}</small>`,
-      stats,againLabel:'Play again',again:()=>startGame('arcade'),share:shareFor('arcade',{score:G.score,boards:G.boards,bestStreak:G.bestStreak})});
+    showResults({title:G.lives<=0?t('gameOver'):t('runEnded'),score:G.score,rank:rankOf(G.score),
+      sub:`${newBest&&G.score?t('newBest'):t('bestN',{n:D.best})} · ${t('reachedLv',{n:G.level})}`,
+      stats,againLabel:t('playAgain'),again:()=>startGame('arcade'),share:shareFor('arcade',{score:G.score,boards:G.boards,bestStreak:G.bestStreak})});
   }else if(G.mode==='daily'){
     D.daily={date:today(),score:G.score,grid:G.grid.join(''),stats};save();showDaily();
   }else{
     save();
-    showResults({title:'Practice done',score:G.score,rank:`Level ${G.level}${D.pFlash?' · memory boards':''}`,stats,againLabel:'Practise again',again:()=>startGame('practice')});
+    showResults({title:t('practiceDone'),score:G.score,rank:t('levelN',{n:G.level})+(D.pFlash?' · '+t('memoryLbl'):''),stats,againLabel:t('practiseAgain'),again:()=>startGame('practice')});
   }
 }
 function showDaily(){
   const d=D.daily;
-  showResults({title:`Daily ${prettyDay()}`,score:d.score,grid:d.grid,
-    rank:`${[...d.grid].filter(c=>c==='🟩').length} of 10 perfect<small>New boards tomorrow</small>`,
-    stats:d.stats,againLabel:'Play Arcade',again:()=>startGame('arcade'),share:shareFor('daily',d)});
+  showResults({title:t('dailyTitle',{d:prettyDay()}),score:d.score,grid:d.grid,
+    rank:t('perfectOf',{n:[...d.grid].filter(c=>c==='🟩').length}),sub:t('tomorrow'),
+    stats:d.stats,againLabel:t('playArcade'),again:()=>startGame('arcade'),share:shareFor('daily',d)});
 }
 
 /* ---------- home ---------- */
 function renderHome(){
-  $('#arcBest').textContent=D.best?`Best ${fmt(D.best)} · ${rankOf(D.best)}`:'No runs yet';
+  $('#arcBest').textContent=D.best?t('bestLine',{n:D.best,rank:rankOf(D.best)}):t('noRuns');
   const done=D.daily&&D.daily.date===today();
-  $('#dailyStat').textContent=done?`Done today: ${D.daily.grid} ${fmt(D.daily.score)}`:`Today's set is ready`;
-  $('#lvOut').textContent=D.pLevel;$('#pFlash').checked=D.pFlash;
-  $('#sound').textContent=D.mute?'Sound off':'Sound on';$('#sound').setAttribute('aria-pressed',!D.mute);
+  $('#dailyStat').textContent=done?t('dailyDone',{grid:D.daily.grid,n:D.daily.score}):t('dailyReady');
+  $('#lvOut').textContent=fmt(D.pLevel);$('#pFlash').checked=D.pFlash;
+  $('#sound').textContent=D.mute?t('soundOff'):t('soundOn');$('#sound').setAttribute('aria-pressed',!D.mute);
 }
 function goHome(){stopTimers();renderHome();show('home')}
 
@@ -508,13 +1025,16 @@ go.onclick=()=>G.phase==='reveal'?(G.done?endGame():newBoard()):reveal(false);
 $('#quit').onclick=()=>{if(G.mode==='daily'){goHome()}else if(G.boards)endGame();else goHome()};
 $('#homeBtn').onclick=goHome;
 $('#share').onclick=async()=>{
-  try{await navigator.clipboard.writeText(G.shareText);$('#copied').textContent='Copied. Paste it in your club chat.'}
-  catch(e){const t=$('#shareText');t.value=G.shareText;t.hidden=false;t.select();$('#copied').textContent='Copy the text below.'}
+  try{await navigator.clipboard.writeText(G.shareText);$('#copied').textContent=t('copied')}
+  catch(e){const ta=$('#shareText');ta.value=G.shareText;ta.hidden=false;ta.select();$('#copied').textContent=t('copyBelow')}
 };
 document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&!$('#play').hidden&&e.target.tagName!=='BUTTON'){e.preventDefault();go.click()}
 });
-renderDemo();renderHome();
+I18N.onChange(renderHome);
+renderDemo();I18N.apply();
+// test hook for the browser checks: window.__lpr.hangInfo etc.
+window.__lpr={analyse,hanging};
 }
 </script>
 </body>

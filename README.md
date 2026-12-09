@@ -21,8 +21,13 @@ Best score, best streak, practice settings, sound and today's daily result are k
 ## Rules it uses
 
 - A piece hangs if at least one enemy piece attacks it and no friendly piece defends it.
-- Kings never count, and neither king starts in check.
+- A king only counts as a defender if it could safely take back. If the square is also covered by another enemy piece, the king can't recapture, so the piece still hangs.
+- Kings themselves never count as hanging, and neither king starts in check.
 - Pins and x-rays are ignored: a pinned piece still counts as a defender.
+
+## Languages
+
+English, Español, Français, Deutsch, Português, Italiano, 日本語, 中文, 한국어, हिन्दी, Українська and ქართული. The game follows the device language and can be changed with the flag button on the home screen (the same picker as Lane Dodger). To add a language, copy the `en` block in the `I18N` script, translate it, and add a name and flag.
 
 ## Run it
 
