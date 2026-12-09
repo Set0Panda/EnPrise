@@ -4,7 +4,7 @@
 // come from the cache and refresh in the background. The fonts are self-hosted, so nothing
 // is fetched from other sites.
 // Bump VERSION to make installed copies drop the old cache.
-const VERSION = 'lpr-v3';
+const VERSION = 'lpr-v4';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
   './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png',
   './fonts/archivo-latin.woff2', './fonts/archivo-latin-ext.woff2', './fonts/inter-latin.woff2',
