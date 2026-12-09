@@ -40,3 +40,11 @@ English, Español, Français, Deutsch, Português, Italiano, 日本語, 中文, 
 ## Run it
 
 It is one file with no build step. Open `index.html` in a browser, or turn on GitHub Pages for the repo (Settings → Pages → deploy from `main`, root folder) to get a link you can share.
+
+## Install as an app
+
+On the live site, **Install app** on the home screen adds it to a phone or computer like a normal app: its own icon, full screen, and it works offline. Chrome, Edge and Samsung Internet show their install prompt; elsewhere it explains the browser menu (on iPhone and iPad: Share → Add to Home Screen, in Safari). Long-press the icon for shortcuts to the Daily 10, Arcade and Hall of Fame.
+
+- `manifest.webmanifest`: name, colours, icons, shortcuts and store-style screenshots.
+- `sw.js`: offline support. The page is always fetched fresh when online, so updates arrive on the next open; bump `VERSION` in it to clear old caches.
+- Offline needs the page served over http(s); opening `index.html` as a file still works, just without the app parts.
