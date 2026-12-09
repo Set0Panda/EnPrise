@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="2026-12-09.7">
+<meta name="build" content="2026-12-09.8">
 <meta name="theme-color" content="#14301f">
 <meta name="description" content="Chess board-vision trainer: tap every hanging piece before the clock runs out. Campaign, daily set, arcade and famous games. Works offline.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -535,6 +535,7 @@ body.classic{--ok:#7cf0b0}
 #why .wt::before{font-weight:800}
 #why .wt{display:block}#why button.wt{all:unset;display:block;width:100%;cursor:pointer}
 #why button.wt:focus-visible{outline:2px solid var(--ink);outline-offset:6px;border-radius:4px}
+#oStats>div:nth-child(7){grid-column:1/-1} /* "Missed most" spans the row */
 #why li.tip{background:none;border:0;padding:0 2px;font-size:13px;color:var(--mut)}#why li.src a{color:var(--mut);text-decoration:underline;text-underline-offset:3px}
 #why li.sel{background:var(--bg3);box-shadow:inset 0 0 0 2px var(--ink)}
 #lines line.dim{opacity:.1}
@@ -795,7 +796,7 @@ gameOver:"Game over",runEnded:"Run ended",dailyTitle:"Daily {d}",practiceDone:"P
 ranks:["Patzer","Coffeehouse hustler","Club player","Expert","Master","Grandmaster"],
 newBest:"New personal best!",bestN:"Best {n}",reachedLv:"reached level {n}",memoryLbl:"memory boards",
 perfectOf:"{n} of 10 perfect",tomorrow:"New boards tomorrow",playArcade:"Play Arcade",practiseAgain:"Practise again",
-sBoards:"Boards",sPerfect:"Perfect",sBestStreak:"Best streak",sFound:"Pieces found",sAcc:"Accuracy",sWrong:"Wrong taps",
+sBoards:"Boards",sPerfect:"Perfect",sBestStreak:"Best streak",sFound:"Pieces found",sAcc:"Accuracy",sWrong:"Wrong taps",sMissed:"Missed most",kFree:"Free pieces",kKing:"King can't take back",kPin:"Pinned defenders",kCheap:"Cheaper attackers",kTrade:"Winning trades",
 copied:"Copied. Paste it in your club chat.",copyBelow:"Copy the text below.",
 sharePts:"{n} pts",sharePerfect:"{n}/10 perfect",shareRun:"{n} boards · best streak {s}",
 language:"Language",auto:"Automatic",sep:", ",
@@ -829,7 +830,7 @@ gameOver:"Fin de la partida",runEnded:"Partida terminada",dailyTitle:"Diario · 
 ranks:["Paquete","Jugador de café","Jugador de club","Experto","Maestro","Gran maestro"],
 newBest:"¡Nuevo récord personal!",bestN:"Récord {n}",reachedLv:"llegaste al nivel {n}",memoryLbl:"tableros de memoria",
 perfectOf:"{n} de 10 perfectos",tomorrow:"Nuevos tableros mañana",playArcade:"Jugar Arcade",practiseAgain:"Practicar otra vez",
-sBoards:"Tableros",sPerfect:"Perfectos",sBestStreak:"Mejor racha",sFound:"Piezas encontradas",sAcc:"Precisión",sWrong:"Toques erróneos",
+sBoards:"Tableros",sPerfect:"Perfectos",sBestStreak:"Mejor racha",sFound:"Piezas encontradas",sAcc:"Precisión",sWrong:"Toques erróneos",sMissed:"Lo que más fallas",kFree:"Piezas sin defensa",kKing:"El rey no puede recapturar",kPin:"Defensores clavados",kCheap:"Atacantes de menos valor",kTrade:"Cambios ganadores",
 copied:"Copiado. Pégalo en el chat del club.",copyBelow:"Copia el texto de abajo.",
 sharePts:"{n} pts",sharePerfect:"{n}/10 perfectos",shareRun:"{n} tableros · mejor racha {s}",language:"Idioma",auto:"Automático",
 pc:{p:["peón blanco","peón negro"],n:["caballo blanco","caballo negro"],b:["alfil blanco","alfil negro"],r:["torre blanca","torre negra"],q:["dama blanca","dama negra"],k:["rey blanco","rey negro"]}},
@@ -862,7 +863,7 @@ gameOver:"Partie terminée",runEnded:"Partie arrêtée",dailyTitle:"Défi · {d}
 ranks:["Pousse-bois","Joueur de café","Joueur de club","Expert","Maître","Grand maître"],
 newBest:"Nouveau record personnel !",bestN:"Record {n}",reachedLv:"niveau {n} atteint",memoryLbl:"positions de mémoire",
 perfectOf:"{n} sur 10 parfaites",tomorrow:"Nouvelles positions demain",playArcade:"Jouer en Arcade",practiseAgain:"Recommencer",
-sBoards:"Positions",sPerfect:"Parfaites",sBestStreak:"Meilleure série",sFound:"Pièces trouvées",sAcc:"Précision",sWrong:"Erreurs",
+sBoards:"Positions",sPerfect:"Parfaites",sBestStreak:"Meilleure série",sFound:"Pièces trouvées",sAcc:"Précision",sWrong:"Erreurs",sMissed:"Le plus manqué",kFree:"Pièces sans défense",kKing:"Le roi ne peut reprendre",kPin:"Défenseurs cloués",kCheap:"Attaquants moins chers",kTrade:"Échanges gagnants",
 copied:"Copié. Collez-le dans le groupe du club.",copyBelow:"Copiez le texte ci-dessous.",
 sharePts:"{n} pts",sharePerfect:"{n}/10 parfaites",shareRun:"{n} positions · meilleure série {s}",language:"Langue",auto:"Automatique",
 pc:{p:["pion blanc","pion noir"],n:["cavalier blanc","cavalier noir"],b:["fou blanc","fou noir"],r:["tour blanche","tour noire"],q:["dame blanche","dame noire"],k:["roi blanc","roi noir"]}},
@@ -895,7 +896,7 @@ gameOver:"Spiel vorbei",runEnded:"Runde beendet",dailyTitle:"Tages-Challenge · 
 ranks:["Patzer","Kaffeehausspieler","Vereinsspieler","Experte","Meister","Großmeister"],
 newBest:"Neuer persönlicher Rekord!",bestN:"Rekord {n}",reachedLv:"Level {n} erreicht",memoryLbl:"Gedächtnisbretter",
 perfectOf:"{n} von 10 perfekt",tomorrow:"Morgen gibt es neue Bretter",playArcade:"Arcade spielen",practiseAgain:"Weiter trainieren",
-sBoards:"Bretter",sPerfect:"Perfekt",sBestStreak:"Beste Serie",sFound:"Gefundene Figuren",sAcc:"Genauigkeit",sWrong:"Falsche Tipps",
+sBoards:"Bretter",sPerfect:"Perfekt",sBestStreak:"Beste Serie",sFound:"Gefundene Figuren",sAcc:"Genauigkeit",sWrong:"Falsche Tipps",sMissed:"Am häufigsten übersehen",kFree:"Ungedeckte Figuren",kKing:"König kann nicht zurückschlagen",kPin:"Gefesselte Verteidiger",kCheap:"Billigere Angreifer",kTrade:"Gewinnende Abtausche",
 copied:"Kopiert. Füge es in den Vereinschat ein.",copyBelow:"Kopiere den Text unten.",
 sharePts:"{n} Pkt.",sharePerfect:"{n}/10 perfekt",shareRun:"{n} Bretter · beste Serie {s}",language:"Sprache",auto:"Automatisch",
 pc:{p:["weißer Bauer","schwarzer Bauer"],n:["weißer Springer","schwarzer Springer"],b:["weißer Läufer","schwarzer Läufer"],r:["weißer Turm","schwarzer Turm"],q:["weiße Dame","schwarze Dame"],k:["weißer König","schwarzer König"]}},
@@ -928,7 +929,7 @@ gameOver:"Fim de jogo",runEnded:"Partida encerrada",dailyTitle:"Diário · {d}",
 ranks:["Patzer","Jogador de café","Jogador de clube","Especialista","Mestre","Grande mestre"],
 newBest:"Novo recorde pessoal!",bestN:"Recorde {n}",reachedLv:"chegou ao nível {n}",memoryLbl:"tabuleiros de memória",
 perfectOf:"{n} de 10 perfeitos",tomorrow:"Novos tabuleiros amanhã",playArcade:"Jogar Arcade",practiseAgain:"Treinar de novo",
-sBoards:"Tabuleiros",sPerfect:"Perfeitos",sBestStreak:"Melhor sequência",sFound:"Peças achadas",sAcc:"Precisão",sWrong:"Toques errados",
+sBoards:"Tabuleiros",sPerfect:"Perfeitos",sBestStreak:"Melhor sequência",sFound:"Peças achadas",sAcc:"Precisão",sWrong:"Toques errados",sMissed:"O que mais erra",kFree:"Peças sem defesa",kKing:"O rei não pode retomar",kPin:"Defensores cravados",kCheap:"Atacantes mais baratos",kTrade:"Trocas vencedoras",
 copied:"Copiado. Cole no grupo do clube.",copyBelow:"Copie o texto abaixo.",
 sharePts:"{n} pts",sharePerfect:"{n}/10 perfeitos",shareRun:"{n} tabuleiros · melhor sequência {s}",language:"Idioma",auto:"Automático",
 pc:{p:["peão branco","peão preto"],n:["cavalo branco","cavalo preto"],b:["bispo branco","bispo preto"],r:["torre branca","torre preta"],q:["dama branca","dama preta"],k:["rei branco","rei preto"]}},
@@ -961,7 +962,7 @@ gameOver:"Partita finita",runEnded:"Partita interrotta",dailyTitle:"Sfida · {d}
 ranks:["Schiappa","Giocatore da bar","Giocatore di circolo","Esperto","Maestro","Gran maestro"],
 newBest:"Nuovo record personale!",bestN:"Record {n}",reachedLv:"livello {n} raggiunto",memoryLbl:"posizioni a memoria",
 perfectOf:"{n} su 10 perfette",tomorrow:"Nuove posizioni domani",playArcade:"Gioca Arcade",practiseAgain:"Allenati ancora",
-sBoards:"Posizioni",sPerfect:"Perfette",sBestStreak:"Serie migliore",sFound:"Pezzi trovati",sAcc:"Precisione",sWrong:"Tocchi sbagliati",
+sBoards:"Posizioni",sPerfect:"Perfette",sBestStreak:"Serie migliore",sFound:"Pezzi trovati",sAcc:"Precisione",sWrong:"Tocchi sbagliati",sMissed:"Il più mancato",kFree:"Pezzi indifesi",kKing:"Il re non può riprendere",kPin:"Difensori inchiodati",kCheap:"Attaccanti meno preziosi",kTrade:"Cambi vincenti",
 copied:"Copiato. Incollalo nella chat del circolo.",copyBelow:"Copia il testo qui sotto.",
 sharePts:"{n} punti",sharePerfect:"{n}/10 perfette",shareRun:"{n} posizioni · serie migliore {s}",language:"Lingua",auto:"Automatica",
 pc:{p:["pedone bianco","pedone nero"],n:["cavallo bianco","cavallo nero"],b:["alfiere bianco","alfiere nero"],r:["torre bianca","torre nera"],q:["donna bianca","donna nera"],k:["re bianco","re nero"]}},
@@ -994,7 +995,7 @@ gameOver:"ゲームオーバー",runEnded:"終了",dailyTitle:"デイリー · {
 ranks:["ヘボ","カフェ指し","クラブ選手","エキスパート","マスター","グランドマスター"],
 newBest:"自己ベスト更新！",bestN:"ベスト {n}",reachedLv:"到達レベル {n}",memoryLbl:"記憶モード",
 perfectOf:"10盤中{n}盤パーフェクト",tomorrow:"明日また新しい盤面",playArcade:"アーケードで遊ぶ",practiseAgain:"もう一度練習",
-sBoards:"盤面数",sPerfect:"パーフェクト",sBestStreak:"最高連続",sFound:"発見した駒",sAcc:"正確さ",sWrong:"誤タップ",
+sBoards:"盤面数",sPerfect:"パーフェクト",sBestStreak:"最高連続",sFound:"発見した駒",sAcc:"正確さ",sWrong:"誤タップ",sMissed:"見逃しが多い型",kFree:"守りのない駒",kKing:"キングが取り返せない",kPin:"ピンされた守り駒",kCheap:"より安い駒の攻撃",kTrade:"得する交換",
 copied:"コピーしました。クラブのチャットに貼り付けよう。",copyBelow:"下のテキストをコピーしてください。",
 sharePts:"{n}点",sharePerfect:"パーフェクト {n}/10",shareRun:"{n}盤 · 最高連続 {s}",language:"言語",auto:"自動",sep:"、",
 pc:{p:["白のポーン","黒のポーン"],n:["白のナイト","黒のナイト"],b:["白のビショップ","黒のビショップ"],r:["白のルーク","黒のルーク"],q:["白のクイーン","黒のクイーン"],k:["白のキング","黒のキング"]}},
@@ -1027,7 +1028,7 @@ gameOver:"游戏结束",runEnded:"已结束",dailyTitle:"每日 · {d}",practice
 ranks:["臭棋篓子","茶馆棋手","俱乐部棋手","专家","大师","特级大师"],
 newBest:"刷新个人最佳！",bestN:"最佳 {n}",reachedLv:"达到等级{n}",memoryLbl:"记忆棋盘",
 perfectOf:"10盘中{n}盘全对",tomorrow:"明天有新题",playArcade:"玩街机模式",practiseAgain:"再练一次",
-sBoards:"盘数",sPerfect:"全对",sBestStreak:"最长连胜",sFound:"找到棋子",sAcc:"准确率",sWrong:"错选次数",
+sBoards:"盘数",sPerfect:"全对",sBestStreak:"最长连胜",sFound:"找到棋子",sAcc:"准确率",sWrong:"错选次数",sMissed:"最常漏看",kFree:"无保护的棋子",kKing:"王无法吃回",kPin:"被牵制的保护子",kCheap:"更便宜的攻击子",kTrade:"有利的兑换",
 copied:"已复制，粘贴到俱乐部群聊吧。",copyBelow:"请复制下面的文字。",
 sharePts:"{n}分",sharePerfect:"全对 {n}/10",shareRun:"{n}盘 · 最长连胜 {s}",language:"语言",auto:"自动",sep:"、",
 pc:{p:["白兵","黑兵"],n:["白马","黑马"],b:["白象","黑象"],r:["白车","黑车"],q:["白后","黑后"],k:["白王","黑王"]}},
@@ -1060,7 +1061,7 @@ gameOver:"게임 오버",runEnded:"종료",dailyTitle:"데일리 · {d}",practic
 ranks:["하수","카페 기사","클럽 선수","엑스퍼트","마스터","그랜드마스터"],
 newBest:"개인 최고 기록!",bestN:"최고 {n}",reachedLv:"레벨 {n} 도달",memoryLbl:"기억 보드",
 perfectOf:"10판 중 {n}판 완벽",tomorrow:"내일 새 보드가 나옵니다",playArcade:"아케이드 하기",practiseAgain:"다시 연습",
-sBoards:"보드",sPerfect:"완벽",sBestStreak:"최고 연속",sFound:"찾은 기물",sAcc:"정확도",sWrong:"오답 탭",
+sBoards:"보드",sPerfect:"완벽",sBestStreak:"최고 연속",sFound:"찾은 기물",sAcc:"정확도",sWrong:"오답 탭",sMissed:"가장 많이 놓친 유형",kFree:"수비 없는 기물",kKing:"킹이 되잡을 수 없음",kPin:"핀에 걸린 수비 기물",kCheap:"더 싼 기물의 공격",kTrade:"이기는 교환",
 copied:"복사했습니다. 클럽 채팅에 붙여 넣으세요.",copyBelow:"아래 텍스트를 복사하세요.",
 sharePts:"{n}점",sharePerfect:"완벽 {n}/10",shareRun:"{n}보드 · 최고 연속 {s}",language:"언어",auto:"자동",
 pc:{p:["백 폰","흑 폰"],n:["백 나이트","흑 나이트"],b:["백 비숍","흑 비숍"],r:["백 룩","흑 룩"],q:["백 퀸","흑 퀸"],k:["백 킹","흑 킹"]}},
@@ -1093,7 +1094,7 @@ gameOver:"गेम ओवर",runEnded:"खेल खत्म",dailyTitle:"ड
 ranks:["नौसिखिया","चायख़ाने का खिलाड़ी","क्लब खिलाड़ी","एक्सपर्ट","मास्टर","ग्रैंडमास्टर"],
 newBest:"नया निजी रिकॉर्ड!",bestN:"सर्वश्रेष्ठ {n}",reachedLv:"लेवल {n} तक पहुँचे",memoryLbl:"याददाश्त बोर्ड",
 perfectOf:"10 में से {n} बिल्कुल सही",tomorrow:"कल नए बोर्ड",playArcade:"आर्केड खेलें",practiseAgain:"फिर अभ्यास करें",
-sBoards:"बोर्ड",sPerfect:"बिल्कुल सही",sBestStreak:"सबसे लंबा सिलसिला",sFound:"मिले मोहरे",sAcc:"सटीकता",sWrong:"गलत टैप",
+sBoards:"बोर्ड",sPerfect:"बिल्कुल सही",sBestStreak:"सबसे लंबा सिलसिला",sFound:"मिले मोहरे",sAcc:"सटीकता",sWrong:"गलत टैप",sMissed:"सबसे ज़्यादा छूटे",kFree:"बिना रक्षक के मोहरे",kKing:"राजा वापस नहीं ले सकता",kPin:"पिन हुए रक्षक",kCheap:"सस्ते हमलावर",kTrade:"फ़ायदेमंद अदला-बदली",
 copied:"कॉपी हो गया। क्लब चैट में पेस्ट करें।",copyBelow:"नीचे का टेक्स्ट कॉपी करें।",
 sharePts:"{n} अंक",sharePerfect:"{n}/10 बिल्कुल सही",shareRun:"{n} बोर्ड · सबसे लंबा सिलसिला {s}",language:"भाषा",auto:"अपने आप",
 pc:{p:["सफ़ेद प्यादा","काला प्यादा"],n:["सफ़ेद घोड़ा","काला घोड़ा"],b:["सफ़ेद ऊँट","काला ऊँट"],r:["सफ़ेद हाथी","काला हाथी"],q:["सफ़ेद वज़ीर","काला वज़ीर"],k:["सफ़ेद राजा","काला राजा"]}},
@@ -1126,7 +1127,7 @@ gameOver:"Гру закінчено",runEnded:"Забіг завершено",da
 ranks:["Партач","Кав’ярняний гравець","Клубний гравець","Експерт","Майстер","Гросмейстер"],
 newBest:"Новий особистий рекорд!",bestN:"Рекорд {n}",reachedLv:"досягнуто рівня {n}",memoryLbl:"дошки на пам’ять",
 perfectOf:"{n} з 10 ідеально",tomorrow:"Нові дошки завтра",playArcade:"Грати в Аркаду",practiseAgain:"Тренуватися ще",
-sBoards:"Дошки",sPerfect:"Ідеально",sBestStreak:"Найкраща серія",sFound:"Знайдено фігур",sAcc:"Точність",sWrong:"Хибні дотики",
+sBoards:"Дошки",sPerfect:"Ідеально",sBestStreak:"Найкраща серія",sFound:"Знайдено фігур",sAcc:"Точність",sWrong:"Хибні дотики",sMissed:"Найчастіше пропущено",kFree:"Фігури без захисту",kKing:"Король не може взяти назад",kPin:"Зв'язані захисники",kCheap:"Дешевші нападники",kTrade:"Виграшні розміни",
 copied:"Скопійовано. Вставте в чат клубу.",copyBelow:"Скопіюйте текст нижче.",
 sharePts:"{n} оч.",sharePerfect:"{n}/10 ідеально",shareRun:"{n} дошок · найкраща серія {s}",language:"Мова",auto:"Автоматично",
 pc:{p:["білий пішак","чорний пішак"],n:["білий кінь","чорний кінь"],b:["білий слон","чорний слон"],r:["біла тура","чорна тура"],q:["білий ферзь","чорний ферзь"],k:["білий король","чорний король"]}},
@@ -1159,7 +1160,7 @@ gameOver:"თამაში დასრულდა",runEnded:"რაუნდ
 ranks:["დამწყები","კაფეს მოთამაშე","კლუბის მოთამაშე","ექსპერტი","ოსტატი","დიდოსტატი"],
 newBest:"ახალი პირადი რეკორდი!",bestN:"რეკორდი {n}",reachedLv:"მიღწეული დონე {n}",memoryLbl:"მეხსიერების დაფები",
 perfectOf:"10-დან {n} სრულყოფილი",tomorrow:"ახალი დაფები ხვალ",playArcade:"არკადის თამაში",practiseAgain:"კიდევ ვარჯიში",
-sBoards:"დაფები",sPerfect:"სრულყოფილი",sBestStreak:"საუკეთესო სერია",sFound:"ნაპოვნი ფიგურები",sAcc:"სიზუსტე",sWrong:"არასწორი შეხებები",
+sBoards:"დაფები",sPerfect:"სრულყოფილი",sBestStreak:"საუკეთესო სერია",sFound:"ნაპოვნი ფიგურები",sAcc:"სიზუსტე",sWrong:"არასწორი შეხებები",sMissed:"ყველაზე ხშირად გამოტოვებული",kFree:"დაუცველი ფიგურები",kKing:"მეფე ვერ აიღებს უკან",kPin:"შეკრული დამცველები",kCheap:"უფრო იაფი თავდამსხმელები",kTrade:"მომგებიანი გაცვლები",
 copied:"დაკოპირდა. ჩასვით კლუბის ჩატში.",copyBelow:"დააკოპირეთ ქვემოთ მოცემული ტექსტი.",
 sharePts:"{n} ქულა",sharePerfect:"{n}/10 სრულყოფილი",shareRun:"{n} დაფა · საუკეთესო სერია {s}",language:"ენა",auto:"ავტომატური",
 pc:{p:["თეთრი პაიკი","შავი პაიკი"],n:["თეთრი მხედარი","შავი მხედარი"],b:["თეთრი კუ","შავი კუ"],r:["თეთრი ეტლი","შავი ეტლი"],q:["თეთრი ლაზიერი","შავი ლაზიერი"],k:["თეთრი მეფე","შავი მეფე"]}}
@@ -1833,7 +1834,7 @@ async function startGame(mode,k){
   let set=null;
   if(mode==='daily'){if(POOL.busy)return;POOL.busy=1; // a second tap while the set loads does nothing
     try{set=await Promise.race([dailySet(),new Promise((_,no)=>setTimeout(no,6000))])}catch(e){}finally{POOL.busy=0}}
-  G.dailySet=set;Object.assign(G,{mode,score:0,streak:0,bestStreak:0,run:0,boards:0,perfect:0,found:0,total:0,wrong:0,idx:0,grid:[],lives:3,done:false});
+  G.dailySet=set;Object.assign(G,{mode,score:0,streak:0,bestStreak:0,run:0,boards:0,perfect:0,found:0,total:0,wrong:0,idx:0,kinds:{},grid:[],lives:3,done:false});
   G.lv=mode==='campaign'?LV[k-1]:null;G.hi=mode==='hall'||mode==='mine'?k:null;G.results=[];
   G.level=mode==='practice'?D.pLevel:mode==='campaign'?G.lv.gen:mode==='hall'||mode==='mine'?5:1;
   rng=mode==='daily'?mulberry(hashStr('lpr-daily-'+today())):Math.random;
@@ -1910,6 +1911,7 @@ function tap(i){
   go.textContent=G.sel.size?`${t('check')} · ${fmt(G.sel.size)}`:t('check');
   drawBoard();
 }
+const kindOf=h=>h.trade?'kTrade':h.cheap!==undefined?'kCheap':h.pin?'kPin':h.king!==undefined?'kKing':'kFree';
 function whyHanging(i,missed){
   const{B,info}=G.pos,h=info[i],who=l=>whoX(l,i);
   if(h.king!==undefined)return t(missed?'whyMissK':'whyOkK',{p:label(i),k:pname(h.king),c:who(h.cover),sq:sqn(i)});
@@ -1929,6 +1931,7 @@ function reveal(timeout){
   const perfect=!bad.length&&!miss.length,m=mult();
   // A perfect board scores each piece by how hard it was to judge (free < king can't take back < pin or cheaper
   // attacker < winning trade), plus 5 per piece on the board, so a full real middlegame pays more than an endgame.
+  G.kinds=G.kinds||{};for(const i of H){const k=kindOf(info[i]),e=G.kinds[k]||(G.kinds[k]=[0,0]);e[0]++;if(!G.sel.has(i))e[1]++}
   const kindPts=h=>h.trade?125:h.pin||h.cheap!==undefined?75:h.king!==undefined?50:0;
   const pts=perfect?Math.round((ok.reduce((a,i)=>a+100+10*G.level+kindPts(info[i]),0)+5*B.filter(Boolean).length+Math.round(left*5)+(H.length?0:150))*m):ok.length*50;
   G.score+=pts;G.boards++;G.found+=ok.length;G.total+=H.length;G.wrong+=bad.length;
@@ -1978,10 +1981,14 @@ function reveal(timeout){
 }
 
 /* ---------- results ---------- */
+function missRow(k){
+  const w=Object.entries(k||{}).filter(([,e])=>e[1]).sort((a,b)=>b[1][1]-a[1][1]||b[1][1]/b[1][0]-a[1][1]/a[1][0])[0];
+  return w?[[t('sMissed'),`${t(w[0])} · ${fmt(w[1][1])}/${fmt(w[1][0])}`]]:[];
+}
 function statRows(s){
   if(!s||Array.isArray(s))return null;
   const acc=s.total?Math.round(100*s.found/s.total)+'%':'—';
-  return [[t('sBoards'),fmt(s.boards)],[t('sPerfect'),fmt(s.perfect)],[t('sBestStreak'),fmt(s.bestStreak)],[t('sFound'),`${fmt(s.found)}/${fmt(s.total)}`],[t('sAcc'),acc],[t('sWrong'),fmt(s.wrong)]];
+  return [[t('sBoards'),fmt(s.boards)],[t('sPerfect'),fmt(s.perfect)],[t('sBestStreak'),fmt(s.bestStreak)],[t('sFound'),`${fmt(s.found)}/${fmt(s.total)}`],[t('sAcc'),acc],[t('sWrong'),fmt(s.wrong)],...missRow(s.kinds)];
 }
 function shareFor(kind,data){
   const url=/^https?:/.test(location.protocol)?'\n'+location.href.split('#')[0]:'';
@@ -2005,7 +2012,7 @@ function showResults(o){
 }
 function endGame(){
   stopTimers();
-  const stats={boards:G.boards,perfect:G.perfect,bestStreak:G.bestStreak,found:G.found,total:G.total,wrong:G.wrong};
+  const stats={boards:G.boards,perfect:G.perfect,bestStreak:G.bestStreak,found:G.found,total:G.total,wrong:G.wrong,kinds:G.kinds};
   D.bestStreak=Math.max(D.bestStreak,G.bestStreak);
   if(G.mode==='campaign'){endCampaign(stats);return}
   if(G.mode==='arcade'){

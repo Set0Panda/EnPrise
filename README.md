@@ -44,6 +44,8 @@ Hall of Fame positions were made by replaying each game's moves from Wikipedia w
 
 Campaign stars, best scores and streaks, solved Hall of Fame and My games boards, settings and today's daily result are kept in your browser, on this device only.
 
+- **Missed most:** the results screen names the kind of hanging piece you missed most that game (free pieces, king can't take back, pinned defenders, cheaper attackers or winning trades), so you know what to work on.
+
 ## Comfort and accessibility
 
 - **Colour-blind safe by default.** Found pieces are blue, wrong taps orange and missed pieces yellow, and each marked square also gets a ✓, ✕ or ? so colour is never the only clue. The shared daily grid uses 🟦🟨⬛. **Classic colours** in Settings switches back to green and red.
