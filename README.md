@@ -1,8 +1,12 @@
 # En Prise
 
-A chess blunder-check game. A random position appears; tap every piece that is **hanging** — attacked by the other side and not defended by its own — for both colours, before the clock runs out. The reveal sweeps the board, draws the attacking lines, and explains every answer.
+**Play it: https://set0panda.github.io/EnPrise/**
+
+*En prise* is the chess term for a piece that can be taken for free. This is a chess blunder-check game. A random position appears; tap every piece that is **hanging** — attacked by the other side and not defended by its own — for both colours, before the clock runs out. The reveal sweeps the board, draws the attacking lines, and explains every answer.
 
 Most club games are lost to a hanging piece someone didn't notice. This drills exactly that scan.
+
+The game used to be called Loose Piece Radar, in a repo named BlunderChecker. The old link, https://set0panda.github.io/BlunderChecker/, now forwards here, and saved progress carries over.
 
 ## Modes
 
@@ -27,7 +31,17 @@ Hall of Fame positions were made by replaying each game's moves from Wikipedia w
 - Perfect boards build a combo: ×1.25 per board in a row, up to ×3.
 - Imperfect board: 50 per piece found, combo resets.
 
-Best score, best streak, practice settings, sound and today's daily result are kept in your browser.
+Campaign stars, best scores and streaks, solved Hall of Fame and My games boards, settings and today's daily result are kept in your browser, on this device only.
+
+## Comfort and accessibility
+
+- **Colour-blind safe by default.** Found pieces are blue, wrong taps orange and missed pieces yellow, and each marked square also gets a ✓, ✕ or ? so colour is never the only clue. The shared daily grid uses 🟦🟨⬛. **Classic colours** in Settings switches back to green and red.
+- **3-2-1 countdown** before the first timed board, so the clock doesn't start before you're ready.
+- **How to play** shows a real example board with its hanging pieces marked, three short steps and the exact rules.
+- **Fits the screen.** Every screen is laid out to fit phones, tablets and computers in either orientation without scrolling; it only scrolls if something truly doesn't fit.
+- **Keyboard play.** Arrow keys move between squares, Home/End and Page Up/Page Down jump along a row or column, Space marks a piece and Enter checks the board.
+- **Screen readers.** Every square says its piece and whether it's marked; after a board, each square says found, not hanging or missed, and results are read out.
+- **Settings:** sound, vibration, board coordinates, **Relaxed clock** (50% more time per board, not in the daily), **Reduce motion**, **Larger text** and **Classic colours**.
 
 ## Rules it uses
 
@@ -38,11 +52,11 @@ Best score, best streak, practice settings, sound and today's daily result are k
 
 ## Languages
 
-English, Español, Français, Deutsch, Português, Italiano, 日本語, 中文, 한국어, हिन्दी, Українська and ქართული. The game follows the device language and can be changed with the flag button on the home screen (the same picker as Lane Dodger). To add a language, copy the `en` block in the `I18N` script, translate it, and add a name and flag.
+English, Español, Français, Deutsch, Português, Italiano, 日本語, 中文, 한국어, हिन्दी, Українська and ქართული. The game follows the device language and can be changed with the flag button on the home screen. To add a language, copy the `en` block in the `I18N` script, translate it, and add a name and flag.
 
 ## Run it
 
-It is one file with no build step. Open `index.html` in a browser, or turn on GitHub Pages for the repo (Settings → Pages → deploy from `main`, root folder) to get a link you can share.
+It is one file with no build step. Open `index.html` in a browser. The live site is GitHub Pages deploying from `main`, root folder: https://set0panda.github.io/EnPrise/
 
 ## Install as an app
 
