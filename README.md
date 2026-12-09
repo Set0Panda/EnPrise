@@ -54,7 +54,7 @@ A piece hangs if the other side can win material by taking it. Values: pawn 1, k
 - X-rays count: pieces lined up behind each other (doubled rooks, a queen behind a bishop) join the exchange as the piece in front is traded off.
 - Kings themselves never count as hanging, and neither king starts in check.
 
-The reveal names which of these applies to every piece. Red arrows show the attackers; blue dashed lines show the defenders that take back, including for any piece you marked that was actually safe.
+The reveal names which of these applies to every piece. Red arrows show the attackers; blue dashed lines show the defenders that take back, including for any piece you marked that was actually safe. The Why? list opens beside or under the board so the lines stay in view; tap an explanation to see only that piece's lines. Pieces that only join from behind another piece are marked "from behind".
 
 ## Tests
 
