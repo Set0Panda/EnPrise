@@ -29,6 +29,13 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== location.origin) return;
   if (url.searchParams.has('fresh')) return; // the page's new-version check always asks the network
   if (req.mode === 'navigate') { e.respondWith(page(req)); return; }
+  // real-game positions: always check the network (revalidating past the browser's HTTP cache), saved copy offline
+  if (url.pathname.includes('/positions/')) {
+    e.respondWith(caches.open(VERSION).then((cache) => fetch(req.url, { cache: 'no-cache' })
+      .then((res) => { if (res.ok) cache.put(req, res.clone()); return res; })
+      .catch(() => cache.match(req, { ignoreSearch: true }))));
+    return;
+  }
   e.respondWith(caches.open(VERSION).then(async (cache) => {
     const cached = await cache.match(req, { ignoreSearch: true });
     const fresh = fetch(req).then((res) => { if (res.ok) cache.put(req, res.clone()); return res; }).catch(() => cached);
