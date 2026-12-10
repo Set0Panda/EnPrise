@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="2026-12-10.4">
+<meta name="build" content="2026-12-10.5">
 <meta name="theme-color" content="#14301f">
 <meta name="description" content="Chess board-vision trainer: tap every hanging piece before the clock runs out. Campaign, daily set, arcade and famous games. Works offline.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1620,7 +1620,12 @@ async function ccGames(u){
 
 const SITE_NAME={lichess:'Lichess',chesscom:'Chess.com'};
 const MINE=()=>(D.mine&&D.mine.items)||[];
-const mineRec=()=>(D.mine||(D.mine={})).rec||(D.mine.rec={});
+// solved marks are kept for every account (site + name), so switching accounts and back keeps them
+const mineKey=(site,user)=>site+':'+String(user||'').toLowerCase();
+const mineRecs=()=>{const R=D.mineRecs||(D.mineRecs={});
+  if(D.mine&&D.mine.rec){if(D.mine.user)R[mineKey(D.mine.site,D.mine.user)]=D.mine.rec;delete D.mine.rec} // older saves kept one account's marks here
+  return R};
+const mineRec=()=>{const m=D.mine||(D.mine={}),R=mineRecs(),k=mineKey(m.site,m.user);return R[k]||(R[k]={})};
 const mineSolved=()=>MINE().filter(h=>(mineRec()[h.id]||{}).s).length;
 const mineDate=ms=>{const d=new Date(ms),y=d.getFullYear()!==new Date().getFullYear();
   try{return d.toLocaleDateString(I18N.lang,{day:'numeric',month:'short',...(y?{year:'numeric'}:{})})}catch(e){return d.toDateString()}};
@@ -1645,8 +1650,7 @@ async function mineLoad(site,user){if(mineBusy)return;mineBusy=true;const SN=SIT
     if(games===null){say(t('mineNoUser',{u:user,site:SN}));return}
     say(t('mineReading',{n:games.length}));const items=[];
     for(let i=0;i<games.length;i++){if(i%4===0)await new Promise(r=>setTimeout(r));items.push(...scanGame(games[i],site))}
-    const rec=D.mine&&D.mine.user&&D.mine.user.toLowerCase()===user.toLowerCase()&&D.mine.site===site?mineRec():{};
-    D.mine={site,user,g:games.length,items:items.slice(0,40),rec};save();mineMsg='';mineFill();
+    mineRecs();D.mine={site,user,g:games.length,items:items.slice(0,40)};save();mineMsg='';mineFill();
   }catch(e){say(t('mineNet',{site:SN}))}
   finally{mineBusy=false;$('#mineGo').disabled=false;renderMine();renderHome()}}
 function mineStory(h){const p=minePiece(h);
