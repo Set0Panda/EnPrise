@@ -18,7 +18,8 @@ self.addEventListener('install', (e) => {
 // drops older caches, including the Google Fonts cache from before the fonts were self-hosted
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+    // other games share this site (set0panda.github.io) and its caches: only ever delete our own
+    .then((keys) => Promise.all(keys.filter((k) => k.startsWith('lpr-') && k !== VERSION).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
