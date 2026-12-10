@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="2026-12-10.9">
+<meta name="build" content="2026-12-10.10">
 <meta name="theme-color" content="#14301f">
 <meta name="description" content="Chess board-vision trainer: tap every hanging piece before the clock runs out. Campaign, daily set, arcade and famous games. Works offline.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -764,6 +764,31 @@ body.big .howin .steps li,body.big .democap{font-size:17px}body.big .howin .rule
   </div>
 </section>
 
+<script>
+// ---------- Play counts (for the developer) ----------
+// Anonymous counts sent to GoatCounter (goatcounter.com), the same way as Drone Dash: no cookies, no script
+// loaded from anywhere else, nothing about the player (never an account name). Only from the live site and
+// never from the test page, so local runs and tests.html are not counted.
+window.epTrack=(()=>{
+  const STATS_SITE='enprise';   // dashboard: https://enprise.goatcounter.com
+  const LIVE_HOST='set0panda.github.io';
+  // Your own devices: open the game once with #nostats on the address and that browser stops counting
+  // (#stats turns it back on). Stored on the device, so it works whatever your IP is.
+  try{
+    if(location.hash==='#nostats'){localStorage.setItem('epNoStats','1');history.replaceState(null,'',location.pathname+location.search);alert('En Prise: play counts are off on this device.')}
+    else if(location.hash==='#stats'){localStorage.removeItem('epNoStats');history.replaceState(null,'',location.pathname+location.search);alert('En Prise: play counts are on again on this device.')}
+  }catch(e){}
+  const off=()=>{try{return !STATS_SITE||location.hostname!==LIVE_HOST||window.self!==window.top||/[?&]go=test/.test(location.search)||localStorage.getItem('epNoStats')==='1'}catch(e){return true}};
+  return(path,title,event=true)=>{
+    if(off())return;
+    try{const q=new URLSearchParams({p:path,t:title||path,e:String(event),s:[screen.width,screen.height,window.devicePixelRatio||1].join(','),rnd:Math.random().toString(36).slice(2)});
+      if(!event&&document.referrer)q.set('r',document.referrer);
+      new Image().src='https://'+STATS_SITE+'.goatcounter.com/count?'+q}catch(e){}
+  };
+})();
+// A visit: '/app' when opened as the installed app, '/' in a browser tab.
+epTrack(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true?'/app':'/','En Prise',false);
+</script>
 <script>
 /* ---------- Localisation ----------
    Same approach as Lane Dodger: follows the device language (navigator.languages) unless the
@@ -1662,7 +1687,7 @@ async function mineLoad(site,user){if(mineBusy)return;mineBusy=true;const SN=SIT
     if(games===null){say(t('mineNoUser',{u:user,site:SN}));return}
     say(t('mineReading',{n:games.length}));const items=[];
     for(let i=0;i<games.length;i++){if(i%4===0)await new Promise(r=>setTimeout(r));items.push(...scanGame(games[i],site))}
-    mineRecs();D.mine={site,user,g:games.length,items:items.slice(0,40)};save();mineMsg='';mineFill();
+    mineRecs();D.mine={site,user,g:games.length,items:items.slice(0,40)};save();epTrack('mine/loaded/'+site,'Loaded My games');mineMsg='';mineFill();
   }catch(e){say(t('mineNet',{site:SN}))}
   finally{mineBusy=false;$('#mineGo').disabled=false;renderMine();renderHome()}}
 function mineStory(h){const p=minePiece(h);
@@ -1796,6 +1821,7 @@ function endCampaign(stats){
   const k=G.lv.k,p=G.results.filter(r=>r==='p').length,stars=p>=5?3:p>=4?2:p>=3?1:0;
   const prev=starsOf(k),newUnlock=stars>0&&!prev&&k<24;
   if(stars>prev)camp().stars[k]=stars;
+  epTrack(`end/campaign/level-${k}/${stars?stars+'-stars':'failed'}`,`Campaign level ${k}: ${stars?stars+' stars':'failed'}`);
   save();
   if(stars){SFX.good();setTimeout(SFX.level,450)}else SFX.over();
   const next=stars>0&&k<24;
@@ -1889,6 +1915,7 @@ const DAILY_V2='2026-12-11';
 // a fixed shuffle of a list, the same for every player and every day
 function dailyOrder(L,seed){const r=mulberry(hashStr(seed)),a=L.slice();for(let i=a.length-1;i>0;i--){const k=Math.floor(r()*(i+1));[a[i],a[k]]=[a[k],a[i]]}return a}
 async function startGame(mode,k){
+  epTrack('start/'+mode,'Started '+mode);
   let set=null;const dday=today(); // a Daily belongs to the day it was started, even if it ends after midnight
   if(mode==='daily'){if(POOL.busy)return;POOL.busy=1; // a second tap while the set loads does nothing
     // everyone must get the same set, so wait for it (with a message) rather than quietly making a different one;
@@ -2045,7 +2072,7 @@ function reveal(timeout){
   G.done=story()||(G.mode==='arcade'&&G.lives<=0)||(G.mode==='daily'&&G.idx>=10)||(G.mode==='campaign'&&G.idx>=5);
   go.textContent=G.done?t('seeResults'):t('nextBoard');
   if(story()){go.textContent=G.hi<SET().length-1?t('nextGame'):t(G.mode==='mine'?'mineTitle':'hallTitle');hallReveal(perfect);keepBoard(G.b0)}
-  if(G.mode==='tut'){go.textContent=t('tutGo');D.tutDone=true;save()}
+  if(G.mode==='tut'){go.textContent=t('tutGo');D.tutDone=true;save();epTrack('tut/done','Finished the guided board')}
   hud();go.focus();
 }
 
@@ -2085,11 +2112,13 @@ function endGame(){
   D.bestStreak=Math.max(D.bestStreak,G.bestStreak);
   if(G.mode==='campaign'){endCampaign(stats);return}
   if(G.mode==='arcade'){
+    epTrack(`end/arcade/${G.lives<=0?'out':'quit'}/level-${G.level}`,`Arcade ended at level ${G.level}`);
     const newBest=G.score>D.best;if(newBest)D.best=G.score;save();SFX.over();
     showResults({title:G.lives<=0?t('gameOver'):t('runEnded'),score:G.score,rank:rankOf(G.score),
       sub:`${newBest&&G.score?t('newBest'):t('bestN',{n:D.best})} · ${t('reachedLv',{n:G.level})}`,
       stats,againLabel:t('playAgain'),again:()=>startGame('arcade'),share:shareFor('arcade',{score:G.score,boards:G.boards,bestStreak:G.bestStreak})});
   }else if(G.mode==='daily'){
+    epTrack(`end/daily/${G.grid.filter(c=>c==='🟩').length}-of-10`,'Daily finished');
     D.daily={date:G.dailyDay||today(),score:G.score,grid:G.grid.join(''),stats};save();showDaily();
   }else{
     save();
@@ -2256,14 +2285,16 @@ go.onclick=()=>G.mode==='tut'&&G.phase==='reveal'?startGame('campaign',curLevel(
 let quitArm=0,quitT;
 const disarmQuit=()=>{quitArm=0;clearTimeout(quitT);$('#quit').textContent=t('quit');$('#quit').classList.remove('arm')};
 $('#quit').onclick=()=>{
-  if(G.mode==='tut'){D.tutDone=true;save();goHome();return}
+  if(G.mode==='tut'){D.tutDone=true;save();epTrack('tut/left','Left the guided board');goHome();return}
   if(G.mode==='hall'){showHall();return}
   if(G.mode==='mine'){showMine();return}
   if(G.mode!=='practice'&&!quitArm){quitArm=1;$('#quit').textContent=t('quitSure');$('#quit').classList.add('arm');quitT=setTimeout(disarmQuit,3000);return}
   disarmQuit();
+  if(G.mode==='campaign'||G.mode==='daily')epTrack(`quit/${G.mode}/board-${G.idx+1}`,`Quit ${G.mode} on board ${G.idx+1}`);
   if(G.mode==='campaign'){showMap();return}if(G.mode==='daily'){goHome()}else if(G.boards)endGame();else goHome()};
 $('#homeBtn').onclick=goHome;
 $('#share').onclick=async()=>{
+  epTrack('share/'+G.mode,'Shared a result');
   try{await navigator.clipboard.writeText(G.shareText);$('#copied').textContent=t('copied')}
   catch(e){const ta=$('#shareText');ta.value=G.shareText;ta.hidden=false;ta.select();$('#copied').textContent=t('copyBelow')}
 };
@@ -2311,7 +2342,7 @@ I18N.apply();
     if(deferred){const ev=deferred;deferred=null;ev.prompt();const c=await ev.userChoice.catch(()=>null);if(c&&c.outcome==='accepted'){btn.hidden=true;return}}
     hint.hidden=!hint.hidden};
   hint.onclick=()=>{hint.hidden=true};
-  addEventListener('appinstalled',()=>{btn.hidden=true;hint.hidden=true});
+  addEventListener('appinstalled',()=>{btn.hidden=true;hint.hidden=true;epTrack('install','Installed the app')});
 })();
 // first visit: show How to play once before anything else (not when arriving through an app shortcut)
 // First visit: a small link to How to play on the home screen (not a pop-up). It goes once How to play is opened or a board is played.
@@ -2326,7 +2357,7 @@ async function checkUpdate(){
   try{const tx=await(await fetch('./index.html?fresh='+Date.now(),{cache:'no-store'})).text();
     const m=tx.match(/<meta name="build" content="([^"]+)"/);if(m&&m[1]!==BUILD)$('#upd').hidden=false}catch(e){}
 }
-$('#upd').onclick=()=>location.reload();
+$('#upd').onclick=()=>{epTrack('update','Updated from the banner');location.reload()};
 setTimeout(checkUpdate,8000);setInterval(checkUpdate,30*60e3);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});$('#newHere').onclick=()=>$('#howBtn').click();
 // app shortcuts (long-press the icon): ?go=daily|arcade|hall

@@ -45,6 +45,8 @@ Hall of Fame positions were made by replaying each game's moves from Wikipedia w
 
 Campaign stars, best scores and streaks, solved Hall of Fame and My games boards, settings and today's daily result are kept in your browser, on this device only.
 
+**Play counts.** The live site sends anonymous counts to [GoatCounter](https://enprise.goatcounter.com), the same way as Drone Dash: no cookies, no script from another site, and nothing about the player (never an account name). It counts visits (`/` in a browser, `/app` when installed), games started (`start/<mode>`), how they end (`end/campaign/level-5/2-stars`, `end/arcade/out/level-4`, `end/daily/7-of-10`), quits part-way (`quit/daily/board-3`), the guided board (`tut/done`, `tut/left`), shares, installs, updates from the banner and My games loads by site. Local copies and `tests.html` are never counted. To stop counting your own plays, open the game once with `#nostats` on the address (`#stats` turns it back on).
+
 - **Show last move** (Settings, off by default): highlights the move just played in the real game. It's a hint, since the piece that moved is often the one left hanging.
 - **Missed most:** the results screen names the kind of hanging piece you missed most that game (free pieces, king can't take back, pinned defenders, cheaper attackers or winning trades), so you know what to work on.
 
