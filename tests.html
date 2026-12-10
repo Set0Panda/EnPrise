@@ -16,12 +16,26 @@
   tr.pass td:first-child{color:#56b4e9}tr.fail td:first-child{color:#ff5a36}
   td.d{color:#cfc7b0;font-size:13px}
   iframe{display:none}
+  body.long iframe{display:block;width:360px;height:640px;border:1px solid rgba(255,255,255,.25);margin:12px 0}
+  #long{margin:28px 0 0;max-width:980px}
+  #long h2{margin:0 0 4px;font-size:18px}
+  #long p{margin:4px 0}
+  #runLong{font:inherit;font-weight:700;padding:8px 16px;border-radius:8px;border:0;background:#56b4e9;color:#10241a;cursor:pointer}
+  #runLong:disabled{opacity:.5;cursor:default}
+  #lsum{font-weight:700}#lsum.pass{color:#56b4e9}#lsum.fail{color:#ff5a36}
 </style>
 </head>
 <body>
 <h1>En Prise · rule tests</h1>
 <p id="sum">Running…</p>
 <table id="out"></table>
+<section id="long">
+  <h2>Long tests</h2>
+  <p>A sweep of 1,000,000 random boards through the rules (each must match its mirror image and never miss or invent a hanging piece), 2,000 generated fallback boards, and a bot that plays every mode on a phone-sized screen. About 3–5 minutes; keep this tab in front, since the game's clock pauses while it is hidden. Your saved progress is backed up first and put back afterwards. Add <code>?long=1</code> to the address to start them straight away, or <code>&amp;boards=N</code> for a shorter sweep.</p>
+  <p><button id="runLong" type="button" disabled>Run long tests</button> <span id="lprog"></span></p>
+  <p id="lsum"></p>
+  <table id="lout"></table>
+</section>
 <!-- the real game, loaded through its test hook (window.__lpr); ?go=test skips the first-visit How to play -->
 <iframe id="game" src="index.html?go=test" title="game under test"></iframe>
 <script>
@@ -129,13 +143,151 @@ async function pool(L){
   check('Daily: same 10 boards for a given day, different the next day',a.length===10&&a.every((r,i)=>r===b[i])&&a.some((r,i)=>r!==c[i]),a.map(r=>r[1]).join(' '));
 }
 
+/* ---------- long tests: the million-board sweep, the generator and the bot ---------- */
+const lrows=[];let lfailed=0;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+// a yield that background tabs don't throttle (setTimeout can drop to once a minute in a hidden tab)
+const yieldNow=()=>new Promise(r=>{const m=new MessageChannel();m.port1.onmessage=()=>r();m.port2.postMessage(0)});
+function lcheck(name,ok,detail=''){lrows.push([ok,name,detail]);if(!ok)lfailed++;lrender()}
+function lrender(){
+  document.getElementById('lout').innerHTML=lrows.map(([ok,n,d])=>`<tr class="${ok?'pass':'fail'}"><td>${ok?'PASS':'FAIL'}</td><td>${n}</td><td class="d">${d}</td></tr>`).join('');
+}
+const prog=t=>document.getElementById('lprog').textContent=t;
+const asText=B=>B.map(p=>p?(p.c==='w'?p.t.toUpperCase():p.t):'.').join('').replace(/(.{8})(?!$)/g,'$1/');
+
+// 1. random boards: real armies, kings apart, not both kings in check. Every answer is checked against
+// rules that need no exchange maths: mirror symmetry, kings never hang, a hanging piece can be taken legally,
+// a cheaper legal attacker always wins, and a legal capture nobody can answer (x-rays included) always wins.
+async function sweep(L,N){
+  const XV={p:1,n:3,b:3,r:5,q:9,k:100},ARMY='ppppppppnnbbrrq',opp=c=>c==='w'?'b':'w';
+  let seed=20261210;const R=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296},ri=n=>Math.floor(R()*n);
+  const after=(B,s,a)=>{const B2=B.slice();B2[s]=B2[a];B2[a]=null;return B2};
+  const legal=(B,s,a)=>{const c=B[a].c,B2=after(B,s,a),k=B2[s].t==='k'?s:B2.findIndex(p=>p&&p.t==='k'&&p.c===c);return !L.analyse(B2)[opp(c)][k].length};
+  const mirror=B=>{const M=Array(64).fill(null);B.forEach((P,i)=>{if(P)M[i^56]={t:P.t,c:opp(P.c)}});return M};
+  const st={pieces:0,hanging:0,slow:0},fail={},ex={};
+  const bad=(k,B)=>{fail[k]=(fail[k]||0)+1;if(!ex[k])ex[k]=asText(B)};
+  const t0=performance.now();
+  for(let n=0;n<N;n++){
+    let B,a;for(;;){B=Array(64).fill(null);const wk=ri(64);let bk;do bk=ri(64);while(Math.abs((bk>>3)-(wk>>3))<2&&Math.abs((bk&7)-(wk&7))<2);
+      B[wk]={t:'k',c:'w'};B[bk]={t:'k',c:'b'};
+      for(const c of['w','b']){const bag=[...ARMY],m=ri(16);for(let j=0;j<m;j++){const t=bag.splice(ri(bag.length),1)[0];let i;do i=t==='p'?8+ri(48):ri(64);while(B[i]);B[i]={t,c}}}
+      a=L.analyse(B);if(!(a.b[wk].length&&a.w[bk].length))break}
+    let res;const t1=performance.now();
+    try{res=L.hanging(B,a)}catch(e){bad('crash',B);continue}
+    if(performance.now()-t1>50)st.slow++;
+    const H=new Set(res.H),M=mirror(B);
+    if(L.hanging(M,L.analyse(M)).H.map(i=>i^56).sort((x,y)=>x-y).join()!==[...H].sort((x,y)=>x-y).join())bad('mirror image gives a different answer',B);
+    B.forEach((P,i)=>{if(!P)return;st.pieces++;const A=a[opp(P.c)][i];
+      if(P.t==='k'){if(H.has(i))bad('a king hangs',B);return}
+      if(!A.length){if(H.has(i))bad('an unattacked piece hangs',B);return}
+      const LA=A.filter(x=>legal(B,i,x));
+      if(H.has(i)){st.hanging++;if(!LA.length)bad('hangs with no legal capture',B)}
+      else{if(LA.some(x=>XV[B[x].t]<XV[P.t]))bad('missed: a cheaper piece takes it',B);
+        if(LA.some(x=>!L.analyse(after(B,i,x))[P.c][i].length))bad('missed: nothing can take back',B)}});
+    if(n%5000===4999){prog(`Sweep: ${(n+1).toLocaleString('en')} of ${N.toLocaleString('en')} boards`);await yieldNow()}
+  }
+  const s=Math.round((performance.now()-t0)/1000),keys=Object.keys(fail);
+  lcheck(`Rules sweep: ${N.toLocaleString('en')} random boards`,!keys.length,
+    keys.length?keys.map(k=>`${k}: ${fail[k]} (e.g. ${ex[k]})`).join('; '):`${st.pieces.toLocaleString('en')} pieces, ${st.hanging.toLocaleString('en')} hanging, ${st.slow} boards over 50 ms, ${s} s`);
+}
+
+// 2. the generator used when no real positions can load
+async function gens(L,N){
+  L.setRng(L.mulberry(20261210));const fail={};let zero=0;const bad=k=>fail[k]=(fail[k]||0)+1;
+  for(let n=0;n<N;n++){const lv=1+n%10,p=L.generate(lv),B=p.B,maxH=Math.min(1+Math.ceil(lv/2),4);
+    const wk=B.findIndex(x=>x&&x.t==='k'&&x.c==='w'),bk=B.findIndex(x=>x&&x.t==='k'&&x.c==='b');
+    if(wk<0||bk<0)bad('missing king');else if(p.att.b[wk].length||p.att.w[bk].length)bad('king in check');
+    if(p.H.length>maxH)bad('too many hanging');if(!p.H.length)zero++;
+    for(const c of['w','b']){const cnt={},bs=[];B.forEach((x,i)=>{if(x&&x.c===c){cnt[x.t]=(cnt[x.t]||0)+1;if(x.t==='b')bs.push(((i>>3)+(i&7))%2)}});
+      if((cnt.p||0)>8||(cnt.n||0)>2||(cnt.b||0)>2||(cnt.r||0)>2||(cnt.q||0)>1)bad('illegal army');
+      if(bs.length===2&&bs[0]===bs[1])bad('bishops on one colour')}
+    if(B.some((x,i)=>x&&x.t==='p'&&(i<8||i>=56)))bad('pawn on the back rank');
+    if(n%100===99){prog(`Generator: ${n+1} of ${N} boards`);await yieldNow()}}
+  L.setRng(Math.random);const keys=Object.keys(fail);
+  lcheck(`Generated fallback boards: ${N.toLocaleString('en')}`,!keys.length,keys.length?keys.map(k=>k+': '+fail[k]).join('; '):`${(100*zero/N).toFixed(1)}% with nothing hanging`);
+}
+
+// 3. the bot: plays every mode through real taps on the board and buttons, and checks the board never moves at Check
+async function bot(L,W){
+  const doc=W.document,$=q=>doc.querySelector(q),sq=i=>doc.querySelectorAll('#board .sq')[i],errs=[];
+  W.addEventListener('error',e=>errs.push(e.message));W.addEventListener('unhandledrejection',e=>errs.push(String(e.reason)));
+  // time only counts while this tab is in front: a hidden page has its timers slowed and the game's clock stopped
+  const waitFor=async(f,ms,what)=>{let left=ms,last=Date.now();while(!f()){const now=Date.now();
+    if(document.hidden){if(!/Paused/.test(document.getElementById('lprog').textContent))prog('Paused: bring this tab to the front to carry on');}
+    else{left-=now-last;if(left<0)throw Error(`timed out waiting for ${what} (${L.G.mode}, board ${L.G.idx+1}, ${L.G.phase}, button "${$('#go').textContent}")`)}
+    last=now;await sleep(50)}};
+  const ready=()=>!$('#play').hidden&&((L.G.phase==='play'&&!L.G.flash)||L.G.phase==='hidden');
+  let moved=0,boards=0;
+  async function board(acc=1,wrong=0,timeout=false){
+    await waitFor(()=>ready()||!$('#over').hidden,30000,'a board');if(!$('#over').hidden)return null;
+    const H=L.G.pos.H.slice(),limit=L.G.limit;
+    for(const i of H)if(Math.random()<acc){sq(i).click();await sleep(30)}
+    if(Math.random()<wrong){const s=L.G.pos.B.findIndex((p,i)=>p&&p.t!=='k'&&!H.includes(i));if(s>=0)sq(s).click()}
+    const r0=$('#board').getBoundingClientRect();
+    if(timeout)await waitFor(()=>L.G.phase==='reveal',120000,'the clock to run out');else $('#go').click();
+    await waitFor(()=>L.G.phase==='reveal',5000,'the reveal');await sleep(80);
+    if(L.G.storyQ){const r1=$('#board').getBoundingClientRect();sq(L.G.pos.H.find(i=>i!==(L.SET?L.SET()[L.G.hi].take:-1))??L.G.pos.H[0]).click();await sleep(80);
+      const r2=$('#board').getBoundingClientRect();if(Math.abs(r1.top-r2.top)+Math.abs(r1.height-r2.height)>0.5)moved++}
+    const r1=$('#board').getBoundingClientRect();boards++;
+    if(Math.abs(r0.top-r1.top)+Math.abs(r0.height-r1.height)>0.5)moved++;
+    return{H:H.length,limit}
+  }
+  const next=async()=>{$('#go').click();await sleep(150)};
+  // start a mode and wait until its first board is up, so the last game's results screen is never mistaken for this one's
+  const start=async(...a)=>{await L.startGame(...a);await waitFor(()=>$('#over').hidden&&!$('#play').hidden,20000,'the game to start')};
+  const step=async(name,f)=>{prog('Bot: '+name);try{const d=await f();lcheck('Bot plays '+name,true,d)}catch(e){lcheck('Bot plays '+name,false,e.message)}};
+  await step('the guided board',async()=>{await start('tut');const b=await board(1);if(!/^Start/.test($('#go').textContent))throw Error('button reads '+$('#go').textContent);return `${b.H} hanging, then "${$('#go').textContent}"`});
+  await step('a campaign level',async()=>{await start('campaign',1);for(let k=0;k<5;k++){await board(1);await next()}
+    await waitFor(()=>!$('#over').hidden,5000,'the results');const s=L.D.camp&&L.D.camp.stars[1];if(s!==3)throw Error('stars '+s);return 'level 1 passed with 3 stars'});
+  await step('the Daily 10',async()=>{L.D.daily=null;await start('daily');for(let k=0;k<10;k++){await board(.85,.1);await next()}
+    await waitFor(()=>!$('#over').hidden,5000,'the results');if(!L.D.daily||L.D.daily.date!==L.today())throw Error('not saved for today');return `grid ${$('#oGrid').textContent}, saved for ${L.D.daily.date}`});
+  await step('Arcade to game over',async()=>{await start('arcade');const lv=[];for(let k=0;k<7;k++){await board(1);lv.push(L.G.level);await next()}
+    if(lv.join()!=='1,1,2,2,2,3,3')throw Error('levels '+lv.join());
+    const l0=L.G.lives;const b=await board(0,0,true);const lost=l0-L.G.lives;if(b.H&&lost!==1)throw Error('time-out cost '+lost+' lives');await next();
+    let g=0;while($('#over').hidden&&g++<10){if(!await board(0,1))break;await next()}
+    await waitFor(()=>!$('#over').hidden,5000,'game over');return `levelled up after every 3 perfect boards; a ${b.limit} s time-out cost a life; ${$('#oTitle').textContent} at ${$('#oScore').textContent}`});
+  await step('Practice at level 9',async()=>{L.D.pLevel=9;await start('practice');let lim=0;for(let k=0;k<3;k++){const b=await board(1);lim=b.limit;await next()}if(lim)throw Error('practice has a clock');return '3 boards, no clock'});
+  await step('the Hall of Fame',async()=>{for(const k of[0,9]){await start('hall',k);await board(1)}if(!$('#hallBox').textContent.trim())throw Error('no story card');return 'games 1 and 10, question answered on the board'});
+  if(L.D.mine&&L.D.mine.items&&L.D.mine.items.length)await step('My games',async()=>{await start('mine',0);await board(1);return 'one saved moment'});
+  else lcheck('Bot plays My games',true,'skipped: no account loaded in this browser');
+  lcheck('The board never moves or resizes at Check',!moved,`${boards} boards`+(moved?`, moved on ${moved}`:''));
+  lcheck('No errors in the game while the bot played',!errs.length,errs.slice(0,3).join('; ')||'none');
+}
+
+async function runLong(){
+  const btn=document.getElementById('runLong');btn.disabled=true;lrows.length=0;lfailed=0;lrender();
+  const qs=new URLSearchParams(location.search),N=+qs.get('boards')||1e6,G=+qs.get('gens')||2000;
+  // the bot plays for real, so keep the player's saved progress and put it back afterwards
+  const keep={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);keep[k]=localStorage.getItem(k)}
+  const s=document.getElementById('lsum');s.className='';s.textContent='Running…';
+  const t0=Date.now();
+  try{
+    const L=fr.contentWindow.__lpr;
+    await sweep(L,N);await gens(L,G);
+    document.body.classList.add('long');await sleep(400);
+    await bot(L,fr.contentWindow);
+  }catch(e){lcheck('Long tests ran without crashing',false,e.stack||e.message)}
+  finally{
+    // unload the game first, so nothing it saves on the way out lands on top of the restored progress
+    const src=fr.src;await new Promise(r=>{fr.addEventListener('load',r,{once:true});fr.src='about:blank'});
+    localStorage.clear();for(const k in keep)localStorage.setItem(k,keep[k]);
+    document.body.classList.remove('long');fr.src=src;
+    s.className=lfailed?'fail':'pass';s.textContent=(lfailed?`${lfailed} of ${lrows.length} long checks failed`:`All ${lrows.length} long checks passed`)+` in ${Math.round((Date.now()-t0)/1000)} s`;
+    prog('Your saved progress is back as it was.');btn.disabled=false;
+  }
+}
+document.getElementById('runLong').onclick=runLong;
+let firstLoad=true;
+
 const fr=document.getElementById('game');
 fr.addEventListener('load',()=>{
+  if(!firstLoad)return;firstLoad=false;
+  document.getElementById('runLong').disabled=false;
   const L=fr.contentWindow.__lpr;
   if(!L){check('Game loads and exposes its test hook',false);render();return}
   check('Game loads and exposes its test hook',true);
   try{run(L)}catch(e){check('Tests ran without crashing',false,e.stack||e.message)}
-  pool(L).catch(e=>check('Real-game positions load',false,e.message)).finally(render);
+  pool(L).catch(e=>check('Real-game positions load',false,e.message)).finally(()=>{render();if(new URLSearchParams(location.search).has('long'))runLong()});
 });
 </script>
 </body>
