@@ -119,6 +119,9 @@ async function pool(L){
       if(p.H.length!==r[3])bad.push(`${r[1]}#${r[2]}: game finds ${p.H.length}, builder ${r[3]}`)}})}
   check('Every real-game position matches the rules, its level and its last move',!bad.length,bad.slice(0,5).join('; ')||`${n} positions, per level ${per.join('/')}`);
   const a=await L.dailySet('2027-01-01'),b=await L.dailySet('2027-01-01'),c=await L.dailySet('2027-01-02');
+  {const seen=new Map();let rep='';for(let k=0;k<100&&!rep;k++){const day=new Date(Date.parse('2026-12-11')+k*864e5).toISOString().slice(0,10);
+     for(const r of await L.dailySet(day)){const key=r[1]+':'+r[2];if(seen.has(key)){rep=`${key} on ${seen.get(key)} and ${day}`;break}seen.set(key,day)}}
+   check('Daily: no board comes back within 100 days',!rep,rep||`${seen.size} different boards`)}
   check('Daily: same 10 boards for a given day, different the next day',a.length===10&&a.every((r,i)=>r===b[i])&&a.some((r,i)=>r!==c[i]),a.map(r=>r[1]).join(' '));
 }
 
