@@ -60,6 +60,8 @@ function run(L){
     ['An attacker pinned to its king cannot take','wKa1 wBd5 wRe1 bKe8 bNe7','none'],
     ['X-ray attacker: doubled rooks win a bishop defended once','wKa1 wBd4 wRh4 bKa8 bRd7 bRd8','d4:trade'],
     ['X-ray defender: doubled rooks keep a knight safe','wKa1 wNd4 wRd2 wRd1 bKh8 bRd7 bRb4','none'],
+    // found by the million-board sweep: of two equal rooks, the one that keeps the pin on c4 must take back
+    ['Equal attackers: the rook that keeps a pin takes back','wKh4 wPb5 wPa4 wPc4 wPb3 wPa2 bKf2 bPc6 bRb6 bRb4','b5:trade'],
   ];
   for(const[n,s,want]of RULES){const got=hangs(s);check(n,got===want,`${s} → ${got}${got===want?'':' (want '+want+')'}`)}
 

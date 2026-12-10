@@ -83,17 +83,21 @@ def take_on(B, s, a):
     return None if k < 0 or hitters(B2, k, opp(c)) else B2
 
 
-def next_cap(B, s, c):
-    for a in sorted(hitters(B, s, c), key=lambda x: XV[B[x][1]]):
-        B2 = take_on(B, s, a)
-        if B2:
-            return B2
-    return None
-
-
 def swap(B, s, c, d=0):
-    B2 = next_cap(B, s, c) if d < 32 else None
-    return max(0, XV[B[s][1]] - swap(B2, s, opp(c), d + 1)) if B2 else 0
+    # same as the game: the cheapest pieces are tried, and when several are worth the same each is tried
+    # (taking with one rook can release a pin that the other keeps) and the best kept
+    if d >= 32:
+        return 0
+    best, val, found = 0, -1, False
+    for a in sorted(hitters(B, s, c), key=lambda x: XV[B[x][1]]):
+        if found and XV[B[a][1]] > val:
+            break
+        B2 = take_on(B, s, a)
+        if not B2:
+            continue
+        found, val = True, XV[B[a][1]]
+        best = max(best, XV[B[s][1]] - swap(B2, s, opp(c), d + 1))
+    return best
 
 
 def hanging_count(B):

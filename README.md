@@ -15,7 +15,7 @@ The game used to be called Loose Piece Radar, in a repo named BlunderChecker. Th
 - **Daily 10** — ten boards, the same for everyone on a given day (seeded from the date), ramping from level 1 to 7 with two memory rounds. Finish to get a shareable emoji grid to paste into your club chat.
 - **Guided board** — a new player's first Play opens the How to play position with no clock. The message line walks them through it: tap the black rook, find the white knight (both colours count, with a pulsing hint after 8 seconds), leave the defended pawn, press Check. It can be replayed from How to play.
 - **Practice** — no clock, no lives. Pick level 1–10 (the picker shows its piece count, from 3–8 pieces at level 1 to 31–32 at level 10) and optionally turn on memory boards.
-- **Hall of Fame** — 12 real positions from famous games, from the Immortal Game (1851) to Kasparov's Immortal (1999). Each is the moment just before a hanging piece was actually taken. Find the hanging pieces, guess which one was taken next, then read a short story of the game with a link to its Wikipedia article.
+- **Hall of Fame** — 12 real positions from famous games, from the Immortal Game (1851) to Kasparov's Immortal (1999). Each is the moment just before a hanging piece was actually taken. Find the hanging pieces, then tap the one that was taken next on the board, then read a short story of the game with a link to its Wikipedia article.
 - **My games** — type a Lichess or Chess.com username and it reads that player's last 60 public games (no login, straight from the site to the browser) and turns their own hanging-piece moments into boards: pieces they left hanging and lost for nothing, and hanging pieces of the opponent's they didn't take. Each one links back to the game.
 
 ## Boards
@@ -73,7 +73,7 @@ The reveal names which of these applies to every piece. Red arrows show the atta
 
 ## Tests
 
-Open `tests.html` (served over http, like the game) to run the rule tests in the browser. It loads the real game and checks the rule cases above (pins and x-rays included), the How to play example, every stored real-game position (both kings present, the right level, and the game's rules finding as many hanging pieces as the builder), that the Daily gives the same set for a given day, that the piece actually taken in each Hall of Fame game counts as hanging, 400 generated boards (valid armies, no king in check, answers matching the rules), and the My games move checker against the standard perft counts.
+Open `tests.html` (served over http, like the game) to run the rule tests in the browser. It loads the real game and checks the rule cases above (pins and x-rays included, and equal attackers where the choice of which one takes back matters), the How to play example, every stored real-game position (both kings present, the right level, and the game's rules finding as many hanging pieces as the builder), that the Daily gives the same set for a given day, that the piece actually taken in each Hall of Fame game counts as hanging, 400 generated boards (valid armies, no king in check, answers matching the rules), and the My games move checker against the standard perft counts.
 
 ## Languages
 
