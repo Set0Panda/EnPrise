@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="2026-12-10.7">
+<meta name="build" content="2026-12-10.8">
 <meta name="theme-color" content="#14301f">
 <meta name="description" content="Chess board-vision trainer: tap every hanging piece before the clock runs out. Campaign, daily set, arcade and famous games. Works offline.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1280,7 +1280,7 @@ const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function hashStr(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
 function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-function prettyDay(){return new Date().toLocaleDateString(I18N.lang,{day:'numeric',month:'short'})}
+function prettyDay(day){const d=day?new Date(...day.split('-').map((v,i)=>i===1?v-1:+v)):new Date();return d.toLocaleDateString(I18N.lang,{day:'numeric',month:'short'})}
 
 /* ---------- chess ---------- */
 function attacks(B,i){
@@ -1870,18 +1870,18 @@ const DAILY_V2='2026-12-11';
 // a fixed shuffle of a list, the same for every player and every day
 function dailyOrder(L,seed){const r=mulberry(hashStr(seed)),a=L.slice();for(let i=a.length-1;i>0;i--){const k=Math.floor(r()*(i+1));[a[i],a[k]]=[a[k],a[i]]}return a}
 async function startGame(mode,k){
-  let set=null;
+  let set=null;const dday=today(); // a Daily belongs to the day it was started, even if it ends after midnight
   if(mode==='daily'){if(POOL.busy)return;POOL.busy=1; // a second tap while the set loads does nothing
     // everyone must get the same set, so wait for it (with a message) rather than quietly making a different one;
     // only a copy opened from disk, which can't load the positions, falls back to generated boards
     const st=$('#dailyStat');st.textContent=t('dailyLoading');
-    try{set=await Promise.race([dailySet(),new Promise((_,no)=>setTimeout(no,20000))])}catch(e){}finally{POOL.busy=0}
+    try{set=await Promise.race([dailySet(dday),new Promise((_,no)=>setTimeout(no,20000))])}catch(e){}finally{POOL.busy=0}
     if(!set&&location.protocol!=='file:'){st.textContent=t('dailyFail');return}
     renderHome()}
-  G.dailySet=set;Object.assign(G,{mode,score:0,streak:0,bestStreak:0,run:0,boards:0,perfect:0,found:0,total:0,wrong:0,idx:0,kinds:{},grid:[],lives:3,done:false});
+  G.dailySet=set;G.dailyDay=dday;Object.assign(G,{mode,score:0,streak:0,bestStreak:0,run:0,boards:0,perfect:0,found:0,total:0,wrong:0,idx:0,kinds:{},grid:[],lives:3,done:false});
   G.lv=mode==='campaign'?LV[k-1]:null;G.hi=mode==='hall'||mode==='mine'?k:null;G.results=[];
   G.level=mode==='practice'?D.pLevel:mode==='campaign'?G.lv.gen:mode==='hall'||mode==='mine'?5:1;
-  rng=mode==='daily'?mulberry(hashStr('lpr-daily-'+today())):Math.random;
+  rng=mode==='daily'?mulberry(hashStr('lpr-daily-'+dday)):Math.random;
   G.ready=true; // the first timed board of a game gets a 3-2-1 before the clock starts
   show('play');newBoard();
 }
@@ -2042,7 +2042,7 @@ function statRows(s){
 function shareFor(kind,data){
   const url=/^https?:/.test(location.protocol)?'\n'+location.href.split('#')[0]:'';
   return kind==='daily'
-    ?`En Prise · ${t('dailyTitle',{d:prettyDay()})}\n${cbg(data.grid)}\n${t('sharePts',{n:data.score})} · ${t('sharePerfect',{n:[...data.grid].filter(c=>c==='🟩').length})}${url}`
+    ?`En Prise · ${t('dailyTitle',{d:prettyDay(data.date)})}\n${cbg(data.grid)}\n${t('sharePts',{n:data.score})} · ${t('sharePerfect',{n:[...data.grid].filter(c=>c==='🟩').length})}${url}`
     :`En Prise · ${t('arcade')}\n${t('sharePts',{n:data.score})} · ${rankOf(data.score)}\n${t('shareRun',{n:data.boards,s:data.bestStreak})}${url}`;
 }
 function showResults(o){
@@ -2070,7 +2070,7 @@ function endGame(){
       sub:`${newBest&&G.score?t('newBest'):t('bestN',{n:D.best})} · ${t('reachedLv',{n:G.level})}`,
       stats,againLabel:t('playAgain'),again:()=>startGame('arcade'),share:shareFor('arcade',{score:G.score,boards:G.boards,bestStreak:G.bestStreak})});
   }else if(G.mode==='daily'){
-    D.daily={date:today(),score:G.score,grid:G.grid.join(''),stats};save();showDaily();
+    D.daily={date:G.dailyDay||today(),score:G.score,grid:G.grid.join(''),stats};save();showDaily();
   }else{
     save();
     showResults({title:t('practiceDone'),score:G.score,rank:t('levelN',{n:G.level})+(D.pFlash?' · '+t('memoryLbl'):''),stats,againLabel:t('practiseAgain'),again:()=>startGame('practice')});
@@ -2078,7 +2078,7 @@ function endGame(){
 }
 function showDaily(){
   const d=D.daily;
-  showResults({title:t('dailyTitle',{d:prettyDay()}),score:d.score,grid:d.grid,
+  showResults({title:t('dailyTitle',{d:prettyDay(d.date)}),score:d.score,grid:d.grid,
     rank:t('perfectOf',{n:[...d.grid].filter(c=>c==='🟩').length}),sub:t('tomorrow'),
     stats:d.stats,againLabel:t('playArcade'),again:()=>startGame('arcade'),share:shareFor('daily',d)});
 }
