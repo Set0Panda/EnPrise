@@ -139,7 +139,7 @@ async function pool(L){
      for(const r of await L.dailySet(day)){const key=r[1]+':'+r[2];if(seen.has(key)){rep=`${key} on ${seen.get(key)} and ${day}`;break}seen.set(key,day)}}
    check('Daily: no board comes back within 100 days',!rep,rep||`${seen.size} different boards`)}
   {const p=L.tutPos(),sq=x=>(8-+x[1])*8+'abcdefgh'.indexOf(x[0]),h=[...p.H].sort((a,b)=>a-b).join(),want=[sq('c6'),sq('e5')].sort((a,b)=>a-b).join();
-   check('Guided board: exactly the black rook c6 and white knight e5 hang',h===want,h)}
+   check('Guided board: exactly the black rook c6 (undefended) and white knight e5 (defended, cheaper attacker) hang',h===want&&p.info[sq('e5')].cheap!==undefined&&!p.info[sq('c6')].D,h)}
   check('Daily: same 10 boards for a given day, different the next day',a.length===10&&a.every((r,i)=>r===b[i])&&a.some((r,i)=>r!==c[i]),a.map(r=>r[1]).join(' '));
 }
 
